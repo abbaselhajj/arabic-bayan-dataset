@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/abbaselhajj/arabic-bayan-dataset/docs/schema/frozen_urfiyya_lexicon_v01.schema.json",
+  "$defs": {
+    "UrfiyyaLexiconEntry": {
+      "properties": {
+        "entry_id": {
+          "minLength": 1,
+          "title": "Entry Id",
+          "type": "string"
+        },
+        "lemma_ar": {
+          "minLength": 1,
+          "title": "Lemma Ar",
+          "type": "string"
+        },
+        "surface_forms_base": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Surface Forms Base",
+          "type": "array"
+        },
+        "domain": {
+          "minLength": 1,
+          "title": "Domain",
+          "type": "string"
+        },
+        "literal_origin_ar": {
+          "minLength": 1,
+          "title": "Literal Origin Ar",
+          "type": "string"
+        },
+        "conventional_sense_ar": {
+          "minLength": 1,
+          "title": "Conventional Sense Ar",
+          "type": "string"
+        },
+        "example_base": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Example Base"
+        }
+      },
+      "required": [
+        "entry_id",
+        "lemma_ar",
+        "surface_forms_base",
+        "domain",
+        "literal_origin_ar",
+        "conventional_sense_ar"
+      ],
+      "title": "UrfiyyaLexiconEntry",
+      "type": "object"
+    }
+  },
+  "description": "Registry of conventionalized MSA dead metaphors (`حقيقة عرفية`).",
+  "properties": {
+    "lexicon_version": {
+      "default": "0.1.0",
+      "title": "Lexicon Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "2.1.0",
+      "default": "2.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "reference_dictionary": {
+      "title": "Reference Dictionary",
+      "type": "string"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/UrfiyyaLexiconEntry"
+      },
+      "minItems": 1,
+      "title": "Entries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "reference_dictionary",
+    "entries"
+  ],
+  "title": "FrozenUrfiyyaLexicon",
+  "type": "object"
+}

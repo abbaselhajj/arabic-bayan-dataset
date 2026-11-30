@@ -1,0 +1,413 @@
+{
+  "lexicon_version": "0.1.0",
+  "schema_version": "2.1.0",
+  "reference_dictionary": "معجم اللغة العربية المعاصرة — أحمد مختار عمر",
+  "description": "Starter v0.1 registry of conventionalized MSA dead metaphors (حقيقة عرفية / مجاز ميت). Expressions in this lexicon must be logged as TRAP_HAQIQA_URFIYYA_DEAD in hard_negative_cues rather than active 'Ilm al-Bayan loci, unless explicitly revived by novel tarshih (REVIVED_BY_TARSHIH).",
+  "entries": [
+    {
+      "entry_id": "urf_lex_0001_khatwa",
+      "lemma_ar": "خطوة",
+      "surface_forms_base": ["خطوة", "خطوات"],
+      "domain": "GENERAL_MSA",
+      "literal_origin_ar": "نقل القدم في المشي",
+      "conventional_sense_ar": "إجراء عملي أو مرحلة في مسار عمل أو مشروع",
+      "example_base": "اتخذت اللجنة خطوة إيجابية نحو الحل"
+    },
+    {
+      "entry_id": "urf_lex_0002_dawr",
+      "lemma_ar": "دور",
+      "surface_forms_base": ["دور", "دورا", "أدوار", "لعب دورا", "أدى دورا"],
+      "domain": "GENERAL_MSA",
+      "literal_origin_ar": "الدور التمثيلي على المسرح أو الدوران الحسي",
+      "conventional_sense_ar": "الوظيفة أو الإسهام العملي في أمر ما",
+      "example_base": "يؤدي التعليم دورا أساسيا في التنمية"
+    },
+    {
+      "entry_id": "urf_lex_0003_majal",
+      "lemma_ar": "مجال",
+      "surface_forms_base": ["مجال", "مجالات"],
+      "domain": "ACADEMIC_EXPOSITORY",
+      "literal_origin_ar": "موضع الجولان والحركة المكانية",
+      "conventional_sense_ar": "التخصص العلمي أو نطاق النشاط المهني",
+      "example_base": "حقق الباحثون تقدما في مجال الطب"
+    },
+    {
+      "entry_id": "urf_lex_0004_ras_almal",
+      "lemma_ar": "رأس المال",
+      "surface_forms_base": ["رأس المال", "رأس مال", "رؤوس الأموال"],
+      "domain": "ECONOMICS_FINANCE",
+      "literal_origin_ar": "الرأس العضوي مضافا إلى المال",
+      "conventional_sense_ar": "مجموع الأموال والأصول المستثمرة في النشاط الاقتصادي",
+      "example_base": "حماية رأس المال شرط لجذب الاستثمار"
+    },
+    {
+      "entry_id": "urf_lex_0005_suq_amal",
+      "lemma_ar": "سوق العمل",
+      "surface_forms_base": ["سوق العمل", "أسواق العمل"],
+      "domain": "ECONOMICS_FINANCE",
+      "literal_origin_ar": "الموضع المكاني للبيع والشراء",
+      "conventional_sense_ar": "منظومة العرض والطلب على الوظائف والمهارات",
+      "example_base": "تأهيل الخريجين لمتطلبات سوق العمل"
+    },
+    {
+      "entry_id": "urf_lex_0006_waraqat_amal",
+      "lemma_ar": "ورقة عمل",
+      "surface_forms_base": ["ورقة عمل", "أوراق عمل", "أوراق العمل"],
+      "domain": "ADMINISTRATIVE_ACADEMIC",
+      "literal_origin_ar": "القرطاس المادي المفرد",
+      "conventional_sense_ar": "وثيقة بحثية أو مقترح رسمي يعرض في مؤتمر أو اجتماع",
+      "example_base": "قدم الوفد ورقة عمل مفصلة"
+    },
+    {
+      "entry_id": "urf_lex_0007_kharitat_tariq",
+      "lemma_ar": "خارطة طريق",
+      "surface_forms_base": ["خارطة طريق", "خريطة طريق", "خارطة الطريق", "خريطة الطريق"],
+      "domain": "POLITICS_DIPLOMACY",
+      "literal_origin_ar": "الرسم الجغرافي للطرق البرية",
+      "conventional_sense_ar": "خطة تنفيذية مرحلية متفق عليها",
+      "example_base": "أقرت الأطراف خارطة طريق للتنفيذ"
+    },
+    {
+      "entry_id": "urf_lex_0008_hajar_asas",
+      "lemma_ar": "حجر الأساس",
+      "surface_forms_base": ["حجر الأساس", "حجر أساس"],
+      "domain": "GENERAL_MSA",
+      "literal_origin_ar": "أول حجر يوضع في بناء مادي",
+      "conventional_sense_ar": "المرتكز الأول أو البداية التأسيسية لمشروع أو نظام",
+      "example_base": "يمثل البحث العلمي حجر الأساس للنهضة"
+    },
+    {
+      "entry_id": "urf_lex_0009_nuqtat_intilaq",
+      "lemma_ar": "نقطة انطلاق",
+      "surface_forms_base": ["نقطة انطلاق", "نقطة الانطلاق"],
+      "domain": "GENERAL_MSA",
+      "literal_origin_ar": "الموضع الهندسي أو المكاني لبدء السير",
+      "conventional_sense_ar": "بداية العمل أو المرجع الأول للمعالجة",
+      "example_base": "كانت الاتفاقية نقطة انطلاق للتعاون"
+    },
+    {
+      "entry_id": "urf_lex_0010_nuqtat_tahawul",
+      "lemma_ar": "نقطة تحول",
+      "surface_forms_base": ["نقطة تحول", "نقطة التحول"],
+      "domain": "JOURNALISTIC_HISTORICAL",
+      "literal_origin_ar": "موضع الانعطاف المكاني",
+      "conventional_sense_ar": "حدث فاصل يغير مسار الأمور",
+      "example_base": "شكل الاكتشاف نقطة تحول في الصناعة"
+    },
+    {
+      "entry_id": "urf_lex_0011_daw_akhdar",
+      "lemma_ar": "الضوء الأخضر",
+      "surface_forms_base": ["الضوء الأخضر", "ضوءا أخضر"],
+      "domain": "POLITICS_MEDIA",
+      "literal_origin_ar": "إشارة المرور الضوئية الخضراء",
+      "conventional_sense_ar": "الموافقة الرسمية أو الإذن بالمضي في التنفيذ",
+      "example_base": "منح المجلس الضوء الأخضر للمشروع"
+    },
+    {
+      "entry_id": "urf_lex_0012_khat_ahmar",
+      "lemma_ar": "خط أحمر",
+      "surface_forms_base": ["خط أحمر", "خطا أحمر", "الخطوط الحمراء"],
+      "domain": "POLITICS_MEDIA",
+      "literal_origin_ar": "الخط المرسوم باللون الأحمر",
+      "conventional_sense_ar": "حد صارم لا يسمح بتجاوزه أو المساس به",
+      "example_base": "أمن المواطنين خط أحمر لا يقبل المساومة"
+    },
+    {
+      "entry_id": "urf_lex_0013_ghata_qanuni",
+      "lemma_ar": "غطاء قانوني",
+      "surface_forms_base": ["غطاء قانوني", "الغطاء القانوني", "غطاء شرعي"],
+      "domain": "LAW_POLITICS",
+      "literal_origin_ar": "الستر المادي الذي يغطى به الشيء",
+      "conventional_sense_ar": "السند أو المسوغ التشريعي الذي يجيز الإجراء",
+      "example_base": "يوفر التشريع الجديد غطاء قانونيا للهيئة"
+    },
+    {
+      "entry_id": "urf_lex_0014_mizalla",
+      "lemma_ar": "مظلة",
+      "surface_forms_base": ["تحت مظلة", "مظلة"],
+      "domain": "ADMINISTRATIVE_POLITICAL",
+      "literal_origin_ar": "ما يستظل به من الشمس والمطر",
+      "conventional_sense_ar": "الإطار المؤسسي أو التنظيمي الجامع",
+      "example_base": "تعمل اللجان تحت مظلة المنظمة الدولية"
+    },
+    {
+      "entry_id": "urf_lex_0015_qimma",
+      "lemma_ar": "قمة",
+      "surface_forms_base": ["قمة", "مؤتمر القمة", "القمة"],
+      "domain": "POLITICS_DIPLOMACY",
+      "literal_origin_ar": "أعلى الجبل أو الشيء المرتفع",
+      "conventional_sense_ar": "اجتماع رسمي على مستوى رؤساء الدول أو الحكومات",
+      "example_base": "انطلقت أعمال القمة الاقتصادية صباحا"
+    },
+    {
+      "entry_id": "urf_lex_0016_ala_hamish",
+      "lemma_ar": "على هامش",
+      "surface_forms_base": ["على هامش", "بهامش"],
+      "domain": "POLITICS_MEDIA",
+      "literal_origin_ar": "حاشية الكتاب أو طرف الورقة",
+      "conventional_sense_ar": "بموازاة انعقاد مؤتمر أو حدث رسمي",
+      "example_base": "التقى الوزيران على هامش المؤتمر"
+    },
+    {
+      "entry_id": "urf_lex_0017_milaf",
+      "lemma_ar": "ملف",
+      "surface_forms_base": ["ملف", "ملفات", "الملف"],
+      "domain": "POLITICS_ADMINISTRATION",
+      "literal_origin_ar": "الحافظة الورقية التي تجمع فيها المستندات",
+      "conventional_sense_ar": "قضية عامة أو موضوع إداري/سياسي قيد المتابعة",
+      "example_base": "ناقشت الوزارة ملف الطاقة المتجددة"
+    },
+    {
+      "entry_id": "urf_lex_0018_huzma",
+      "lemma_ar": "حزمة",
+      "surface_forms_base": ["حزمة", "حزمة إجراءات", "حزم"],
+      "domain": "ECONOMICS_ADMINISTRATION",
+      "literal_origin_ar": "ما جمع وربط من الحطب أو الزرع",
+      "conventional_sense_ar": "مجموعة متكاملة من القرارات أو الإصلاحات أو البرامج",
+      "example_base": "أقرت الحكومة حزمة إصلاحات مالية"
+    },
+    {
+      "entry_id": "urf_lex_0019_shariha",
+      "lemma_ar": "شريحة",
+      "surface_forms_base": ["شريحة", "شرائح"],
+      "domain": "SOCIOLOGY_ECONOMICS",
+      "literal_origin_ar": "القطعة المرققة المقطوعة من اللحم أو نحوه",
+      "conventional_sense_ar": "فئة اجتماعية أو سعرية أو ضريبية محددة",
+      "example_base": "يستهدف البرنامج شريحة الشباب"
+    },
+    {
+      "entry_id": "urf_lex_0020_qita",
+      "lemma_ar": "قطاع",
+      "surface_forms_base": ["قطاع", "قطاعات", "القطاع"],
+      "domain": "ECONOMICS_ADMINISTRATION",
+      "literal_origin_ar": "الجزء المقتطع هندسيا أو مكانيا",
+      "conventional_sense_ar": "فرع رئيسي من النشاط الاقتصادي أو المؤسسي",
+      "example_base": "يشهد القطاع الصناعي توسعا ملحوظا"
+    },
+    {
+      "entry_id": "urf_lex_0021_far",
+      "lemma_ar": "فرع",
+      "surface_forms_base": ["فرع", "فروع"],
+      "domain": "GENERAL_MSA",
+      "literal_origin_ar": "غصن الشجرة المتشعب عن أصلها",
+      "conventional_sense_ar": "قسم تابع لمؤسسة أو مصرف أو علم",
+      "example_base": "افتتح المصرف فرعا جديدا في المدينة"
+    },
+    {
+      "entry_id": "urf_lex_0022_shabaka",
+      "lemma_ar": "شبكة",
+      "surface_forms_base": ["شبكة", "شبكات", "الشبكة"],
+      "domain": "TECHNOLOGY_INFRASTRUCTURE",
+      "literal_origin_ar": "خيوط الصيد المتداخلة",
+      "conventional_sense_ar": "منظومة مترابطة من الاتصالات أو الحواسيب أو الطرق",
+      "example_base": "تطوير شبكة النقل العام والاتصالات"
+    },
+    {
+      "entry_id": "urf_lex_0023_qanat_ittisal",
+      "lemma_ar": "قناة",
+      "surface_forms_base": ["قناة", "قنوات", "قناة اتصال", "قنوات التواصل"],
+      "domain": "MEDIA_DIPLOMACY",
+      "literal_origin_ar": "المجرى المائي المحفور",
+      "conventional_sense_ar": "محطة بث إعلامي أو وسيلة تواصل رسمي",
+      "example_base": "فتحت الدولتان قنوات اتصال دبلوماسية"
+    },
+    {
+      "entry_id": "urf_lex_0024_minassa",
+      "lemma_ar": "منصة",
+      "surface_forms_base": ["منصة", "منصات", "المنصة"],
+      "domain": "TECHNOLOGY_MEDIA",
+      "literal_origin_ar": "الموضع المرتفع يجلس عليه الخطيب أو العروس",
+      "conventional_sense_ar": "نظام رقمي تفاعلي أو إطار إعلامي",
+      "example_base": "أطلقت الجامعة منصة تعليمية إلكترونية"
+    },
+    {
+      "entry_id": "urf_lex_0025_saqf",
+      "lemma_ar": "سقف",
+      "surface_forms_base": ["سقف", "سقوف", "السقف الزمني"],
+      "domain": "ECONOMICS_POLITICS",
+      "literal_origin_ar": "أعلى البيت المقابل للأرض",
+      "conventional_sense_ar": "الحد الأعلى المسموح به للأسعار أو المدة أو المطالب",
+      "example_base": "حددت اللجنة سقفا زمنيا لإنجاز المهام"
+    },
+    {
+      "entry_id": "urf_lex_0026_tajmid",
+      "lemma_ar": "تجميد",
+      "surface_forms_base": ["تجميد", "جمد", "جمدت", "مجمدة"],
+      "domain": "LAW_FINANCE",
+      "literal_origin_ar": "تحويل السائل إلى صلب بالتبريد",
+      "conventional_sense_ar": "إيقاف التصرف في الأصول المالية أو تعليق العمل بقرار",
+      "example_base": "قررت المحكمة تجميد الحسابات المصرفية"
+    },
+    {
+      "entry_id": "urf_lex_0027_suyula",
+      "lemma_ar": "سيولة",
+      "surface_forms_base": ["سيولة", "السيولة", "السيولة النقدية"],
+      "domain": "ECONOMICS_FINANCE",
+      "literal_origin_ar": "جريان الماء والمائعات",
+      "conventional_sense_ar": "النقد الجاهز أو الأصول السريعة التحول إلى نقد",
+      "example_base": "ضخ البنك المركزي سيولة إضافية في المصارف"
+    },
+    {
+      "entry_id": "urf_lex_0028_tadakhkhum",
+      "lemma_ar": "تضخم",
+      "surface_forms_base": ["تضخم", "التضخم"],
+      "domain": "ECONOMICS_FINANCE",
+      "literal_origin_ar": "عظم الحجم الجسدي أو المادي",
+      "conventional_sense_ar": "الارتفاع العام المستمر في مستوى الأسعار وانخفاض القوة الشرائية",
+      "example_base": "تراجعت معدلات التضخم في الربع الأخير"
+    },
+    {
+      "entry_id": "urf_lex_0029_numuw",
+      "lemma_ar": "نمو",
+      "surface_forms_base": ["نمو", "النمو", "النمو الاقتصادي"],
+      "domain": "ECONOMICS_FINANCE",
+      "literal_origin_ar": "زيادة جسم الكائن الحي أو النبات",
+      "conventional_sense_ar": "الزيادة القياسية في الناتج المحلي أو المؤشرات الاقتصادية",
+      "example_base": "سجل الاقتصاد نموا بنسبة أربعة بالمئة"
+    },
+    {
+      "entry_id": "urf_lex_0030_rukud",
+      "lemma_ar": "ركود",
+      "surface_forms_base": ["ركود", "الركود"],
+      "domain": "ECONOMICS_FINANCE",
+      "literal_origin_ar": "سكون الماء أو الريح عن الحركة",
+      "conventional_sense_ar": "تباطؤ النشاط الاقتصادي وانكماش التداول التجاري",
+      "example_base": "حذر التقرير من دخول الأسواق مرحلة ركود"
+    },
+    {
+      "entry_id": "urf_lex_0031_jadwal_amal",
+      "lemma_ar": "جدول الأعمال",
+      "surface_forms_base": ["جدول الأعمال", "جدول أعمال"],
+      "domain": "ADMINISTRATIVE_POLITICAL",
+      "literal_origin_ar": "الساقية الصغيرة من الماء ثم القائمة المسطرة",
+      "conventional_sense_ar": "قائمة الموضوعات والبنود المقررة للمناقشة في اجتماع رسمي",
+      "example_base": "أدرج البند على جدول الأعمال الرسمي"
+    },
+    {
+      "entry_id": "urf_lex_0032_maida_mustadira",
+      "lemma_ar": "مائدة مستديرة",
+      "surface_forms_base": ["مائدة مستديرة", "المائدة المستديرة", "طاولة المفاوضات"],
+      "domain": "POLITICS_ACADEMIC",
+      "literal_origin_ar": "الخوان المستدير الذي يوضع عليه الطعام",
+      "conventional_sense_ar": "حلقة نقاشية أو تفاوضية متكافئة بين أطراف متعددة",
+      "example_base": "عقد المركز مائدة مستديرة لبحث السياسات"
+    },
+    {
+      "entry_id": "urf_lex_0033_warshat_amal",
+      "lemma_ar": "ورشة عمل",
+      "surface_forms_base": ["ورشة عمل", "ورش عمل", "ورش العمل"],
+      "domain": "ADMINISTRATIVE_ACADEMIC",
+      "literal_origin_ar": "مشغل الحرفيين والصناعة اليدوية",
+      "conventional_sense_ar": "لقاء تدريبي أو تطبيقي متخصص",
+      "example_base": "نظمت الكلية ورشة عمل حول التحقيق النصي"
+    },
+    {
+      "entry_id": "urf_lex_0034_taghdhiya_rajia",
+      "lemma_ar": "تغذية راجعة",
+      "surface_forms_base": ["تغذية راجعة", "التغذية الراجعة"],
+      "domain": "EDUCATION_SYSTEMS",
+      "literal_origin_ar": "إمداد الجسم بالغذاء",
+      "conventional_sense_ar": "المعلومات المرتدة لتقييم الأداء وتصحيح المسار",
+      "example_base": "تساعد التغذية الراجعة على تحسين المنهج"
+    },
+    {
+      "entry_id": "urf_lex_0035_shafafiyya",
+      "lemma_ar": "شفافية",
+      "surface_forms_base": ["شفافية", "الشفافية"],
+      "domain": "GOVERNANCE_LAW",
+      "literal_origin_ar": "نفاذ الضوء عبر الجسم كالزجاج والماء",
+      "conventional_sense_ar": "وضوح الإجراءات الإدارية والمالية وإتاحة المعلومات للمساءلة",
+      "example_base": "تلتزم الهيئة بمعايير الشفافية والحوكمة"
+    },
+    {
+      "entry_id": "urf_lex_0036_munakh_istithmari",
+      "lemma_ar": "مناخ",
+      "surface_forms_base": ["مناخ", "مناخ الاستثمار", "المناخ السياسي"],
+      "domain": "ECONOMICS_POLITICS",
+      "literal_origin_ar": "موضع إناخة الإبل ثم حالة الجو الطبيعية",
+      "conventional_sense_ar": "مجموع الظروف والأوضاع التنظيمية أو السياسية السائدة",
+      "example_base": "تحسين مناخ الاستثمار لتشجيع الشركات"
+    },
+    {
+      "entry_id": "urf_lex_0037_hamla",
+      "lemma_ar": "حملة",
+      "surface_forms_base": ["حملة", "حملات", "حملة إعلامية", "حملة انتخابية"],
+      "domain": "MEDIA_PUBLIC_AFFAIRS",
+      "literal_origin_ar": "الهجوم العسكري في المعركة",
+      "conventional_sense_ar": "نشاط توعوي أو إعلامي أو انتخابي منظم ومحدد المدة",
+      "example_base": "أطلقت وزارة الصحة حملة تطعيم وطنية"
+    },
+    {
+      "entry_id": "urf_lex_0038_taghtiya_ilamiyya",
+      "lemma_ar": "تغطية إعلامية",
+      "surface_forms_base": ["تغطية", "تغطية إعلامية", "تغطية صحفية"],
+      "domain": "MEDIA_PUBLIC_AFFAIRS",
+      "literal_origin_ar": "وضع غطاء مادي فوق الشيء",
+      "conventional_sense_ar": "متابعة الحدث ونقل تفاصيله عبر وسائل الإعلام",
+      "example_base": "حظي المعرض بتغطية إعلامية واسعة"
+    },
+    {
+      "entry_id": "urf_lex_0039_mawja",
+      "lemma_ar": "موجة",
+      "surface_forms_base": ["موجة", "موجات"],
+      "domain": "JOURNALISTIC_GENERAL",
+      "literal_origin_ar": "ارتفاع الماء واضطرابه في البحر",
+      "conventional_sense_ar": "امتداد متتابع لظاهرة مناخية أو سعرية أو وبائية",
+      "example_base": "تشهد المنطقة موجة حر شديدة هذا الأسبوع"
+    },
+    {
+      "entry_id": "urf_lex_0040_masar",
+      "lemma_ar": "مسار",
+      "surface_forms_base": ["مسار", "مسارات", "المسار"],
+      "domain": "GENERAL_MSA",
+      "literal_origin_ar": "الطريق المادي الذي يسار فيه",
+      "conventional_sense_ar": "اتجاه تطوري أو تخصص تعليمي أو خط تفاوضي",
+      "example_base": "استؤنفت المباحثات في المسار القانوني"
+    },
+    {
+      "entry_id": "urf_lex_0041_itar",
+      "lemma_ar": "إطار",
+      "surface_forms_base": ["إطار", "في إطار", "الأطر"],
+      "domain": "GENERAL_MSA",
+      "literal_origin_ar": "ما يحيط بالشيء من خشب أو معدن",
+      "conventional_sense_ar": "النظام المرجعي أو النطاق التنظيمي العام",
+      "example_base": "جاءت الزيارة في إطار تعزيز العلاقات الثنائية"
+    },
+    {
+      "entry_id": "urf_lex_0042_mihwar",
+      "lemma_ar": "محور",
+      "surface_forms_base": ["محور", "محاور", "المحور"],
+      "domain": "ACADEMIC_EXPOSITORY",
+      "literal_origin_ar": "العود الذي تدور عليه البكرة",
+      "conventional_sense_ar": "الموضوع الرئيسي الذي يدور حوله البحث أو النقاش",
+      "example_base": "يتناول الكتاب ثلاثة محاور أساسية"
+    },
+    {
+      "entry_id": "urf_lex_0043_rakiza",
+      "lemma_ar": "ركيزة",
+      "surface_forms_base": ["ركيزة", "ركائز"],
+      "domain": "GENERAL_MSA",
+      "literal_origin_ar": "العمود أو القطعة المثبتة في الأرض",
+      "conventional_sense_ar": "مقوم أساسي يقوم عليه نظام أو منهج",
+      "example_base": "يعد القضاء المستقل ركيزة لدولة القانون"
+    },
+    {
+      "entry_id": "urf_lex_0044_nakla_nawiyya",
+      "lemma_ar": "نقلة نوعية",
+      "surface_forms_base": ["نقلة نوعية", "قفزة نوعية"],
+      "domain": "JOURNALISTIC_GENERAL",
+      "literal_origin_ar": "الانتقال المكاني أو الوثب الجسدي",
+      "conventional_sense_ar": "تحسن جوهري وملموس في مستوى الأداء أو التقنية",
+      "example_base": "حققت الخدمات الرقمية نقلة نوعية هذا العام"
+    },
+    {
+      "entry_id": "urf_lex_0192_tasaddara",
+      "lemma_ar": "تصدر",
+      "surface_forms_base": ["تصدر", "تصدرت", "يتصدر", "تتصدر"],
+      "domain": "JOURNALISTIC_GENERAL",
+      "literal_origin_ar": "الجلوس في صدر المجلس ومقدمته المكانية",
+      "conventional_sense_ar": "احتلال المرتبة الأولى في الأهمية أو الترتيب أو جدول الأعمال",
+      "example_base": "تتصدر القضايا الاقتصادية جدول الأعمال"
+    }
+  ]
+}

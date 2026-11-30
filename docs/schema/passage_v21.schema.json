@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/abbaselhajj/arabic-bayan-dataset/docs/schema/passage_v21.schema.json",
+  "$defs": {
+    "HemistichSpans": {
+      "description": "Character [start, end] offsets on `PassageUnit.text_base` for two-hemistich poetry.",
+      "properties": {
+        "sadr": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Sadr",
+          "type": "array"
+        },
+        "ajuz": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Ajuz",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sadr",
+        "ajuz"
+      ],
+      "title": "HemistichSpans",
+      "type": "object"
+    },
+    "PassageUnit": {
+      "properties": {
+        "unit_id": {
+          "title": "Unit Id",
+          "type": "string"
+        },
+        "unit_index": {
+          "minimum": 0,
+          "title": "Unit Index",
+          "type": "integer"
+        },
+        "unit_kind": {
+          "enum": [
+            "PROSE_SENTENCE",
+            "POETIC_BAYT",
+            "QURANIC_AYA"
+          ],
+          "title": "Unit Kind",
+          "type": "string"
+        },
+        "text_display": {
+          "title": "Text Display",
+          "type": "string"
+        },
+        "text_base": {
+          "title": "Text Base",
+          "type": "string"
+        },
+        "hemistich_spans": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HemistichSpans"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "unit_id",
+        "unit_index",
+        "unit_kind",
+        "text_display",
+        "text_base"
+      ],
+      "title": "PassageUnit",
+      "type": "object"
+    }
+  },
+  "description": "Layer 1 normalized text passage (`passages.jsonl`).",
+  "properties": {
+    "schema_version": {
+      "const": "2.1.0",
+      "default": "2.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "passage_id": {
+      "title": "Passage Id",
+      "type": "string"
+    },
+    "doc_work_id": {
+      "title": "Doc Work Id",
+      "type": "string"
+    },
+    "author_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Author Id"
+    },
+    "split_cluster_id": {
+      "title": "Split Cluster Id",
+      "type": "string"
+    },
+    "stream_pool": {
+      "enum": [
+        "ENRICHED_TRAIN_DIAGNOSTIC",
+        "NATURAL_PREVALENCE_BENCHMARK",
+        "CANONICAL_SHAWAAHID_TRAIN_ONLY"
+      ],
+      "title": "Stream Pool",
+      "type": "string"
+    },
+    "license_tier": {
+      "enum": [
+        "COMMERCIAL_CORE",
+        "SHAREALIKE_ISOLATED"
+      ],
+      "title": "License Tier",
+      "type": "string"
+    },
+    "license_spdx": {
+      "enum": [
+        "Public-Domain",
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "CC-BY-SA-4.0",
+        "CC-BY-SA-3.0-IGO"
+      ],
+      "title": "License Spdx",
+      "type": "string"
+    },
+    "source_provenance": {
+      "title": "Source Provenance",
+      "type": "string"
+    },
+    "text_register": {
+      "enum": [
+        "QURAN_IMLAI_STANDARD",
+        "HADITH",
+        "CLASSICAL_POETRY",
+        "CLASSICAL_PROSE",
+        "MSA_LITERARY",
+        "MSA_JOURNALISTIC",
+        "MSA_EXPOSITORY"
+      ],
+      "title": "Text Register",
+      "type": "string"
+    },
+    "maqam_note_ar": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Maqam Note Ar"
+    },
+    "units": {
+      "items": {
+        "$ref": "#/$defs/PassageUnit"
+      },
+      "minItems": 1,
+      "title": "Units",
+      "type": "array"
+    }
+  },
+  "required": [
+    "passage_id",
+    "doc_work_id",
+    "split_cluster_id",
+    "stream_pool",
+    "license_tier",
+    "license_spdx",
+    "source_provenance",
+    "text_register",
+    "units"
+  ],
+  "title": "PassageRecord",
+  "type": "object"
+}

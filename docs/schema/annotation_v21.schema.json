@@ -1,0 +1,1032 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/abbaselhajj/arabic-bayan-dataset/docs/schema/annotation_v21.schema.json",
+  "$defs": {
+    "BaseSlice": {
+      "properties": {
+        "unit_id": {
+          "title": "Unit Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "granularity": {
+          "enum": [
+            "WORD",
+            "SUBWORD_PROCLITIC",
+            "SUBWORD_STEM",
+            "SUBWORD_ENCLITIC",
+            "PHRASE",
+            "CLAUSE"
+          ],
+          "title": "Granularity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit_id",
+        "start",
+        "end",
+        "text",
+        "granularity"
+      ],
+      "title": "BaseSlice",
+      "type": "object"
+    },
+    "CandidateAnalysis": {
+      "properties": {
+        "rank": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "school_basis": {
+          "default": "JUMHUR_QAZWINI_CANON",
+          "enum": [
+            "JUMHUR_QAZWINI_CANON",
+            "SAKKAKI_REDUCTION",
+            "ZAMAKHSHARI_TAFSIR",
+            "PRAGMATIC_MAJAZ_KINAYA_DUALITY"
+          ],
+          "title": "School Basis",
+          "type": "string"
+        },
+        "novelty_tier": {
+          "default": "CONVENTIONAL_ACTIVE",
+          "enum": [
+            "CREATIVE_NOVEL",
+            "CONVENTIONAL_ACTIVE",
+            "REVIVED_BY_TARSHIH"
+          ],
+          "title": "Novelty Tier",
+          "type": "string"
+        },
+        "frame": {
+          "discriminator": {
+            "mapping": {
+              "ISTIARA": "#/$defs/IstiaraFrame",
+              "KINAYA": "#/$defs/KinayaFrame",
+              "MAJAZ_AQLI": "#/$defs/MajazAqliFrame",
+              "MAJAZ_MURSAL": "#/$defs/MajazMursalFrame",
+              "TASHBIH": "#/$defs/TashbihFrame"
+            },
+            "propertyName": "frame_type"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/TashbihFrame"
+            },
+            {
+              "$ref": "#/$defs/IstiaraFrame"
+            },
+            {
+              "$ref": "#/$defs/MajazMursalFrame"
+            },
+            {
+              "$ref": "#/$defs/MajazAqliFrame"
+            },
+            {
+              "$ref": "#/$defs/KinayaFrame"
+            }
+          ],
+          "title": "Frame"
+        }
+      },
+      "required": [
+        "frame"
+      ],
+      "title": "CandidateAnalysis",
+      "type": "object"
+    },
+    "HardNegativeCue": {
+      "properties": {
+        "trap_type": {
+          "enum": [
+            "TRAP_TAXONOMIC_KAF",
+            "TRAP_EPISTEMIC_KAANNA",
+            "TRAP_LITERAL_MITHL_PARITY",
+            "TRAP_HAQIQA_URFIYYA_DEAD",
+            "TRAP_LITERAL_KINAYA_LOOKALIKE",
+            "TRAP_LITERAL_IDAFAT_GENITIVE"
+          ],
+          "title": "Trap Type",
+          "type": "string"
+        },
+        "slices": {
+          "items": {
+            "$ref": "#/$defs/BaseSlice"
+          },
+          "minItems": 1,
+          "title": "Slices",
+          "type": "array"
+        },
+        "lexicon_entry_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lexicon Entry Id"
+        },
+        "reason_ar": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason Ar"
+        }
+      },
+      "required": [
+        "trap_type",
+        "slices"
+      ],
+      "title": "HardNegativeCue",
+      "type": "object"
+    },
+    "InterLocusRelation": {
+      "properties": {
+        "source_locus_id": {
+          "title": "Source Locus Id",
+          "type": "string"
+        },
+        "target_locus_id": {
+          "title": "Target Locus Id",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "COORDINATED_PARALLEL",
+            "EXTENDS_MUMTADDA",
+            "SHARED_PIVOT_MURAKKABA",
+            "CONTRASTIVE_MUQABALA"
+          ],
+          "title": "Relation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_locus_id",
+        "target_locus_id",
+        "relation"
+      ],
+      "title": "InterLocusRelation",
+      "type": "object"
+    },
+    "IstiaraExtension": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "TARSHIH",
+            "TAJRID"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "slices": {
+          "items": {
+            "$ref": "#/$defs/BaseSlice"
+          },
+          "minItems": 1,
+          "title": "Slices",
+          "type": "array"
+        },
+        "gloss_ar": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gloss Ar"
+        }
+      },
+      "required": [
+        "kind",
+        "slices"
+      ],
+      "title": "IstiaraExtension",
+      "type": "object"
+    },
+    "IstiaraFrame": {
+      "properties": {
+        "frame_type": {
+          "const": "ISTIARA",
+          "default": "ISTIARA",
+          "title": "Frame Type",
+          "type": "string"
+        },
+        "rhetorical_science": {
+          "const": "ILM_AL_BAYAN",
+          "default": "ILM_AL_BAYAN",
+          "title": "Rhetorical Science",
+          "type": "string"
+        },
+        "mention_mode": {
+          "enum": [
+            "TASRIHIYYA",
+            "MAKNIYYA",
+            "TAMTHILIYYA"
+          ],
+          "title": "Mention Mode",
+          "type": "string"
+        },
+        "locus_morphology": {
+          "enum": [
+            "ISM_JAMID_ASLIYYA",
+            "FIL_TABAIYYA",
+            "MUSHTAQ_TABAIYYA",
+            "HARF_TABAIYYA",
+            "TARKIB_TAMTHILIYYA"
+          ],
+          "title": "Locus Morphology",
+          "type": "string"
+        },
+        "lafz_mustaar": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "mustaar_lahu": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "mustaar_minhu": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "lazima_takhyiliyya": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "jami": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "qarina": {
+          "$ref": "#/$defs/QarinaSpec"
+        },
+        "extensions": {
+          "items": {
+            "$ref": "#/$defs/IstiaraExtension"
+          },
+          "title": "Extensions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mention_mode",
+        "locus_morphology",
+        "mustaar_lahu",
+        "mustaar_minhu",
+        "qarina"
+      ],
+      "title": "IstiaraFrame",
+      "type": "object"
+    },
+    "KinayaFrame": {
+      "properties": {
+        "frame_type": {
+          "const": "KINAYA",
+          "default": "KINAYA",
+          "title": "Frame Type",
+          "type": "string"
+        },
+        "rhetorical_science": {
+          "const": "ILM_AL_BAYAN",
+          "default": "ILM_AL_BAYAN",
+          "title": "Rhetorical Science",
+          "type": "string"
+        },
+        "inference_tier": {
+          "enum": [
+            "QARIBA",
+            "BAIDA_TALWIH"
+          ],
+          "title": "Inference Tier",
+          "type": "string"
+        },
+        "makni_bihi_surface": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "target": {
+          "discriminator": {
+            "mapping": {
+              "MAWSUF": "#/$defs/KinayaMawsufTarget",
+              "NISBA": "#/$defs/KinayaNisbaTarget",
+              "SIFA": "#/$defs/KinayaSifaTarget"
+            },
+            "propertyName": "target_kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/KinayaSifaTarget"
+            },
+            {
+              "$ref": "#/$defs/KinayaMawsufTarget"
+            },
+            {
+              "$ref": "#/$defs/KinayaNisbaTarget"
+            }
+          ],
+          "title": "Target"
+        },
+        "qarina": {
+          "$ref": "#/$defs/QarinaSpec"
+        }
+      },
+      "required": [
+        "inference_tier",
+        "makni_bihi_surface",
+        "target",
+        "qarina"
+      ],
+      "title": "KinayaFrame",
+      "type": "object"
+    },
+    "KinayaMawsufTarget": {
+      "properties": {
+        "target_kind": {
+          "const": "MAWSUF",
+          "default": "MAWSUF",
+          "title": "Target Kind",
+          "type": "string"
+        },
+        "implied_mawsuf_category": {
+          "anyOf": [
+            {
+              "enum": [
+                "INSAN",
+                "MUASSASA_JAMA_A",
+                "GHAYBI_ROUHANI",
+                "HAYAWAN",
+                "NABAT",
+                "JAMAD_TABII",
+                "MASNU_MADDI",
+                "UDW_JASADI",
+                "MAKAN",
+                "ZAMAN",
+                "HADATH_HISSI",
+                "SIFA_HISSIYYA",
+                "HALA_NAFSIYYA_WIJDANIYYA",
+                "SIFA_KHULUQIYYA_IJTIMAIYYA",
+                "MANA_DHUHNI_MUJARRAD",
+                "MASHHAD_TARKIBI"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Implied Mawsuf Category"
+        },
+        "implied_mawsuf_gloss_ar": {
+          "title": "Implied Mawsuf Gloss Ar",
+          "type": "string"
+        }
+      },
+      "required": [
+        "implied_mawsuf_gloss_ar"
+      ],
+      "title": "KinayaMawsufTarget",
+      "type": "object"
+    },
+    "KinayaNisbaTarget": {
+      "properties": {
+        "target_kind": {
+          "const": "NISBA",
+          "default": "NISBA",
+          "title": "Target Kind",
+          "type": "string"
+        },
+        "explicit_sifa": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "explicit_locus_container": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "mawsuf_anchor": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "polarity": {
+          "default": "AFFIRM_ATTRIBUTION",
+          "enum": [
+            "AFFIRM_ATTRIBUTION",
+            "NEGATE_ATTRIBUTION"
+          ],
+          "title": "Polarity",
+          "type": "string"
+        },
+        "proposition_gloss_ar": {
+          "title": "Proposition Gloss Ar",
+          "type": "string"
+        }
+      },
+      "required": [
+        "explicit_sifa",
+        "explicit_locus_container",
+        "mawsuf_anchor",
+        "proposition_gloss_ar"
+      ],
+      "title": "KinayaNisbaTarget",
+      "type": "object"
+    },
+    "KinayaSifaTarget": {
+      "properties": {
+        "target_kind": {
+          "const": "SIFA",
+          "default": "SIFA",
+          "title": "Target Kind",
+          "type": "string"
+        },
+        "implied_sifa_category": {
+          "anyOf": [
+            {
+              "enum": [
+                "INSAN",
+                "MUASSASA_JAMA_A",
+                "GHAYBI_ROUHANI",
+                "HAYAWAN",
+                "NABAT",
+                "JAMAD_TABII",
+                "MASNU_MADDI",
+                "UDW_JASADI",
+                "MAKAN",
+                "ZAMAN",
+                "HADATH_HISSI",
+                "SIFA_HISSIYYA",
+                "HALA_NAFSIYYA_WIJDANIYYA",
+                "SIFA_KHULUQIYYA_IJTIMAIYYA",
+                "MANA_DHUHNI_MUJARRAD",
+                "MASHHAD_TARKIBI"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Implied Sifa Category"
+        },
+        "implied_sifa_gloss_ar": {
+          "title": "Implied Sifa Gloss Ar",
+          "type": "string"
+        },
+        "mawsuf_bearer": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        }
+      },
+      "required": [
+        "implied_sifa_gloss_ar",
+        "mawsuf_bearer"
+      ],
+      "title": "KinayaSifaTarget",
+      "type": "object"
+    },
+    "MajazAqliFrame": {
+      "description": "Optional 'Ilm al-Ma'ani isnad extension frame (not mandatory in Core Bayan authoring).",
+      "properties": {
+        "frame_type": {
+          "const": "MAJAZ_AQLI",
+          "default": "MAJAZ_AQLI",
+          "title": "Frame Type",
+          "type": "string"
+        },
+        "rhetorical_science": {
+          "const": "ILM_AL_MAANI_ISNAD",
+          "default": "ILM_AL_MAANI_ISNAD",
+          "title": "Rhetorical Science",
+          "type": "string"
+        },
+        "isnad_alaqa": {
+          "enum": [
+            "SABABIYYA",
+            "ZAMANIYYA",
+            "MAKANIYYA",
+            "MASDARIYYA",
+            "FAILIYYA",
+            "MAFULIYYA"
+          ],
+          "title": "Isnad Alaqa",
+          "type": "string"
+        },
+        "musnad": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "musnad_ilayhi_zahir": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "musnad_ilayhi_haqiqi": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "qarina": {
+          "$ref": "#/$defs/QarinaSpec"
+        }
+      },
+      "required": [
+        "isnad_alaqa",
+        "musnad",
+        "musnad_ilayhi_zahir",
+        "musnad_ilayhi_haqiqi",
+        "qarina"
+      ],
+      "title": "MajazAqliFrame",
+      "type": "object"
+    },
+    "MajazMursalFrame": {
+      "properties": {
+        "frame_type": {
+          "const": "MAJAZ_MURSAL",
+          "default": "MAJAZ_MURSAL",
+          "title": "Frame Type",
+          "type": "string"
+        },
+        "rhetorical_science": {
+          "const": "ILM_AL_BAYAN",
+          "default": "ILM_AL_BAYAN",
+          "title": "Rhetorical Science",
+          "type": "string"
+        },
+        "alaqa": {
+          "enum": [
+            "SABABIYYA",
+            "MUSABBABIYYA",
+            "JUZIYYA",
+            "KULLIYYA",
+            "MAHALLIYYA",
+            "HALLIYYA",
+            "ITIBAR_MA_KANA",
+            "ITIBAR_MA_YAKUNU",
+            "ALIYYA",
+            "MUJAWARA"
+          ],
+          "title": "Alaqa",
+          "type": "string"
+        },
+        "lafz_majazi": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "mana_haqiqi_murad": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "qarina": {
+          "$ref": "#/$defs/QarinaSpec"
+        }
+      },
+      "required": [
+        "alaqa",
+        "lafz_majazi",
+        "mana_haqiqi_murad",
+        "qarina"
+      ],
+      "title": "MajazMursalFrame",
+      "type": "object"
+    },
+    "QarinaSpec": {
+      "properties": {
+        "clue_nature": {
+          "enum": [
+            "LAFZIYYA",
+            "TARKIBIYYA_DAKHILIYYA",
+            "SIYAQIYYA_KHARIJIYYA"
+          ],
+          "title": "Clue Nature",
+          "type": "string"
+        },
+        "blocks_literal_meaning": {
+          "title": "Blocks Literal Meaning",
+          "type": "boolean"
+        },
+        "anchor_slices": {
+          "items": {
+            "$ref": "#/$defs/BaseSlice"
+          },
+          "title": "Anchor Slices",
+          "type": "array"
+        },
+        "explanation_ar": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation Ar"
+        }
+      },
+      "required": [
+        "clue_nature",
+        "blocks_literal_meaning"
+      ],
+      "title": "QarinaSpec",
+      "type": "object"
+    },
+    "RhetoricalArgument": {
+      "properties": {
+        "realization": {
+          "enum": [
+            "SURFACE",
+            "COVERT_PRONOUN",
+            "ELIDED_CONCEPT",
+            "NOT_APPLICABLE"
+          ],
+          "title": "Realization",
+          "type": "string"
+        },
+        "head_slice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BaseSlice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "extent_slices": {
+          "items": {
+            "$ref": "#/$defs/BaseSlice"
+          },
+          "title": "Extent Slices",
+          "type": "array"
+        },
+        "coref_clitic_slices": {
+          "items": {
+            "$ref": "#/$defs/BaseSlice"
+          },
+          "title": "Coref Clitic Slices",
+          "type": "array"
+        },
+        "governor_slice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BaseSlice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "nested_locus_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nested Locus Id"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "enum": [
+                "INSAN",
+                "MUASSASA_JAMA_A",
+                "GHAYBI_ROUHANI",
+                "HAYAWAN",
+                "NABAT",
+                "JAMAD_TABII",
+                "MASNU_MADDI",
+                "UDW_JASADI",
+                "MAKAN",
+                "ZAMAN",
+                "HADATH_HISSI",
+                "SIFA_HISSIYYA",
+                "HALA_NAFSIYYA_WIJDANIYYA",
+                "SIFA_KHULUQIYYA_IJTIMAIYYA",
+                "MANA_DHUHNI_MUJARRAD",
+                "MASHHAD_TARKIBI"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "concept_gloss_ar": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Concept Gloss Ar"
+        }
+      },
+      "required": [
+        "realization"
+      ],
+      "title": "RhetoricalArgument",
+      "type": "object"
+    },
+    "RhetoricalLocus": {
+      "properties": {
+        "locus_id": {
+          "title": "Locus Id",
+          "type": "string"
+        },
+        "context_sufficiency": {
+          "enum": [
+            "SELF_CONTAINED",
+            "CONTEXT_DEPENDENT"
+          ],
+          "title": "Context Sufficiency",
+          "type": "string"
+        },
+        "single_sentence_fallback": {
+          "anyOf": [
+            {
+              "enum": [
+                "SAME_AS_PRIMARY",
+                "LITERAL_DEFAULT_INSUFFICIENT_QARINA"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Single Sentence Fallback"
+        },
+        "locus_slices": {
+          "items": {
+            "$ref": "#/$defs/BaseSlice"
+          },
+          "minItems": 1,
+          "title": "Locus Slices",
+          "type": "array"
+        },
+        "analyses": {
+          "items": {
+            "$ref": "#/$defs/CandidateAnalysis"
+          },
+          "minItems": 1,
+          "title": "Analyses",
+          "type": "array"
+        }
+      },
+      "required": [
+        "locus_id",
+        "context_sufficiency",
+        "locus_slices",
+        "analyses"
+      ],
+      "title": "RhetoricalLocus",
+      "type": "object"
+    },
+    "TashbihFrame": {
+      "properties": {
+        "frame_type": {
+          "const": "TASHBIH",
+          "default": "TASHBIH",
+          "title": "Frame Type",
+          "type": "string"
+        },
+        "rhetorical_science": {
+          "const": "ILM_AL_BAYAN",
+          "default": "ILM_AL_BAYAN",
+          "title": "Rhetorical Science",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "MUFRAD",
+            "TAMTHILI",
+            "DIMNI",
+            "MAQLUB"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "pairing_topology": {
+          "default": "SINGLE",
+          "enum": [
+            "SINGLE",
+            "MALFUF",
+            "MAFRUQ",
+            "TASWIYA",
+            "JAM"
+          ],
+          "title": "Pairing Topology",
+          "type": "string"
+        },
+        "shared_adat": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "adat_pos": {
+          "anyOf": [
+            {
+              "enum": [
+                "HARF",
+                "ISM",
+                "FIL"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adat Pos"
+        },
+        "shared_wajh": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "pairings": {
+          "items": {
+            "$ref": "#/$defs/TashbihPair"
+          },
+          "minItems": 1,
+          "title": "Pairings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scope",
+        "pairings"
+      ],
+      "title": "TashbihFrame",
+      "type": "object"
+    },
+    "TashbihPair": {
+      "properties": {
+        "pair_id": {
+          "title": "Pair Id",
+          "type": "string"
+        },
+        "mushabbah": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "mushabbah_bihi": {
+          "$ref": "#/$defs/RhetoricalArgument"
+        },
+        "pair_adat": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RhetoricalArgument"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pair_wajh": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RhetoricalArgument"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "baligh_syntax": {
+          "anyOf": [
+            {
+              "enum": [
+                "MUBTADA_KHABAR",
+                "IDAFAT_MUSHABBAH_BIHI_ILA_MUSHABBAH",
+                "HAL_WA_SAHIBUHA",
+                "MAFUL_MUTLAQ"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baligh Syntax"
+        }
+      },
+      "required": [
+        "pair_id",
+        "mushabbah",
+        "mushabbah_bihi"
+      ],
+      "title": "TashbihPair",
+      "type": "object"
+    },
+    "UnitInterpretation": {
+      "description": "Whole-unit interpretation segmentation (rank 1 = canonical; rank 2..m = optional alternatives).",
+      "properties": {
+        "interpretation_rank": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Interpretation Rank",
+          "type": "integer"
+        },
+        "interpretation_note_ar": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interpretation Note Ar"
+        },
+        "loci": {
+          "items": {
+            "$ref": "#/$defs/RhetoricalLocus"
+          },
+          "title": "Loci",
+          "type": "array"
+        },
+        "inter_locus_relations": {
+          "items": {
+            "$ref": "#/$defs/InterLocusRelation"
+          },
+          "title": "Inter Locus Relations",
+          "type": "array"
+        }
+      },
+      "title": "UnitInterpretation",
+      "type": "object"
+    }
+  },
+  "description": "Layer 2 standoff rhetorical annotation (`annotations.jsonl`).",
+  "properties": {
+    "schema_version": {
+      "const": "2.1.0",
+      "default": "2.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "annotation_id": {
+      "title": "Annotation Id",
+      "type": "string"
+    },
+    "passage_id": {
+      "title": "Passage Id",
+      "type": "string"
+    },
+    "target_unit_id": {
+      "title": "Target Unit Id",
+      "type": "string"
+    },
+    "interpretations": {
+      "items": {
+        "$ref": "#/$defs/UnitInterpretation"
+      },
+      "minItems": 1,
+      "title": "Interpretations",
+      "type": "array"
+    },
+    "hard_negative_cues": {
+      "items": {
+        "$ref": "#/$defs/HardNegativeCue"
+      },
+      "title": "Hard Negative Cues",
+      "type": "array"
+    }
+  },
+  "required": [
+    "annotation_id",
+    "passage_id",
+    "target_unit_id"
+  ],
+  "title": "UnitAnnotationRecord",
+  "type": "object"
+}
