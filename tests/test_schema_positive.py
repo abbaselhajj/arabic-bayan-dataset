@@ -49,8 +49,8 @@ def test_all_v21_gold_records_validate_and_compute_properties(gold_v21_suite):
 def test_samples_store_pilot50_starter_and_urfiyya_lexicon():
     lex_path = REPO_ROOT / "lexicons" / "frozen_urfiyya_lexicon.json"
     lexicon = load_urfiyya_lexicon(lex_path)
-    assert lexicon.lexicon_version == "0.3.0"
-    assert len(lexicon.entries) == 62
+    assert lexicon.lexicon_version == "0.3.1"
+    assert len(lexicon.entries) == 63
     entry_map = {e.entry_id: e for e in lexicon.entries}
     assert {
         "urf_lex_0004_ras_almal",
@@ -60,6 +60,7 @@ def test_samples_store_pilot50_starter_and_urfiyya_lexicon():
         "urf_lex_0046_masdar",
         "urf_lex_0060_muashshir",
         "urf_lex_0061_akasa",
+        "urf_lex_0062_taslit_aldaw",
         "urf_lex_0192_tasaddara",
     }.issubset(entry_map.keys())
     assert "موجة" not in entry_map["urf_lex_0039_mawja"].surface_forms_base
@@ -68,6 +69,7 @@ def test_samples_store_pilot50_starter_and_urfiyya_lexicon():
     assert "طاولة المفاوضات" in entry_map["urf_lex_0045_tawilat_mufawadat"].surface_forms_base
     assert entry_map["urf_lex_0027_suyula"].example_base == "وفر البنك المركزي سيولة إضافية في المصارف"
     assert "يعكس" in entry_map["urf_lex_0061_akasa"].surface_forms_base
+    assert "تسليط الضوء" in entry_map["urf_lex_0062_taslit_aldaw"].surface_forms_base
 
     samples_report = validate_store(
         passages_path=REPO_ROOT / "data" / "samples" / "passages.jsonl",
@@ -103,6 +105,17 @@ def test_samples_store_pilot50_starter_and_urfiyya_lexicon():
     assert wild01_report.is_valid, wild01_report.format_summary()
     assert wild01_report.passage_count == 10
     assert wild01_report.annotation_count == 11
+
+    wild02_report = validate_store(
+        passages_path=REPO_ROOT / "data" / "wild_batch_02" / "passages.jsonl",
+        annotations_path=REPO_ROOT / "data" / "wild_batch_02" / "annotations.jsonl",
+        lexicon_path=lex_path,
+        require_non_empty=True,
+        expected_license_tier="COMMERCIAL_CORE",
+    )
+    assert wild02_report.is_valid, wild02_report.format_summary()
+    assert wild02_report.passage_count == 10
+    assert wild02_report.annotation_count == 11
 
 
 def test_core_profile_tashbih_without_optional_heavy_fields():

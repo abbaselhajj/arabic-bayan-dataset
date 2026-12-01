@@ -19,8 +19,9 @@ def test_raw_pool_jsonl_validates_strictly_commercial_core():
     assert raw_path.is_file(), f"Missing raw pool file: {raw_path}"
 
     lines = [ln for ln in raw_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    assert len(lines) == 60
+    assert len(lines) == 150
 
+    existing_bases = harvester.load_existing_base_texts()
     records = [PassageRecord.model_validate(json.loads(ln)) for ln in lines]
     seen_ids = set()
     pd_count = 0
@@ -31,6 +32,15 @@ def test_raw_pool_jsonl_validates_strictly_commercial_core():
         assert rec.passage_id not in seen_ids
         seen_ids.add(rec.passage_id)
         assert 1 <= len(rec.units) <= 3
+        assert "1816" not in rec.source_provenance
+
+        for u in rec.units:
+            assert len(u.text_display) <= 250
+            assert u.text_base not in existing_bases, (
+                f"Duplicate unit text_base vs annotated stores in {rec.passage_id}/{u.unit_id}"
+            )
+            if u.unit_kind == "POETIC_BAYT":
+                assert u.hemistich_spans is not None
 
         if rec.license_spdx == "Public-Domain":
             pd_count += 1
@@ -45,8 +55,8 @@ def test_raw_pool_jsonl_validates_strictly_commercial_core():
         else:
             raise AssertionError(f"Unexpected license_spdx in raw pool: {rec.license_spdx}")
 
-    assert pd_count == 30
-    assert ccby_count == 30
+    assert pd_count == 100
+    assert ccby_count == 50
 
 
 def test_doaj_license_guard_rejects_nc_nd_sa_and_non_arabic():

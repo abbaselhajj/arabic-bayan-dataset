@@ -1,8 +1,8 @@
 {
-  "lexicon_version": "0.3.0",
+  "lexicon_version": "0.3.1",
   "schema_version": "2.1.0",
   "reference_dictionary": "معجم اللغة العربية المعاصرة — أحمد مختار عمر",
-  "description": "v0.3.0 registry of conventionalized MSA dead metaphors (حقيقة عرفية / مجاز ميت). Expressions in this lexicon must be logged as TRAP_HAQIQA_URFIYYA_DEAD in hard_negative_cues rather than active 'Ilm al-Bayan loci, unless explicitly revived by novel tarshih (REVIVED_BY_TARSHIH).",
+  "description": "v0.3.1 registry of conventionalized MSA dead metaphors (حقيقة عرفية / مجاز ميت). Expressions in this lexicon must be logged as TRAP_HAQIQA_URFIYYA_DEAD in hard_negative_cues rather than active 'Ilm al-Bayan loci, unless explicitly revived by novel tarshih (REVIVED_BY_TARSHIH).",
   "entries": [
     {
       "entry_id": "urf_lex_0001_khatwa",
@@ -552,6 +552,15 @@
       "literal_origin_ar": "ارتداد الضوء أو الصورة عن سطح المرآة",
       "conventional_sense_ar": "الدلالة على أمر معنوي أو إظهاره بوضوح في السياق العلمي والإعلامي",
       "example_base": "يعكس التقرير تحسنا ملحوظا في مستوى الأداء"
+    },
+    {
+      "entry_id": "urf_lex_0062_taslit_aldaw",
+      "lemma_ar": "تسليط الضوء",
+      "surface_forms_base": ["تسليط الضوء", "سلط الضوء", "يسلط الضوء", "تسلط الضوء"],
+      "domain": "ACADEMIC_EXPOSITORY",
+      "literal_origin_ar": "توجيه شعاع ضوئي مادي على جسم أو موضع",
+      "conventional_sense_ar": "إبراز موضوع أو قضية بالشرح والتحليل والتركيز الإعلامي أو البحثي",
+      "example_base": "يسلط البحث الضوء على أسباب تراجع الإنتاج"
     },
     {
       "entry_id": "urf_lex_0192_tasaddara",
