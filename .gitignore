@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Google Drive one-way sync local cache
+.drive_sync_cache.json
+
