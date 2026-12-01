@@ -9,6 +9,7 @@ and strict classical invariants while enabling fast Core-profile authoring:
   `interpretations[]` / `analyses[]` are optional, while remaining fully validated when used.
 """
 
+import re
 import unicodedata
 from typing import Annotated, Dict, List, Literal, Optional, Set, Tuple, Union
 from pydantic import BaseModel, Field, model_validator
@@ -116,9 +117,17 @@ class PassageRecord(BaseModel):
 
     @model_validator(mode="after")
     def validate_passage_invariants(self):
-        if "NC" in self.license_spdx or "OpenITI" in self.source_provenance:
+        lic_lower = self.license_spdx.lower()
+        prov_lower = self.source_provenance.lower()
+        combined_lower = f"{lic_lower} {prov_lower}"
+        forbidden_substrings = ("openiti", "aramip", "bayan_")
+        has_nc_token = (
+            "nc" in lic_lower
+            or re.search(r"(?<![a-z0-9])nc(?![a-z0-9])", prov_lower) is not None
+        )
+        if has_nc_token or any(sub in combined_lower for sub in forbidden_substrings):
             raise ValueError(
-                "NC-restricted or OpenITI sources are forbidden in commercial-clean pools!"
+                "NC-restricted or forbidden sources (openiti, aramip, bayan_, nc) are forbidden in commercial-clean pools!"
             )
         if (
             self.license_tier == "COMMERCIAL_CORE"
@@ -456,11 +465,17 @@ class IstiaraFrame(BaseModel):
     def validate_istiara_invariants(self):
         if not self.qarina.blocks_literal_meaning:
             raise ValueError("IstiaraFrame requires qarina.blocks_literal_meaning == True")
-        if (
-            self.mention_mode in ("TASRIHIYYA", "TAMTHILIYYA")
-            and self.lafz_mustaar.realization != "SURFACE"
-        ):
-            raise ValueError(f"{self.mention_mode} requires SURFACE lafz_mustaar")
+        if self.mention_mode in ("TASRIHIYYA", "TAMTHILIYYA"):
+            if self.lafz_mustaar.realization != "SURFACE":
+                raise ValueError(f"{self.mention_mode} requires SURFACE lafz_mustaar")
+            if self.lazima_takhyiliyya.realization != "NOT_APPLICABLE":
+                raise ValueError(
+                    f"{self.mention_mode} requires lazima_takhyiliyya.realization == 'NOT_APPLICABLE'"
+                )
+            if self.mustaar_lahu.realization != "ELIDED_CONCEPT":
+                raise ValueError(
+                    f"{self.mention_mode} requires mustaar_lahu.realization == 'ELIDED_CONCEPT'"
+                )
         if self.mention_mode == "MAKNIYYA":
             if self.lafz_mustaar.realization != "NOT_APPLICABLE":
                 raise ValueError(
@@ -469,6 +484,14 @@ class IstiaraFrame(BaseModel):
             if self.mustaar_minhu.realization != "ELIDED_CONCEPT":
                 raise ValueError(
                     "MAKNIYYA requires mustaar_minhu.realization == 'ELIDED_CONCEPT'"
+                )
+            if self.lazima_takhyiliyya.realization != "SURFACE":
+                raise ValueError(
+                    "MAKNIYYA requires lazima_takhyiliyya.realization == 'SURFACE'"
+                )
+            if self.mustaar_lahu.realization not in ("SURFACE", "COVERT_PRONOUN"):
+                raise ValueError(
+                    "MAKNIYYA requires mustaar_lahu.realization in ('SURFACE', 'COVERT_PRONOUN')"
                 )
 
         # Strict Qazwinian non-overlap across ALL qarina.anchor_slices
@@ -771,6 +794,11 @@ class HardNegativeCue(BaseModel):
 
     @model_validator(mode="after")
     def check_urfiyya_lexicon_anchor(self):
+        for a, b in zip(self.slices, self.slices[1:]):
+            if a.unit_id == b.unit_id and a.end > b.start:
+                raise ValueError(
+                    f"Overlapping or unsorted HardNegativeCue slices: {a} vs {b}"
+                )
         if self.trap_type == "TRAP_HAQIQA_URFIYYA_DEAD" and not self.lexicon_entry_id:
             raise ValueError(
                 "TRAP_HAQIQA_URFIYYA_DEAD must reference a frozen_urfiyya_lexicon entry_id!"
@@ -809,6 +837,11 @@ class UnitAnnotationRecord(BaseModel):
             for loc in it.loci:
                 for cand in loc.analyses:
                     q = getattr(cand.frame, "qarina", None)
+                    if loc.context_sufficiency == "CONTEXT_DEPENDENT" and q is not None:
+                        if q.clue_nature != "SIYAQIYYA_KHARIJIYYA":
+                            raise ValueError(
+                                f"CONTEXT_DEPENDENT locus '{loc.locus_id}' requires qarina.clue_nature == 'SIYAQIYYA_KHARIJIYYA', got '{q.clue_nature}'"
+                            )
                     if q is not None and q.clue_nature == "SIYAQIYYA_KHARIJIYYA":
                         if loc.context_sufficiency != "CONTEXT_DEPENDENT":
                             raise ValueError(

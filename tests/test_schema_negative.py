@@ -460,7 +460,7 @@ def test_reject_license_contamination():
             ],
         )
 
-    with pytest.raises(ValidationError, match="OpenITI"):
+    with pytest.raises(ValidationError, match="forbidden sources"):
         PassageRecord(
             passage_id="psg_openiti",
             doc_work_id="openiti_01",
@@ -479,6 +479,124 @@ def test_reject_license_contamination():
                     text_base="العلم نافع",
                 )
             ],
+        )
+
+    # Case-insensitive forbidden sources: openiti, aramip, bayan_, nc
+    for bad_prov in (
+        "openiti_corpus_v2",
+        "AraMIP-Benchmark-2025",
+        "bayan_scraped_bench",
+        "Academic-CC-BY-NC-4.0-Corpus",
+    ):
+        with pytest.raises(ValidationError, match="forbidden sources"):
+            PassageRecord(
+                passage_id=f"psg_forbid_{bad_prov[:5]}",
+                doc_work_id="w1",
+                split_cluster_id="c3",
+                stream_pool="ENRICHED_TRAIN_DIAGNOSTIC",
+                license_tier="COMMERCIAL_CORE",
+                license_spdx="Public-Domain",
+                source_provenance=bad_prov,
+                text_register="MSA_EXPOSITORY",
+                units=[
+                    PassageUnit(
+                        unit_id="u0",
+                        unit_index=0,
+                        unit_kind="PROSE_SENTENCE",
+                        text_display="العِلْمُ نَافِعٌ",
+                        text_base="العلم نافع",
+                    )
+                ],
+            )
+
+
+def test_reject_istiara_mode_specific_pillar_violations():
+    b = "أنشبت المنية أظفارها"
+    # 1. MAKNIYYA missing SURFACE lazima_takhyiliyya
+    with pytest.raises(ValidationError, match="lazima_takhyiliyya.realization == 'SURFACE'"):
+        IstiaraFrame(
+            mention_mode="MAKNIYYA",
+            locus_morphology="ISM_JAMID_ASLIYYA",
+            mustaar_lahu=RhetoricalArgument(
+                realization="SURFACE", extent_slices=[mk_slice(b, "المنية", "WORD")]
+            ),
+            mustaar_minhu=RhetoricalArgument(
+                realization="ELIDED_CONCEPT", concept_gloss_ar="سبع"
+            ),
+            qarina=QarinaSpec(
+                clue_nature="LAFZIYYA",
+                blocks_literal_meaning=True,
+                anchor_slices=[mk_slice(b, "أظفار", "SUBWORD_STEM")],
+            ),
+        )
+
+    # 2. MAKNIYYA with ELIDED_CONCEPT mustaar_lahu
+    with pytest.raises(ValidationError, match="mustaar_lahu.realization in"):
+        IstiaraFrame(
+            mention_mode="MAKNIYYA",
+            locus_morphology="ISM_JAMID_ASLIYYA",
+            mustaar_lahu=RhetoricalArgument(
+                realization="ELIDED_CONCEPT", concept_gloss_ar="المنية"
+            ),
+            mustaar_minhu=RhetoricalArgument(
+                realization="ELIDED_CONCEPT", concept_gloss_ar="سبع"
+            ),
+            lazima_takhyiliyya=RhetoricalArgument(
+                realization="SURFACE", extent_slices=[mk_slice(b, "أظفار", "SUBWORD_STEM")]
+            ),
+            qarina=QarinaSpec(
+                clue_nature="LAFZIYYA",
+                blocks_literal_meaning=True,
+                anchor_slices=[mk_slice(b, "أظفار", "SUBWORD_STEM")],
+            ),
+        )
+
+    # 3. TASRIHIYYA with SURFACE lazima_takhyiliyya (must be NOT_APPLICABLE)
+    b_tas = "رأيت أسدا يخطب"
+    with pytest.raises(ValidationError, match="lazima_takhyiliyya.realization == 'NOT_APPLICABLE'"):
+        IstiaraFrame(
+            mention_mode="TASRIHIYYA",
+            locus_morphology="ISM_JAMID_ASLIYYA",
+            lafz_mustaar=RhetoricalArgument(
+                realization="SURFACE", extent_slices=[mk_slice(b_tas, "أسدا", "WORD")]
+            ),
+            mustaar_lahu=RhetoricalArgument(
+                realization="ELIDED_CONCEPT", concept_gloss_ar="خطيب"
+            ),
+            mustaar_minhu=RhetoricalArgument(
+                realization="SURFACE", extent_slices=[mk_slice(b_tas, "أسدا", "WORD")]
+            ),
+            lazima_takhyiliyya=RhetoricalArgument(
+                realization="SURFACE", extent_slices=[mk_slice(b_tas, "يخطب", "WORD")]
+            ),
+            qarina=QarinaSpec(
+                clue_nature="LAFZIYYA",
+                blocks_literal_meaning=True,
+                anchor_slices=[mk_slice(b_tas, "يخطب", "WORD")],
+            ),
+        )
+
+    # 4. TAMTHILIYYA with SURFACE mustaar_lahu (must be ELIDED_CONCEPT)
+    b_tam = "أراك تقدم رجلا وتؤخر أخرى"
+    with pytest.raises(ValidationError, match="mustaar_lahu.realization == 'ELIDED_CONCEPT'"):
+        IstiaraFrame(
+            mention_mode="TAMTHILIYYA",
+            locus_morphology="TARKIB_TAMTHILIYYA",
+            lafz_mustaar=RhetoricalArgument(
+                realization="SURFACE",
+                extent_slices=[mk_slice(b_tam, "تقدم رجلا وتؤخر أخرى", "CLAUSE")],
+            ),
+            mustaar_lahu=RhetoricalArgument(
+                realization="SURFACE", extent_slices=[mk_slice(b_tam, "ك", "SUBWORD_ENCLITIC", start_from=3)]
+            ),
+            mustaar_minhu=RhetoricalArgument(
+                realization="SURFACE",
+                extent_slices=[mk_slice(b_tam, "تقدم رجلا وتؤخر أخرى", "CLAUSE")],
+            ),
+            qarina=QarinaSpec(
+                clue_nature="TARKIBIYYA_DAKHILIYYA",
+                blocks_literal_meaning=True,
+            ),
         )
 
 
@@ -515,7 +633,52 @@ def test_reject_invalid_context_gate_fallback_and_urfiyya_anchor():
             ],
         )
 
-    # 2. SIYAQIYYA_KHARIJIYYA pointing only to target_unit_id (no external unit)
+    # 2. CONTEXT_DEPENDENT with non-external clue_nature (e.g. LAFZIYYA) MUST fail
+    with pytest.raises(ValidationError, match="requires qarina.clue_nature == 'SIYAQIYYA_KHARIJIYYA'"):
+        UnitAnnotationRecord(
+            annotation_id="ann_ctx_wrong_clue",
+            passage_id="psg_1",
+            target_unit_id="u0",
+            interpretations=[
+                UnitInterpretation(
+                    interpretation_rank=1,
+                    loci=[
+                        RhetoricalLocus(
+                            locus_id="loc_1",
+                            context_sufficiency="CONTEXT_DEPENDENT",
+                            locus_slices=[mk_slice(u_b, "الأسد", "WORD", unit_id="u0")],
+                            analyses=[
+                                CandidateAnalysis(
+                                    frame=IstiaraFrame(
+                                        mention_mode="TASRIHIYYA",
+                                        locus_morphology="ISM_JAMID_ASLIYYA",
+                                        lafz_mustaar=RhetoricalArgument(
+                                            realization="SURFACE",
+                                            extent_slices=[mk_slice(u_b, "الأسد", "WORD", unit_id="u0")],
+                                        ),
+                                        mustaar_lahu=RhetoricalArgument(
+                                            realization="ELIDED_CONCEPT", concept_gloss_ar="قائد"
+                                        ),
+                                        mustaar_minhu=RhetoricalArgument(
+                                            realization="SURFACE",
+                                            extent_slices=[mk_slice(u_b, "الأسد", "WORD", unit_id="u0")],
+                                        ),
+                                        qarina=QarinaSpec(
+                                            clue_nature="LAFZIYYA",
+                                            blocks_literal_meaning=True,
+                                            anchor_slices=[mk_slice(u_b, "الساحة", "WORD", unit_id="u0")],
+                                            explanation_ar="قرينة لفظية داخلية لا تصح مع الاعتماد السياقي الخارجي",
+                                        ),
+                                    )
+                                )
+                            ],
+                        )
+                    ],
+                )
+            ],
+        )
+
+    # 3. SIYAQIYYA_KHARIJIYYA pointing only to target_unit_id (no external unit)
     with pytest.raises(ValidationError, match="neighboring passage unit"):
         UnitAnnotationRecord(
             annotation_id="ann_bad_ctx",
@@ -560,15 +723,36 @@ def test_reject_invalid_context_gate_fallback_and_urfiyya_anchor():
             ],
         )
 
-    # 3. TRAP_HAQIQA_URFIYYA_DEAD without lexicon_entry_id
+    # 4. TRAP_HAQIQA_URFIYYA_DEAD without lexicon_entry_id
     with pytest.raises(ValidationError, match="frozen_urfiyya_lexicon"):
         HardNegativeCue(
             trap_type="TRAP_HAQIQA_URFIYYA_DEAD",
             slices=[mk_slice("رأس المال", "رأس المال", "PHRASE")],
         )
 
+    # 5. Unsorted or overlapping slices in HardNegativeCue MUST fail
+    b_hn = "حماية رأس المال اليوم"
+    with pytest.raises(ValidationError, match="Overlapping or unsorted HardNegativeCue slices"):
+        HardNegativeCue(
+            trap_type="TRAP_HAQIQA_URFIYYA_DEAD",
+            lexicon_entry_id="urf_lex_0004_ras_almal",
+            slices=[
+                mk_slice(b_hn, "المال", "WORD"),
+                mk_slice(b_hn, "رأس", "WORD"),
+            ],
+        )
+    with pytest.raises(ValidationError, match="Overlapping or unsorted HardNegativeCue slices"):
+        HardNegativeCue(
+            trap_type="TRAP_HAQIQA_URFIYYA_DEAD",
+            lexicon_entry_id="urf_lex_0004_ras_almal",
+            slices=[
+                mk_slice(b_hn, "رأس المال", "PHRASE"),
+                mk_slice(b_hn, "المال", "WORD"),
+            ],
+        )
 
-def test_reject_cross_layer_mismatch_and_store_validator_bilingual_errors(
+
+def test_reject_cross_layer_mismatch_hard_negative_locus_overlap_and_cli_errors(
     tmp_path, gold_v21_suite, capsys
 ):
     passages, annotations = gold_v21_suite
@@ -581,7 +765,21 @@ def test_reject_cross_layer_mismatch_and_store_validator_bilingual_errors(
     with pytest.raises(ValueError, match="Slice text mismatch"):
         validate_annotation_against_passage(bad_ann, passages[0])
 
-    # 2. Store validator & CLI bilingual diagnostics on broken JSONL store
+    # 2. HardNegativeCue overlapping active RhetoricalLocus in interpretations[0]
+    #    (without novelty_tier == 'REVIVED_BY_TARSHIH') MUST fail
+    overlap_ann = annotations[0].model_copy(deep=True)
+    b0 = passages[0].units[0].text_base
+    overlap_ann.hard_negative_cues = [
+        HardNegativeCue(
+            trap_type="TRAP_LITERAL_IDAFAT_GENITIVE",
+            slices=[mk_slice(b0, "المنية", "WORD", unit_id="u0")],
+            reason_ar="تداخل خاطئ مع موضع استعارة نشط غير محيى بالترشيح",
+        )
+    ]
+    with pytest.raises(ValueError, match="overlaps active RhetoricalLocus"):
+        validate_annotation_against_passage(overlap_ann, passages[0])
+
+    # 3. Store validator & CLI bilingual diagnostics on broken JSONL store
     p_file = tmp_path / "passages.jsonl"
     a_file = tmp_path / "annotations.jsonl"
 

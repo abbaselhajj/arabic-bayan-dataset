@@ -114,8 +114,8 @@ def _translate_error_to_arabic(msg: str) -> str:
         return "يحتوي text_display على محارف خفية (اتجاه أو عرض صفري)؛ استخدم sanitize_display_text لتنظيف النص."
     if "NFC-normalized" in msg:
         return "يجب تطبيع text_display بصيغة Unicode NFC قبل الحفظ."
-    if "NC-restricted or OpenITI" in msg or "COMMERCIAL_CORE" in msg or "SHAREALIKE_ISOLATED" in msg:
-        return "مخالفة لعزل الرخص القانونية: يمنع إدخال مصادر غير تجارية (NC/OpenITI) أو خلط رخص المشاع الإبداعي المتشابه (SA) مع النواة التجارية."
+    if "NC-restricted" in msg or "forbidden sources" in msg or "COMMERCIAL_CORE" in msg or "SHAREALIKE_ISOLATED" in msg:
+        return "مخالفة لعزل الرخص القانونية: يمنع إدخال مصادر غير تجارية أو محظورة (openiti, aramip, bayan_, nc) أو خلط رخص SA مع النواة التجارية."
     if "Qazwini disjointness violation" in msg:
         return "مخالفة لقاعدة القزويني: لا يجوز تداخل مواضع الترشيح أو التجريد مع ألفاظ القرينة المانعة."
     if "blocks_literal_meaning == True" in msg:
@@ -124,8 +124,8 @@ def _translate_error_to_arabic(msg: str) -> str:
         return "القرينة في الكناية غير مانعة من إرادة المعنى الأصلي (blocks_literal_meaning: false)."
     if "concept_gloss_ar" in msg:
         return "الركن المقدر (ELIDED_CONCEPT) يتطلب شرحاً عربياً موجزاً في حقل concept_gloss_ar."
-    if "Slice length" in msg or "Invalid slice bounds" in msg:
-        return "حدود المقطع النصي [start, end] لا تطابق طول النص المستخرج (end - start != len(text))."
+    if "Slice length" in msg or "Invalid slice bounds" in msg or "Overlapping or unsorted" in msg:
+        return "حدود المقطع النصي غير صالحة أو أن المقاطع متداخلة/غير مرتبة تصاعدياً."
     if "Slice text mismatch" in msg:
         return "النص المحدد في المقطع لا يطابق الحروف المقابلة في text_base للوحدة المستهدفة."
     if "head_slice" in msg and "extent_slices" in msg:
@@ -137,7 +137,9 @@ def _translate_error_to_arabic(msg: str) -> str:
     if "MALFUF" in msg or "MAFRUQ" in msg or "pairing_topology" in msg:
         return "عدم تطابق بنية التعدد (pairing_topology) مع عدد الأزواج أو ترتيب المشبه والمشبه به على السطح."
     if "SIYAQIYYA_KHARIJIYYA" in msg or "SELF_CONTAINED" in msg or "CONTEXT_DEPENDENT" in msg:
-        return "تعارض في بوابة السياق: القرينة السياقية الخارجية تتطلب CONTEXT_DEPENDENT وربطاً بوحدة مجاورة في الفقرة."
+        return "تعارض في بوابة السياق: الموضع المعتمد على السياق (CONTEXT_DEPENDENT) يشترط قرينة سياقية خارجية (SIYAQIYYA_KHARIJIYYA) مرتبطة بوحدة مجاورة."
+    if "HardNegativeCue" in msg and "overlaps active RhetoricalLocus" in msg:
+        return "تداخل متناقض بين مصيدة نفي حرفي (HardNegativeCue) وموضع بياني نشط (RhetoricalLocus) دون إحياء بالترشيح (REVIVED_BY_TARSHIH)."
     if "frozen_urfiyya_lexicon" in msg:
         return "مصيدة الحقيقة العرفية (TRAP_HAQIQA_URFIYYA_DEAD) تتطلب معرفاً صالحاً من معجم المجازات الميتة (frozen_urfiyya_lexicon.json)."
     if "nested_locus_id" in msg:
@@ -208,6 +210,29 @@ def validate_annotation_against_passage(
 
     verify_slices(ann.interpretations)
     verify_slices(ann.hard_negative_cues)
+
+    # Disallow overlap between HardNegativeCue slices and active RhetoricalLocus slices
+    # in interpretations[0], unless the locus has novelty_tier == "REVIVED_BY_TARSHIH".
+    if ann.interpretations and ann.hard_negative_cues:
+        for loc in ann.interpretations[0].loci:
+            is_revived = any(
+                cand.novelty_tier == "REVIVED_BY_TARSHIH" for cand in loc.analyses
+            )
+            if is_revived:
+                continue
+            for ls in loc.locus_slices:
+                for cue_idx, cue in enumerate(ann.hard_negative_cues):
+                    for cs in cue.slices:
+                        if (
+                            cs.unit_id == ls.unit_id
+                            and cs.start < ls.end
+                            and ls.start < cs.end
+                        ):
+                            raise ValueError(
+                                f"HardNegativeCue[{cue_idx}] ({cue.trap_type} at [{cs.start}:{cs.end}]) "
+                                f"overlaps active RhetoricalLocus '{loc.locus_id}' ([{ls.start}:{ls.end}]) "
+                                f"without novelty_tier=='REVIVED_BY_TARSHIH'"
+                            )
 
     if lexicon_ids is not None:
         for idx, cue in enumerate(ann.hard_negative_cues):

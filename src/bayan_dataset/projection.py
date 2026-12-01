@@ -42,14 +42,25 @@ ONE_TO_ONE_CHAR_NORM: Dict[str, str] = {
     "\u0671": "\u0627",  # Alef Wasla (ٱ) -> Bare Alef (ا) (1-to-1 length preserving)
 }
 
+NON_ASCII_SPACE_CHARS: Set[str] = {
+    "\u00a0",  # NBSP (No-Break Space)
+    "\u202f",  # NNBSP (Narrow No-Break Space)
+    "\u2009",  # Thin Space
+}
+
 
 def sanitize_display_text(raw_text: str) -> str:
     """Canonicalize raw input into clean stored `text_display`.
 
     1. Removes invisible zero-width / bidi formatting characters.
-    2. Applies Unicode NFC normalization so decomposed hamzas/maddas compose cleanly.
+    2. Normalizes non-breaking / narrow spaces (`\\u00a0`, `\\u202f`, `\\u2009`) to `" "`.
+    3. Applies Unicode NFC normalization so decomposed hamzas/maddas compose cleanly.
     """
-    cleaned = "".join(ch for ch in raw_text if ch not in INVISIBLE_FORMAT_CHARS)
+    cleaned = "".join(
+        " " if ch in NON_ASCII_SPACE_CHARS else ch
+        for ch in raw_text
+        if ch not in INVISIBLE_FORMAT_CHARS
+    )
     return unicodedata.normalize("NFC", cleaned)
 
 

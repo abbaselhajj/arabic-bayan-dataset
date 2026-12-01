@@ -41,6 +41,20 @@ def test_sanitize_display_text_strips_invisible_bidi_and_zw_chars():
     assert project_to_base(dirty)[0] == "أنشبت المنية أظفارها"
 
 
+def test_sanitize_display_text_normalizes_non_breaking_and_narrow_spaces():
+    # NBSP (\u00a0), NNBSP (\u202f), and Thin Space (\u2009) -> regular ASCII " " before NFC
+    raw = unicodedata.normalize(
+        "NFD", "أَنْشَبَتِ\u00a0المَنِيَّةُ\u202fأَظْفَارَهَا\u2009سَرِيعًا"
+    )
+    clean_disp = sanitize_display_text(raw)
+    assert clean_disp == "أَنْشَبَتِ المَنِيَّةُ أَظْفَارَهَا سَرِيعًا"
+    assert "\u00a0" not in clean_disp
+    assert "\u202f" not in clean_disp
+    assert "\u2009" not in clean_disp
+    base, _ = project_to_base(clean_disp)
+    assert base == "أنشبت المنية أظفارها سريعا"
+
+
 def test_tatweel_dagger_alef_and_alef_wasla_projection():
     # Tatweel (\u0640) and dagger alef (\u0670) stripped; Alef Wasla (\u0671) -> bare Alef (\u0627)
     display = "بِـسْمِ ٱللهِ الرَّحْمٰنِ"

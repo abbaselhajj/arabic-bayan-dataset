@@ -337,6 +337,107 @@ def test_core_profile_literal_unit_defaults_interpretations():
     assert ann.interpretations[0].loci == []
 
 
+def test_core_profile_revived_by_tarshih_allows_hard_negative_overlap_and_covert_makniyya():
+    # 1. Dead metaphor revived by novel tarshih is allowed to overlap a HardNegativeCue
+    disp = "خَطَتِ اللَّجْنَةُ خُطْوَةً تَعَثَّرَتْ قَدَمُهَا فِي الوَحْلِ"
+    base, _ = project_to_base(disp)
+    psg = PassageRecord(
+        passage_id="psg_revived_01",
+        doc_work_id="doc_revived_01",
+        split_cluster_id="cl_revived_01",
+        stream_pool="ENRICHED_TRAIN_DIAGNOSTIC",
+        license_tier="COMMERCIAL_CORE",
+        license_spdx="CC0-1.0",
+        source_provenance="InHouse-CC0",
+        text_register="MSA_LITERARY",
+        units=[
+            PassageUnit(
+                unit_id="u0",
+                unit_index=0,
+                unit_kind="PROSE_SENTENCE",
+                text_display=disp,
+                text_base=base,
+            )
+        ],
+    )
+    ann = UnitAnnotationRecord(
+        annotation_id="ann_revived_01",
+        passage_id="psg_revived_01",
+        target_unit_id="u0",
+        interpretations=[
+            UnitInterpretation(
+                loci=[
+                    RhetoricalLocus(
+                        locus_id="loc_revived",
+                        context_sufficiency="SELF_CONTAINED",
+                        locus_slices=[mk_slice(base, "خطوة تعثرت قدمها", "CLAUSE")],
+                        analyses=[
+                            CandidateAnalysis(
+                                novelty_tier="REVIVED_BY_TARSHIH",
+                                frame=IstiaraFrame(
+                                    mention_mode="TASRIHIYYA",
+                                    locus_morphology="ISM_JAMID_ASLIYYA",
+                                    lafz_mustaar=RhetoricalArgument(
+                                        realization="SURFACE",
+                                        extent_slices=[mk_slice(base, "خطوة", "WORD")],
+                                    ),
+                                    mustaar_lahu=RhetoricalArgument(
+                                        realization="ELIDED_CONCEPT",
+                                        concept_gloss_ar="إجراء متعثر",
+                                    ),
+                                    mustaar_minhu=RhetoricalArgument(
+                                        realization="SURFACE",
+                                        extent_slices=[mk_slice(base, "خطوة", "WORD")],
+                                    ),
+                                    qarina=QarinaSpec(
+                                        clue_nature="LAFZIYYA",
+                                        blocks_literal_meaning=True,
+                                        anchor_slices=[mk_slice(base, "اللجنة", "WORD")],
+                                    ),
+                                ),
+                            )
+                        ],
+                    )
+                ]
+            )
+        ],
+        hard_negative_cues=[
+            HardNegativeCue(
+                trap_type="TRAP_HAQIQA_URFIYYA_DEAD",
+                slices=[mk_slice(base, "خطوة", "WORD")],
+                lexicon_entry_id="urf_lex_0001_khatwa",
+                reason_ar="أصلها حقيقة عرفية أحييت بالترشيح",
+            )
+        ],
+    )
+    validate_annotation_against_passage(ann, psg, lexicon_ids={"urf_lex_0001_khatwa"})
+
+    # 2. MAKNIYYA with COVERT_PRONOUN mustaar_lahu and SURFACE lazima_takhyiliyya
+    b_cov = "أنشبت أظفارها في الفريسة"
+    mak_cov = IstiaraFrame(
+        mention_mode="MAKNIYYA",
+        locus_morphology="ISM_JAMID_ASLIYYA",
+        mustaar_lahu=RhetoricalArgument(
+            realization="COVERT_PRONOUN",
+            governor_slice=mk_slice(b_cov, "أنشبت", "WORD"),
+        ),
+        mustaar_minhu=RhetoricalArgument(
+            realization="ELIDED_CONCEPT",
+            concept_gloss_ar="سبع مفترس",
+        ),
+        lazima_takhyiliyya=RhetoricalArgument(
+            realization="SURFACE",
+            extent_slices=[mk_slice(b_cov, "أظفار", "SUBWORD_STEM")],
+        ),
+        qarina=QarinaSpec(
+            clue_nature="LAFZIYYA",
+            blocks_literal_meaning=True,
+            anchor_slices=[mk_slice(b_cov, "أظفار", "SUBWORD_STEM")],
+        ),
+    )
+    assert mak_cov.mustaar_lahu.realization == "COVERT_PRONOUN"
+
+
 def test_exported_json_schemas_are_valid_and_in_sync():
     schema_dir = REPO_ROOT / "docs" / "schema"
     expected = generate_json_schemas()
