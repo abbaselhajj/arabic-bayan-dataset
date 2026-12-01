@@ -1,0 +1,100 @@
+"""Tests for Phase-2 raw passage pool (`data/raw_pool/passages_raw.jsonl`) and harvester guards."""
+
+import json
+import sys
+from pathlib import Path
+
+from bayan_dataset import PassageRecord
+from tests.conftest import REPO_ROOT
+
+SCRIPTS_DIR = REPO_ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import harvest_raw_pool as harvester  # noqa: E402
+
+
+def test_raw_pool_jsonl_validates_strictly_commercial_core():
+    raw_path = REPO_ROOT / "data" / "raw_pool" / "passages_raw.jsonl"
+    assert raw_path.is_file(), f"Missing raw pool file: {raw_path}"
+
+    lines = [ln for ln in raw_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    assert len(lines) == 60
+
+    records = [PassageRecord.model_validate(json.loads(ln)) for ln in lines]
+    seen_ids = set()
+    pd_count = 0
+    ccby_count = 0
+
+    for rec in records:
+        assert rec.license_tier == "COMMERCIAL_CORE"
+        assert rec.passage_id not in seen_ids
+        seen_ids.add(rec.passage_id)
+        assert 1 <= len(rec.units) <= 3
+
+        if rec.license_spdx == "Public-Domain":
+            pd_count += 1
+            assert "ar.wikisource.org/wiki/" in rec.source_provenance
+            assert "revid=" in rec.source_provenance
+            assert rec.text_register in ("CLASSICAL_PROSE", "CLASSICAL_POETRY")
+        elif rec.license_spdx == "CC-BY-4.0":
+            ccby_count += 1
+            assert "DOAJ-CC-BY-4.0" in rec.source_provenance
+            assert "https://" in rec.source_provenance or "http://" in rec.source_provenance
+            assert rec.text_register in ("MSA_EXPOSITORY", "MSA_JOURNALISTIC")
+        else:
+            raise AssertionError(f"Unexpected license_spdx in raw pool: {rec.license_spdx}")
+
+    assert pd_count == 30
+    assert ccby_count == 30
+
+
+def test_doaj_license_guard_rejects_nc_nd_sa_and_non_arabic():
+    # Pure CC BY 4.0 Arabic journal -> True
+    valid_jb = {
+        "language": ["AR", "EN"],
+        "license": [
+            {
+                "type": "CC BY",
+                "BY": True,
+                "NC": False,
+                "ND": False,
+                "SA": False,
+                "url": "https://creativecommons.org/licenses/by/4.0/",
+            }
+        ],
+    }
+    ok, url = harvester.is_strictly_cc_by_40_journal(valid_jb)
+    assert ok is True
+    assert "by/4.0" in url
+
+    # Reject CC BY-NC, CC BY-SA, CC BY-ND, or non-Arabic journals
+    for bad_lic in (
+        {"type": "CC BY-NC", "BY": True, "NC": True, "ND": False, "SA": False, "url": "https://creativecommons.org/licenses/by-nc/4.0/"},
+        {"type": "CC BY-SA", "BY": True, "NC": False, "ND": False, "SA": True, "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+        {"type": "CC BY-ND", "BY": True, "NC": False, "ND": True, "SA": False, "url": "https://creativecommons.org/licenses/by-nd/4.0/"},
+        {"type": "CC BY", "BY": True, "NC": False, "ND": False, "SA": False, "url": "https://creativecommons.org/licenses/by-nc/4.0/"},
+    ):
+        ok_bad, _ = harvester.is_strictly_cc_by_40_journal(
+            {"language": ["AR"], "license": [bad_lic]}
+        )
+        assert ok_bad is False
+
+    ok_non_ar, _ = harvester.is_strictly_cc_by_40_journal(
+        {"language": ["EN"], "license": valid_jb["license"]}
+    )
+    assert ok_non_ar is False
+
+
+def test_clean_fusha_unit_rejects_dialect_and_latin_noise():
+    assert harvester.is_clean_fusha_unit(
+        "تسهم السياسات الاقتصادية الرشيدة في تعزيز الاستقرار المالي والتنمية المستدامة."
+    )
+    # Dialectal marker ("عشان" / "اللي") rejected
+    assert not harvester.is_clean_fusha_unit(
+        "الناس اللي بتشتغل عشان تحقق مكاسب سريعة في السوق المحلي النهارده."
+    )
+    # Embedded Latin tokens rejected
+    assert not harvester.is_clean_fusha_unit(
+        "اعتمدت الدراسة على نموذج Statistical Regression في تحليل البيانات المالية."
+    )
