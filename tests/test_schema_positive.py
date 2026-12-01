@@ -84,11 +84,12 @@ def test_samples_store_pilot50_starter_and_urfiyya_lexicon():
         passages_path=REPO_ROOT / "data" / "pilot_50" / "passages.jsonl",
         annotations_path=REPO_ROOT / "data" / "pilot_50" / "annotations.jsonl",
         lexicon_path=lex_path,
-        require_non_empty=False,
+        require_non_empty=True,
+        expected_license_tier="COMMERCIAL_CORE",
     )
     assert pilot_report.is_valid, pilot_report.format_summary()
-    assert pilot_report.passage_count == 0
-    assert pilot_report.annotation_count == 0
+    assert pilot_report.passage_count == 30
+    assert pilot_report.annotation_count == 30
 
 
 def test_core_profile_tashbih_without_optional_heavy_fields():

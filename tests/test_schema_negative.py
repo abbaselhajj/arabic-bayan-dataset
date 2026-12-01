@@ -818,4 +818,8 @@ def test_reject_cross_layer_mismatch_hard_negative_locus_overlap_and_cli_errors(
     assert "FAIL" in captured.out
 
     # Empty store fails when --require-non-empty is passed
-    assert cli_main([str(REPO_ROOT / "data" / "pilot_50"), "--require-non-empty"]) == 1
+    empty_dir = tmp_path / "empty_store"
+    empty_dir.mkdir()
+    (empty_dir / "passages.jsonl").write_text("", encoding="utf-8")
+    (empty_dir / "annotations.jsonl").write_text("", encoding="utf-8")
+    assert cli_main([str(empty_dir), "--require-non-empty"]) == 1
