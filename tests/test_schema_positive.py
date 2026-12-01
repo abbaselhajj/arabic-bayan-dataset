@@ -88,8 +88,8 @@ def test_samples_store_pilot50_starter_and_urfiyya_lexicon():
         expected_license_tier="COMMERCIAL_CORE",
     )
     assert pilot_report.is_valid, pilot_report.format_summary()
-    assert pilot_report.passage_count == 30
-    assert pilot_report.annotation_count == 30
+    assert pilot_report.passage_count == 50
+    assert pilot_report.annotation_count == 50
 
 
 def test_core_profile_tashbih_without_optional_heavy_fields():
