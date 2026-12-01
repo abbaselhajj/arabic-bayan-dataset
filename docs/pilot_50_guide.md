@@ -9,11 +9,12 @@ Fast operational guide for hand-authoring our first 50 real passages in `data/pi
 1. **Sanitize & slice on `text_base`** (never count offsets on vocalized `text_display`):
    ```bash
    python3 -c '
+   import re
    from bayan_dataset import sanitize_display_text, project_to_base
-   d = sanitize_display_text("العِلْمُ نُورٌ يَهْدِي العُقُولَ.")
+   d = sanitize_display_text("العِلْمُ نُورٌ.")
    b, _ = project_to_base(d)
    print("display:", d, "\nbase   :", b)
-   print({ tok: (b.index(tok), b.index(tok)+len(tok)) for tok in b.split() })
+   print([(m.group(), m.start(), m.end()) for m in re.finditer(r"\S+", b)])
    '
    ```
 2. **Append JSON lines** to `data/pilot_50/passages.jsonl` (once per passage) and `data/pilot_50/annotations.jsonl` (one record per annotated unit).
@@ -31,7 +32,7 @@ Fast operational guide for hand-authoring our first 50 real passages in `data/pi
 | # | Rule | Convention & `granularity` | Example on `text_base` |
 | :- | :--- | :--- | :--- |
 | **1** | **Definite Article (`الـ`)** | **Keep attached** to the noun (`WORD`, or `SUBWORD_STEM` only if another clitic was stripped). | `المنية` `[6, 12]` (`WORD`); in `والكرم` strip `و` -> `الكرم` (`SUBWORD_STEM`) |
-| **2** | **Proclitics (`و، ف، ب، ك، ل، س`)** | **Strip** discourse/conjunction prefixes (`و، ف`) from rhetoric spans. **Split** `كـ` when it is `أداة التشبيه` or `TRAP_TAXONOMIC_KAF`. | `وابتسمت` -> `ابتسمت` `[1, 7]` (`SUBWORD_STEM`)<br>`كالنور` -> `ك` (`SUBWORD_PROCLITIC`) + `النور` (`SUBWORD_STEM`) |
+| **2** | **Proclitics (`و، ف، ب، ك، ل، س`)** | **Strip** discourse/conjunction prefixes (`و، ف`) and future `سـ` on verbs (`سيبتسم` -> `يبتسم` `SUBWORD_STEM`). **Strip** prepositional `بـ`/`لـ` when governing a single-word `lafz_mustaar`/`lafz_majazi` (`بحبل` -> `حبل` `SUBWORD_STEM`; note orthographic `لـ + الـ -> للـ`, e.g. `للنور` -> stem `لنور` after initial `ل`). **Split** `كـ` when it is `أداة التشبيه` or `TRAP_TAXONOMIC_KAF`. | `وابتسمت` -> `ابتسمت` `[1, 7]` (`SUBWORD_STEM`)<br>`كالنور` -> `ك` (`SUBWORD_PROCLITIC`) + `النور` (`SUBWORD_STEM`) |
 | **3** | **Pronominal Enclitics (`ـه، ـها، ـهم، ـك، ـي، ـنا`)** | **Split** into `SUBWORD_STEM` + `SUBWORD_ENCLITIC` whenever the pronoun fills a distinct role (`coref_clitic_slices`, `mawsuf_anchor`). Keep whole (`WORD`) if undifferentiated. | `أظفارها` -> `أظفار` `[13, 18]` (`SUBWORD_STEM`) + `ها` `[18, 20]` (`SUBWORD_ENCLITIC` in `mustaar_lahu.coref_clitic_slices`) |
 | **4** | **Multi-Word & Discontinuous Spans** | Use `PHRASE` for noun/prep phrases, `CLAUSE` for predicative clauses. For discontinuous constituents, pass **ordered, non-overlapping slices**—omit intervening words/conjunctions. | `قلوب الطير رطبا ويابسا` -> pair 2 `extent_slices`: `["قلوب الطير" (PHRASE), "يابسا" (SUBWORD_STEM)]` |
 
@@ -43,7 +44,7 @@ Fast operational guide for hand-authoring our first 50 real passages in `data/pi
    - Literal truth **impossible** in context (`blocks_literal_meaning: true`) -> **`ISTIARA`** (similarity relation `المشابهة`) or **`MAJAZ_MURSAL`** (non-similarity relation: `JUZIYYA`, `MAHALLIYYA`, `SABABIYYA`, etc.).
    - Literal truth **possible** alongside intended implication (`blocks_literal_meaning: false`, e.g. `نظيف اليد`, `المجد بين ثوبيه`) -> **`KINAYA`** (`SIFA`, `MAWSUF`, or `NISBA`).
 2. **`Tashbīh Balīgh` vs `Istiʿāra` (Both Poles vs One Pole):**
-   - **Both** `mushabbah` and `mushabbah_bihi` appear on the surface (`العلم نور`, `نور العلم`) -> **`TASHBIH`** (`BALIGH` with `baligh_syntax`), **never** `ISTIARA`.
+   - **Both** `mushabbah` and `mushabbah_bihi` appear on the surface (`العلم نور`, `نور العلم`) -> **`TASHBIH`** (`BALIGH` with `baligh_syntax`), **never** `ISTIARA`. Note: `baligh_syntax: "MUBTADA_KHABAR"` covers *المبتدأ والخبر وما أصلهما ذلك* (including `إنّ وأخواتها`, `كان وأخواتها`, and `ظنّ وأخواتها`).
    - **Only vehicle** (`المشبه به`) surfaced (`رأيت أسدا يخطب`) -> **`ISTIARA` (`TASRIHIYYA`)**.
    - **Only tenor** (`المشبه`) surfaced + attribute of elided vehicle (`أنشبت المنية أظفارها`) -> **`ISTIARA` (`MAKNIYYA`)**.
 3. **Qarīna vs Tarshīḥ Disjointness (عدم التداخل):**
@@ -51,7 +52,7 @@ Fast operational guide for hand-authoring our first 50 real passages in `data/pi
 4. **Dead Metaphors (`حقيقة عرفية`) vs Active Bayān:**
    - Conventionalized MSA terms in `lexicons/frozen_urfiyya_lexicon.json` (`رأس المال`, `جدول الأعمال`, `خارطة طريق`, `تتصدر`) get **0 loci**; log them in `hard_negative_cues` (`TRAP_HAQIQA_URFIYYA_DEAD` + `lexicon_entry_id`) unless freshly revived by novel `TARSHIH` (`novelty_tier: "REVIVED_BY_TARSHIH"`).
 5. **Context Gate (`SELF_CONTAINED` vs `CONTEXT_DEPENDENT`):**
-   - Default to `SELF_CONTAINED`. Use `CONTEXT_DEPENDENT` + `clue_nature: "SIYAQIYYA_KHARIJIYYA"` + `explanation_ar` **only** when the blocking clue lies in another `PassageUnit` (`u0`, `u2`, etc.).
+   - Default to `SELF_CONTAINED`—including single-unit passages that carry situational metadata in `maqam_note_ar`. Reserve `CONTEXT_DEPENDENT` + `clue_nature: "SIYAQIYYA_KHARIJIYYA"` + `explanation_ar` **strictly** for multi-unit passages where an anchored slice lies in a neighboring `PassageUnit` (`u0`, `u2`, etc.).
 
 ---
 
@@ -59,15 +60,15 @@ Fast operational guide for hand-authoring our first 50 real passages in `data/pi
 
 ### A. Layer 1 Passage (`passages.jsonl`)
 ```json
-{"passage_id": "psg_pilot_001", "doc_work_id": "work_001", "split_cluster_id": "cluster_001", "stream_pool": "NATURAL_PREVALENCE_BENCHMARK", "license_tier": "COMMERCIAL_CORE", "license_spdx": "CC-BY-4.0", "source_provenance": "Source-Citation-CC-BY-4.0", "text_register": "MSA_EXPOSITORY", "units": [{"unit_id": "u0", "unit_index": 0, "unit_kind": "PROSE_SENTENCE", "text_display": "العِلْمُ نُورٌ يَهْدِي العُقُولَ.", "text_base": "العلم نور يهدي العقول."}]}
+{"passage_id": "psg_pilot_001", "doc_work_id": "work_001", "split_cluster_id": "cluster_001", "stream_pool": "NATURAL_PREVALENCE_BENCHMARK", "license_tier": "COMMERCIAL_CORE", "license_spdx": "CC-BY-4.0", "source_provenance": "Source-Citation-CC-BY-4.0", "text_register": "MSA_EXPOSITORY", "units": [{"unit_id": "u0", "unit_index": 0, "unit_kind": "PROSE_SENTENCE", "text_display": "العِلْمُ نُورٌ.", "text_base": "العلم نور."}]}
 ```
 
-### B. `TASHBIH` (`annotations.jsonl` — e.g. `العلم نور`)
+### B. `TASHBIH` (`annotations.jsonl` — unambiguous `BALIGH` on `"العِلْمُ نُورٌ."` / `"العلم نور."`)
 ```json
 {"annotation_id": "ann_pilot_001_u0", "passage_id": "psg_pilot_001", "target_unit_id": "u0", "interpretations": [{"loci": [{"locus_id": "loc_1", "context_sufficiency": "SELF_CONTAINED", "locus_slices": [{"unit_id": "u0", "start": 0, "end": 9, "text": "العلم نور", "granularity": "CLAUSE"}], "analyses": [{"frame": {"frame_type": "TASHBIH", "scope": "MUFRAD", "pairings": [{"pair_id": "p1", "mushabbah": {"realization": "SURFACE", "extent_slices": [{"unit_id": "u0", "start": 0, "end": 5, "text": "العلم", "granularity": "WORD"}]}, "mushabbah_bihi": {"realization": "SURFACE", "extent_slices": [{"unit_id": "u0", "start": 6, "end": 9, "text": "نور", "granularity": "WORD"}]}, "pair_wajh": {"realization": "ELIDED_CONCEPT", "concept_gloss_ar": "الهداية وكشف الجهالة"}, "baligh_syntax": "MUBTADA_KHABAR"}]}}]}]}]}
 ```
 
-### C. `ISTIARA` (`MAKNIYYA` on `"أنشبت المنية أظفارها"` — for `TASRIHIYYA`, set `lafz_mustaar` & `mustaar_minhu` to `SURFACE` and `mustaar_lahu` to `ELIDED_CONCEPT`)
+### C. `ISTIARA` (`MAKNIYYA` on `"أنشبت المنية أظفارها"` — for `TASRIHIYYA`, set `lafz_mustaar` & `mustaar_minhu` to `SURFACE`, set `mustaar_lahu` to `ELIDED_CONCEPT`, **omit** `lazima_takhyiliyya` (`NOT_APPLICABLE`), and set `locus_morphology` to match the borrowed word: `ISM_JAMID_ASLIYYA`, `FIL_TABAIYYA`, `MUSHTAQ_TABAIYYA`, or `HARF_TABAIYYA`)
 ```json
 {"annotation_id": "ann_pilot_002_u0", "passage_id": "psg_pilot_002", "target_unit_id": "u0", "interpretations": [{"loci": [{"locus_id": "loc_1", "context_sufficiency": "SELF_CONTAINED", "locus_slices": [{"unit_id": "u0", "start": 0, "end": 5, "text": "أنشبت", "granularity": "WORD"}, {"unit_id": "u0", "start": 6, "end": 12, "text": "المنية", "granularity": "WORD"}, {"unit_id": "u0", "start": 13, "end": 18, "text": "أظفار", "granularity": "SUBWORD_STEM"}, {"unit_id": "u0", "start": 18, "end": 20, "text": "ها", "granularity": "SUBWORD_ENCLITIC"}], "analyses": [{"frame": {"frame_type": "ISTIARA", "mention_mode": "MAKNIYYA", "locus_morphology": "ISM_JAMID_ASLIYYA", "mustaar_lahu": {"realization": "SURFACE", "extent_slices": [{"unit_id": "u0", "start": 6, "end": 12, "text": "المنية", "granularity": "WORD"}], "coref_clitic_slices": [{"unit_id": "u0", "start": 18, "end": 20, "text": "ها", "granularity": "SUBWORD_ENCLITIC"}]}, "mustaar_minhu": {"realization": "ELIDED_CONCEPT", "concept_gloss_ar": "سبع مفترس"}, "lazima_takhyiliyya": {"realization": "SURFACE", "extent_slices": [{"unit_id": "u0", "start": 13, "end": 18, "text": "أظفار", "granularity": "SUBWORD_STEM"}]}, "jami": {"realization": "ELIDED_CONCEPT", "concept_gloss_ar": "الاغتيال القسري"}, "qarina": {"clue_nature": "LAFZIYYA", "blocks_literal_meaning": true, "anchor_slices": [{"unit_id": "u0", "start": 13, "end": 18, "text": "أظفار", "granularity": "SUBWORD_STEM"}]}, "extensions": [{"kind": "TARSHIH", "slices": [{"unit_id": "u0", "start": 0, "end": 5, "text": "أنشبت", "granularity": "WORD"}]}]}}]}]}]}
 ```

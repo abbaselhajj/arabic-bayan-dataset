@@ -49,13 +49,23 @@ def test_all_v21_gold_records_validate_and_compute_properties(gold_v21_suite):
 def test_samples_store_pilot50_starter_and_urfiyya_lexicon():
     lex_path = REPO_ROOT / "lexicons" / "frozen_urfiyya_lexicon.json"
     lexicon = load_urfiyya_lexicon(lex_path)
-    assert 30 <= len(lexicon.entries) <= 50
-    entry_ids = {e.entry_id for e in lexicon.entries}
+    assert lexicon.lexicon_version == "0.2.0"
+    assert len(lexicon.entries) == 61
+    entry_map = {e.entry_id: e for e in lexicon.entries}
     assert {
         "urf_lex_0004_ras_almal",
         "urf_lex_0031_jadwal_amal",
+        "urf_lex_0032_maida_mustadira",
+        "urf_lex_0045_tawilat_mufawadat",
+        "urf_lex_0046_masdar",
+        "urf_lex_0060_muashshir",
         "urf_lex_0192_tasaddara",
-    }.issubset(entry_ids)
+    }.issubset(entry_map.keys())
+    assert "موجة" not in entry_map["urf_lex_0039_mawja"].surface_forms_base
+    assert "موجة حر" in entry_map["urf_lex_0039_mawja"].surface_forms_base
+    assert "طاولة المفاوضات" not in entry_map["urf_lex_0032_maida_mustadira"].surface_forms_base
+    assert "طاولة المفاوضات" in entry_map["urf_lex_0045_tawilat_mufawadat"].surface_forms_base
+    assert entry_map["urf_lex_0027_suyula"].example_base == "وفر البنك المركزي سيولة إضافية في المصارف"
 
     samples_report = validate_store(
         passages_path=REPO_ROOT / "data" / "samples" / "passages.jsonl",

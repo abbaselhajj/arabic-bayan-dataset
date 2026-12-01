@@ -1,8 +1,8 @@
 {
-  "lexicon_version": "0.1.0",
+  "lexicon_version": "0.2.0",
   "schema_version": "2.1.0",
   "reference_dictionary": "معجم اللغة العربية المعاصرة — أحمد مختار عمر",
-  "description": "Starter v0.1 registry of conventionalized MSA dead metaphors (حقيقة عرفية / مجاز ميت). Expressions in this lexicon must be logged as TRAP_HAQIQA_URFIYYA_DEAD in hard_negative_cues rather than active 'Ilm al-Bayan loci, unless explicitly revived by novel tarshih (REVIVED_BY_TARSHIH).",
+  "description": "v0.2.0 registry of conventionalized MSA dead metaphors (حقيقة عرفية / مجاز ميت). Expressions in this lexicon must be logged as TRAP_HAQIQA_URFIYYA_DEAD in hard_negative_cues rather than active 'Ilm al-Bayan loci, unless explicitly revived by novel tarshih (REVIVED_BY_TARSHIH).",
   "entries": [
     {
       "entry_id": "urf_lex_0001_khatwa",
@@ -245,7 +245,7 @@
       "domain": "ECONOMICS_FINANCE",
       "literal_origin_ar": "جريان الماء والمائعات",
       "conventional_sense_ar": "النقد الجاهز أو الأصول السريعة التحول إلى نقد",
-      "example_base": "ضخ البنك المركزي سيولة إضافية في المصارف"
+      "example_base": "وفر البنك المركزي سيولة إضافية في المصارف"
     },
     {
       "entry_id": "urf_lex_0028_tadakhkhum",
@@ -286,10 +286,10 @@
     {
       "entry_id": "urf_lex_0032_maida_mustadira",
       "lemma_ar": "مائدة مستديرة",
-      "surface_forms_base": ["مائدة مستديرة", "المائدة المستديرة", "طاولة المفاوضات"],
+      "surface_forms_base": ["مائدة مستديرة", "المائدة المستديرة"],
       "domain": "POLITICS_ACADEMIC",
       "literal_origin_ar": "الخوان المستدير الذي يوضع عليه الطعام",
-      "conventional_sense_ar": "حلقة نقاشية أو تفاوضية متكافئة بين أطراف متعددة",
+      "conventional_sense_ar": "حلقة نقاشية أو حوارية متكافئة بين خبراء أو أطراف متعددة",
       "example_base": "عقد المركز مائدة مستديرة لبحث السياسات"
     },
     {
@@ -349,10 +349,10 @@
     {
       "entry_id": "urf_lex_0039_mawja",
       "lemma_ar": "موجة",
-      "surface_forms_base": ["موجة", "موجات"],
+      "surface_forms_base": ["موجة حر", "موجة برد", "موجة غلاء", "موجة وبائية", "موجات حر"],
       "domain": "JOURNALISTIC_GENERAL",
       "literal_origin_ar": "ارتفاع الماء واضطرابه في البحر",
-      "conventional_sense_ar": "امتداد متتابع لظاهرة مناخية أو سعرية أو وبائية",
+      "conventional_sense_ar": "امتداد متتابع لظاهرة مناخية أو سعرية أو وبائية في تراكيب اصطلاحية معيارية",
       "example_base": "تشهد المنطقة موجة حر شديدة هذا الأسبوع"
     },
     {
@@ -399,6 +399,150 @@
       "literal_origin_ar": "الانتقال المكاني أو الوثب الجسدي",
       "conventional_sense_ar": "تحسن جوهري وملموس في مستوى الأداء أو التقنية",
       "example_base": "حققت الخدمات الرقمية نقلة نوعية هذا العام"
+    },
+    {
+      "entry_id": "urf_lex_0045_tawilat_mufawadat",
+      "lemma_ar": "طاولة المفاوضات",
+      "surface_forms_base": ["طاولة المفاوضات", "طاولة الحوار"],
+      "domain": "POLITICS_DIPLOMACY",
+      "literal_origin_ar": "المنضدة الخشبية التي يجلس حولها المتفاوضون",
+      "conventional_sense_ar": "الإطار الدبلوماسي الرسمي للتفاوض المباشر بين الأطراف",
+      "example_base": "عاد الوفدان إلى طاولة المفاوضات هذا الأسبوع"
+    },
+    {
+      "entry_id": "urf_lex_0046_masdar",
+      "lemma_ar": "مصدر",
+      "surface_forms_base": ["مصدر", "مصادر", "مصادر مطلعة", "مصدر مسؤول"],
+      "domain": "MEDIA_PUBLIC_AFFAIRS",
+      "literal_origin_ar": "موضع الصدور والانصراف عن الماء",
+      "conventional_sense_ar": "الجهة أو الشخص الذي تستقى منه الأخبار أو المعلومات الرسمية",
+      "example_base": "أفاد مصدر مسؤول بصدور اللائحة التنفيذية"
+    },
+    {
+      "entry_id": "urf_lex_0047_sulta",
+      "lemma_ar": "سلطة",
+      "surface_forms_base": ["سلطة", "السلطة التشريعية", "السلطة القضائية", "السلطة التنفيذية"],
+      "domain": "LAW_POLITICS",
+      "literal_origin_ar": "التسلط والقهر الحسي ثم القدرة والنفوذ",
+      "conventional_sense_ar": "إحدى هيئات الحكم الدستورية المختصة بالتشريع أو القضاء أو التنفيذ",
+      "example_base": "يكفل الدستور استقلال السلطة القضائية"
+    },
+    {
+      "entry_id": "urf_lex_0048_haqiba_wizariyya",
+      "lemma_ar": "حقيبة وزارية",
+      "surface_forms_base": ["حقيبة وزارية", "الحقيبة الوزارية", "حقائب وزارية"],
+      "domain": "POLITICS_ADMINISTRATION",
+      "literal_origin_ar": "الوعاء الجلدي الذي يحمل فيه المسافر أو الموظف أوراقه",
+      "conventional_sense_ar": "منصب الوزير واختصاص الوزارة الإداري في الحكومة",
+      "example_base": "تولى الوزير الجديد حقيبة وزارية خدمية"
+    },
+    {
+      "entry_id": "urf_lex_0049_ala_said",
+      "lemma_ar": "صعيد",
+      "surface_forms_base": ["على صعيد", "على الصعيد", "على الصعيد الدولي", "على الصعيد المحلي"],
+      "domain": "GENERAL_MSA",
+      "literal_origin_ar": "وجه الأرض المرتفع والتراب الطاهر",
+      "conventional_sense_ar": "على مستوى معين أو في نطاق محدد من الشؤون",
+      "example_base": "تحققت نتائج إيجابية على الصعيد المحلي"
+    },
+    {
+      "entry_id": "urf_lex_0050_watira",
+      "lemma_ar": "وتيرة",
+      "surface_forms_base": ["وتيرة", "بوتيرة", "الوتيرة"],
+      "domain": "JOURNALISTIC_GENERAL",
+      "literal_origin_ar": "وتر القوس أو الطريقة المطردة المتتابعة",
+      "conventional_sense_ar": "معدل السرعة والانتظام في سير العمل أو التغير",
+      "example_base": "تزداد المشاريع التنموية بوتيرة متسارعة"
+    },
+    {
+      "entry_id": "urf_lex_0051_aliyya",
+      "lemma_ar": "آلية",
+      "surface_forms_base": ["آلية", "آليات", "الآلية", "آلية التنفيذ"],
+      "domain": "ADMINISTRATIVE_ACADEMIC",
+      "literal_origin_ar": "مجموعة الأجزاء الميكانيكية في الآلة",
+      "conventional_sense_ar": "الطريقة الإجرائية أو النظام التنظيمي المتبع لإنجاز عمل",
+      "example_base": "اعتمدت الهيئة آلية التنفيذ الجديدة"
+    },
+    {
+      "entry_id": "urf_lex_0052_binya_tahtiyya",
+      "lemma_ar": "بنية تحتية",
+      "surface_forms_base": ["بنية تحتية", "البنية التحتية", "بنى تحتية"],
+      "domain": "ECONOMICS_INFRASTRUCTURE",
+      "literal_origin_ar": "البناء المادي الواقع تحت سطح المنشأة",
+      "conventional_sense_ar": "المرافق والتجهيزات الأساسية اللازمة لعمل الاقتصاد والمجتمع",
+      "example_base": "تستثمر الدولة في تحديث البنية التحتية"
+    },
+    {
+      "entry_id": "urf_lex_0053_kutla",
+      "lemma_ar": "كتلة",
+      "surface_forms_base": ["كتلة", "كتلة برلمانية", "كتلة نقدية", "الكتل البرلمانية"],
+      "domain": "POLITICS_ECONOMICS",
+      "literal_origin_ar": "القطعة المجتمعة المتماسكة من الطين أو الحديد ونحوه",
+      "conventional_sense_ar": "تجمع نيابي منظم أو مجموع النقد المتداول في الاقتصاد",
+      "example_base": "قدمت الكتل البرلمانية مقترحات تعديل القانون"
+    },
+    {
+      "entry_id": "urf_lex_0054_tayyar",
+      "lemma_ar": "تيار",
+      "surface_forms_base": ["تيار سياسي", "تيار فكري", "تيار كهربائي", "تيارات سياسية"],
+      "domain": "POLITICS_GENERAL",
+      "literal_origin_ar": "شدة جريان الماء في النهر أو البحر",
+      "conventional_sense_ar": "اتجاه فكري أو سياسي مشترك أو سريان الشحنات الكهربائية",
+      "example_base": "يمثل المؤلف تيارا فكريا معاصرا"
+    },
+    {
+      "entry_id": "urf_lex_0055_janah",
+      "lemma_ar": "جناح",
+      "surface_forms_base": ["جناح سياسي", "جناح عسكري", "جناح المعرض", "أجنحة"],
+      "domain": "POLITICS_GENERAL",
+      "literal_origin_ar": "عضو الطيران لدى الطائر",
+      "conventional_sense_ar": "قسم متخصص في تنظيم أو مبنى أو معرض",
+      "example_base": "زار الجمهور جناح المعرض المخصص للكتب"
+    },
+    {
+      "entry_id": "urf_lex_0056_jabha",
+      "lemma_ar": "جبهة",
+      "surface_forms_base": ["جبهة سياسية", "جبهة هوائية", "الجبهة الداخلية"],
+      "domain": "POLITICS_GENERAL",
+      "literal_origin_ar": "مقدم الرأس فوق الحاجبين",
+      "conventional_sense_ar": "تحالف سياسي أو نطاق جوي مناخي أو الوضع الوطني الداخلي",
+      "example_base": "تتأثر البلاد بمرور جبهة هوائية باردة"
+    },
+    {
+      "entry_id": "urf_lex_0057_thaghra",
+      "lemma_ar": "ثغرة",
+      "surface_forms_base": ["ثغرة قانونية", "ثغرة أمنية", "ثغرات أمنية", "ثغرات قانونية"],
+      "domain": "LAW_TECHNOLOGY",
+      "literal_origin_ar": "الفرجة في الجدار أو الموضع المخوف في الحدود",
+      "conventional_sense_ar": "نقص تشريعي أو خلل تقني يتيح النفاذ غير المقصود",
+      "example_base": "أصلح الفريق التقني ثغرة أمنية في النظام"
+    },
+    {
+      "entry_id": "urf_lex_0058_bia",
+      "lemma_ar": "بيئة",
+      "surface_forms_base": ["بيئة العمل", "البيئة الاستثمارية", "البيئة الرقمية", "بيئة تشريعية"],
+      "domain": "ECONOMICS_TECHNOLOGY",
+      "literal_origin_ar": "المنزل والمقام الحسي الذي يأوي إليه الإنسان",
+      "conventional_sense_ar": "الإطار التنظيمي أو المهني أو التقني المحيط بالنشاط",
+      "example_base": "تسهم القوانين الحديثة في تطوير البيئة الاستثمارية"
+    },
+    {
+      "entry_id": "urf_lex_0059_sunduq",
+      "lemma_ar": "صندوق",
+      "surface_forms_base": ["صندوق استثماري", "صندوق النقد", "صندوق التمويل", "صناديق استثمارية"],
+      "domain": "ECONOMICS_FINANCE",
+      "literal_origin_ar": "الوعاء الخشبي أو المعدني لحفظ المتاع والمال",
+      "conventional_sense_ar": "مؤسسة مالية أو وعاء قانوني لإدارة الأصول والتمويل",
+      "example_base": "أنشأت الوزارة صندوق التمويل لدعم الباحثين"
+    },
+    {
+      "entry_id": "urf_lex_0060_muashshir",
+      "lemma_ar": "مؤشر",
+      "surface_forms_base": ["مؤشر", "مؤشرات", "مؤشر اقتصادي", "المؤشرات المالية"],
+      "domain": "ECONOMICS_FINANCE",
+      "literal_origin_ar": "العقرب المادي الذي يشير إلى التدريج في الآلة",
+      "conventional_sense_ar": "مقياس إحصائي رقمي يرصد أداء السوق أو الاقتصاد",
+      "example_base": "أظهرت المؤشرات المالية تحسنا في الربع الثالث"
     },
     {
       "entry_id": "urf_lex_0192_tasaddara",
