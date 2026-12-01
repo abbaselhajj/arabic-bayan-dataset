@@ -141,6 +141,12 @@ DIALECT_TOKEN_RE = re.compile(
     r"(?![\u0621-\u064A])"
 )
 
+# Broken PDF/OCR single-letter split detector (e.g. "الإس ا رئيلي", "نفر ق"):
+# Rejects isolated single Arabic letters flanked by whitespace/punctuation (excluding standalone conjunction 'و').
+PDF_SINGLE_LETTER_SPLIT_RE = re.compile(
+    r"(?:^|[\s،؛:.!؟?])[\u0621-\u0647\u0649-\u064A](?=$|[\s،؛:.!؟?])"
+)
+
 META_HEADER_PREFIXES = (
     "هدف البحث",
     "أهداف البحث",
@@ -179,6 +185,12 @@ def normalize_arabic_surface(raw: str) -> str:
     return sanitize_display_text(txt)
 
 
+def has_broken_pdf_letter_splits(text: str) -> bool:
+    """Return True if `text` contains broken PDF single-letter splits (e.g. `الإس ا رئيلي` or `نفر ق`)."""
+    base, _ = project_to_base(normalize_arabic_surface(text))
+    return PDF_SINGLE_LETTER_SPLIT_RE.search(base) is not None
+
+
 def is_clean_fusha_unit(
     text_display: str,
     min_chars: int = 35,
@@ -202,6 +214,8 @@ def is_clean_fusha_unit(
     if ar_count / max(len(base.replace(" ", "")), 1) < 0.80:
         return False
     if DIALECT_TOKEN_RE.search(base):
+        return False
+    if PDF_SINGLE_LETTER_SPLIT_RE.search(base):
         return False
     for pref in META_HEADER_PREFIXES:
         if base.startswith(pref):
@@ -579,6 +593,8 @@ def harvest_doaj_msa(target_count: int, seen_bases: Set[str]) -> List[PassageRec
             bj = art.get("bibjson") or {}
             abstract = str(bj.get("abstract") or "").strip()
             if len(ARABIC_LETTER_RE.findall(abstract)) < 120:
+                continue
+            if has_broken_pdf_letter_splits(abstract):
                 continue
 
             prov_info = _extract_article_provenance_and_id(art, issn=issn)

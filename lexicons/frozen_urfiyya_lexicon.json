@@ -1,8 +1,8 @@
 {
-  "lexicon_version": "0.2.0",
+  "lexicon_version": "0.3.0",
   "schema_version": "2.1.0",
   "reference_dictionary": "معجم اللغة العربية المعاصرة — أحمد مختار عمر",
-  "description": "v0.2.0 registry of conventionalized MSA dead metaphors (حقيقة عرفية / مجاز ميت). Expressions in this lexicon must be logged as TRAP_HAQIQA_URFIYYA_DEAD in hard_negative_cues rather than active 'Ilm al-Bayan loci, unless explicitly revived by novel tarshih (REVIVED_BY_TARSHIH).",
+  "description": "v0.3.0 registry of conventionalized MSA dead metaphors (حقيقة عرفية / مجاز ميت). Expressions in this lexicon must be logged as TRAP_HAQIQA_URFIYYA_DEAD in hard_negative_cues rather than active 'Ilm al-Bayan loci, unless explicitly revived by novel tarshih (REVIVED_BY_TARSHIH).",
   "entries": [
     {
       "entry_id": "urf_lex_0001_khatwa",
@@ -543,6 +543,15 @@
       "literal_origin_ar": "العقرب المادي الذي يشير إلى التدريج في الآلة",
       "conventional_sense_ar": "مقياس إحصائي رقمي يرصد أداء السوق أو الاقتصاد",
       "example_base": "أظهرت المؤشرات المالية تحسنا في الربع الثالث"
+    },
+    {
+      "entry_id": "urf_lex_0061_akasa",
+      "lemma_ar": "عكس",
+      "surface_forms_base": ["عكس", "يعكس", "تعكس", "عكست", "انعكس", "ينعكس"],
+      "domain": "ACADEMIC_EXPOSITORY",
+      "literal_origin_ar": "ارتداد الضوء أو الصورة عن سطح المرآة",
+      "conventional_sense_ar": "الدلالة على أمر معنوي أو إظهاره بوضوح في السياق العلمي والإعلامي",
+      "example_base": "يعكس التقرير تحسنا ملحوظا في مستوى الأداء"
     },
     {
       "entry_id": "urf_lex_0192_tasaddara",

@@ -86,9 +86,12 @@ def test_doaj_license_guard_rejects_nc_nd_sa_and_non_arabic():
     assert ok_non_ar is False
 
 
-def test_clean_fusha_unit_rejects_dialect_and_latin_noise():
+def test_clean_fusha_unit_rejects_dialect_latin_and_pdf_letter_splits():
     assert harvester.is_clean_fusha_unit(
-        "تسهم السياسات الاقتصادية الرشيدة في تعزيز الاستقرار المالي والتنمية المستدامة."
+        "تسهم السياسات الاقتصادية الرشيدة في تعزيز الاستقرار المالي و التنمية المستدامة."
+    )
+    assert not harvester.has_broken_pdf_letter_splits(
+        "تسهم السياسات الاقتصادية الرشيدة في تعزيز الاستقرار المالي و التنمية المستدامة."
     )
     # Dialectal marker ("عشان" / "اللي") rejected
     assert not harvester.is_clean_fusha_unit(
@@ -98,3 +101,28 @@ def test_clean_fusha_unit_rejects_dialect_and_latin_noise():
     assert not harvester.is_clean_fusha_unit(
         "اعتمدت الدراسة على نموذج Statistical Regression في تحليل البيانات المالية."
     )
+    # Broken PDF single-letter splits ("الإس ا رئيلي", "نفر ق") rejected
+    assert harvester.has_broken_pdf_letter_splits(
+        "تعتبر قضية الأسرى داخل سجون الاحتلال الإس ا رئيلي قضية إنسانية بامتياز."
+    )
+    assert harvester.has_broken_pdf_letter_splits(
+        "فيجب أن نفر ق بين هذا وذاك في التحليل المنهجي الدقيق."
+    )
+    assert not harvester.is_clean_fusha_unit(
+        "تعتبر قضية الأسرى داخل سجون الاحتلال الإس ا رئيلي قضية إنسانية بامتياز."
+    )
+    assert not harvester.is_clean_fusha_unit(
+        "فيجب أن نفر ق بين هذا وذاك في التحليل المنهجي الدقيق."
+    )
+
+    # Confirm zero broken PDF splits exist anywhere in data/raw_pool/passages_raw.jsonl
+    raw_path = REPO_ROOT / "data" / "raw_pool" / "passages_raw.jsonl"
+    for ln in raw_path.read_text(encoding="utf-8").splitlines():
+        if not ln.strip():
+            continue
+        rec = PassageRecord.model_validate(json.loads(ln))
+        for u in rec.units:
+            assert not harvester.has_broken_pdf_letter_splits(u.text_display), (
+                f"Broken PDF split found in {rec.passage_id}/{u.unit_id}: {u.text_display}"
+            )
+
