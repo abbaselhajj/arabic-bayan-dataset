@@ -645,7 +645,10 @@ def _resolve_candidate_field_path(cand: ReviewedCandidateRecord, field_path: str
     return cur
 
 
-def _validate_evidence_and_negative_safeguards(cand: ReviewedCandidateRecord) -> List[str]:
+def _validate_evidence_and_negative_safeguards(
+    cand: ReviewedCandidateRecord,
+    commercial_release: bool = False,
+) -> List[str]:
     """Enforce evidence integrity and negative-label safeguards; return any quarantine reasons."""
     reasons: List[str] = []
     total_loci = sum(len(it.loci) for it in cand.interpretations)
@@ -714,6 +717,25 @@ def _validate_evidence_and_negative_safeguards(cand: ReviewedCandidateRecord) ->
                 elif fe.status in ("SOURCE_EXPLICIT", "ANNOTATOR_INFERRED"):
                     has_negative_evidence = True
 
+        if commercial_release and cand.source.license_tier == "COMMERCIAL_CORE" and fe.field_path in (
+            "source.license_tier",
+            "source.license_spdx",
+            "source.source_provenance",
+        ) and fe.status in ("UNSPECIFIED", "DISPUTED"):
+            reasons.append(
+                f"Cannot admit COMMERCIAL_CORE commercial-release record with '{fe.status}' rights/license evidence on '{fe.field_path}'"
+            )
+
+    if commercial_release and cand.source.license_tier == "COMMERCIAL_CORE":
+        prov_lower = cand.source.source_provenance.lower()
+        if _re.search(
+            r"(?<![a-z0-9])(pending|rights[_-]pending|pending[_-]rights|clearance[_-]pending|pending[_-]clearance|release[_-]clearance[_-]pending|internal[_-]calibration[_-]only|unverified[_-]rights|rights[_-]unverified|unknown[_-]rights|rights[_-]unknown)(?![a-z0-9])",
+            prov_lower,
+        ):
+            reasons.append(
+                "Pending-rights or internal-calibration-only records cannot enter COMMERCIAL_CORE commercial-release outputs"
+            )
+
     if total_loci > 0 and not has_substantive_rhetorical_evidence:
         reasons.append(
             "Missing substantive rhetorical evidence under 'interpretations[...]' for figurative candidate"
@@ -753,6 +775,7 @@ def _check_external_non_qarina_selectors(
 def compile_candidate(
     raw_candidate: dict,
     lexicon_ids: Optional[Set[str]] = None,
+    commercial_release: bool = False,
 ) -> CompiledCandidateOutcome:
     """Deterministically compile or quarantine a single raw candidate dict."""
     if not isinstance(raw_candidate, dict):
@@ -804,7 +827,9 @@ def compile_candidate(
             f"Candidate has unresolved_fields: {cand.unresolved_fields}"
         )
 
-    quarantine_reasons.extend(_validate_evidence_and_negative_safeguards(cand))
+    quarantine_reasons.extend(
+        _validate_evidence_and_negative_safeguards(cand, commercial_release=commercial_release)
+    )
 
     if quarantine_reasons:
         return _make_quarantine_outcome(
@@ -1018,6 +1043,7 @@ def compile_candidate(
 def compile_candidates(
     raw_candidates: Sequence[Any],
     lexicon_ids: Optional[Set[str]] = None,
+    commercial_release: bool = False,
 ) -> dict:
     """Compile a sequence of raw candidate dicts deterministically."""
     passages_by_id: Dict[str, PassageRecord] = {}
@@ -1028,7 +1054,9 @@ def compile_candidates(
     seen_ann_ids: Set[str] = set()
 
     for raw in raw_candidates:
-        res = compile_candidate(raw, lexicon_ids=lexicon_ids)
+        res = compile_candidate(
+            raw, lexicon_ids=lexicon_ids, commercial_release=commercial_release
+        )
         if res.outcome == "ACCEPTED":
             assert res.passage is not None and res.annotation is not None
             pid = res.passage.passage_id
@@ -1090,6 +1118,7 @@ def compile_jsonl_file(
     output_dir: Path,
     lexicon_path: Optional[Path] = None,
     overwrite: bool = False,
+    commercial_release: bool = False,
 ) -> dict:
     """Read reviewed candidates JSONL and write accepted, sidecar, and quarantine JSONL outputs."""
     passages_out = output_dir / "passages.jsonl"
@@ -1138,7 +1167,9 @@ def compile_jsonl_file(
             continue
         raw_candidates.append(obj)
 
-    compiled = compile_candidates(raw_candidates, lexicon_ids=lex_ids)
+    compiled = compile_candidates(
+        raw_candidates, lexicon_ids=lex_ids, commercial_release=commercial_release
+    )
     all_sidecars = [*compiled["sidecars"], *malformed_sidecars]
     all_quarantined = [*compiled["quarantined"], *malformed_quarantined]
 
@@ -1203,6 +1234,11 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
         action="store_true",
         help="Allow overwriting existing output files in --output-dir",
     )
+    parser.add_argument(
+        "--commercial-release",
+        action="store_true",
+        help="Enforce strict commercial-release rights verification (quarantine DISPUTED/UNSPECIFIED rights/license evidence)",
+    )
     args = parser.parse_args(argv)
 
     lex_path: Optional[Path] = None
@@ -1219,6 +1255,7 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
         output_dir=Path(args.output_dir),
         lexicon_path=lex_path,
         overwrite=args.overwrite,
+        commercial_release=args.commercial_release,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0

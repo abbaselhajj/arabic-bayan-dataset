@@ -13,6 +13,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 import json
 from pathlib import Path
+import re
 import sys
 from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
 from pydantic import BaseModel, ValidationError
@@ -414,6 +415,25 @@ def validate_store(
                 )
             )
 
+        if expected_license_tier == "COMMERCIAL_CORE" and re.search(
+            r"(?<![a-z0-9])(pending|rights[_-]pending|pending[_-]rights|clearance[_-]pending|pending[_-]clearance|release[_-]clearance[_-]pending|internal[_-]calibration[_-]only|unverified[_-]rights|rights[_-]unverified|unknown[_-]rights|rights[_-]unknown)(?![a-z0-9])",
+            passage.source_provenance.lower(),
+        ):
+            report.issues.append(
+                ValidationIssue(
+                    layer="passages.jsonl",
+                    line_no=line_no,
+                    record_id=passage.passage_id,
+                    field_path="source_provenance",
+                    message_en=(
+                        "Pending-rights or internal-calibration-only record cannot enter COMMERCIAL_CORE release store"
+                    ),
+                    message_ar=(
+                        "لا يُسمح بدخول سجلات الحقوق المعلّقة أو المعايرة الداخلية إلى متجر الإصدار التجاري (COMMERCIAL_CORE)."
+                    ),
+                )
+            )
+
         passage_map[passage.passage_id] = passage
         report.passage_count += 1
         report.unit_count += len(passage.units)
@@ -527,7 +547,7 @@ def validate_store(
 
         report.annotation_count += 1
         primary_loci = ann.interpretations[0].loci
-        if primary_loci:
+        if any(it.loci for it in ann.interpretations):
             report.figurative_unit_count += 1
         else:
             report.literal_unit_count += 1

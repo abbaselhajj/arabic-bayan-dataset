@@ -937,40 +937,54 @@
 
     function buildSidecarLookup(sidecars) {
       const byAnnId = new Map();
-      const byPassageId = new Map();
+      const byTargetKey = new Map();
       for (const sc of (sidecars || [])) {
         if (sc.compiled_annotation_id) byAnnId.set(sc.compiled_annotation_id, sc);
-        if (sc.compiled_passage_id) byPassageId.set(sc.compiled_passage_id, sc);
+        if (sc.compiled_passage_id && sc.target_unit_id) {
+          byTargetKey.set(`${sc.compiled_passage_id}__${sc.target_unit_id}`, sc);
+        }
       }
-      return { byAnnId, byPassageId };
+      return { byAnnId, byTargetKey };
     }
 
     function buildUnifiedRecords(passages, annotations, sidecars = [], quarantined = []) {
       const pMap = new Map(passages.map(p => [p.passage_id, p]));
-      const { byAnnId, byPassageId } = buildSidecarLookup(sidecars);
+      const { byAnnId, byTargetKey } = buildSidecarLookup(sidecars);
       const items = [];
+      const pairedUnits = new Set();
       const pairedPassages = new Set();
 
       for (const ann of annotations) {
         const passage = pMap.get(ann.passage_id) || null;
         if (passage) pairedPassages.add(passage.passage_id);
+        if (ann.passage_id && ann.target_unit_id) {
+          pairedUnits.add(`${ann.passage_id}__${ann.target_unit_id}`);
+        }
         const primaryLoci = ann.interpretations?.[0]?.loci || [];
-        const frames = [...new Set(primaryLoci.map(l => l.analyses?.[0]?.frame?.frame_type).filter(Boolean))];
+        const allLoci = (ann.interpretations || []).flatMap(it => it?.loci || []);
+        const frames = [...new Set(allLoci.map(l => l.analyses?.[0]?.frame?.frame_type).filter(Boolean))];
         const qa = runRecordQA(passage, ann);
-        const sidecar = byAnnId.get(ann.annotation_id) || byPassageId.get(ann.passage_id) || null;
+        const targetKey = `${ann.passage_id}__${ann.target_unit_id}`;
+        const sidecar = (ann.annotation_id ? byAnnId.get(ann.annotation_id) : null) || byTargetKey.get(targetKey) || null;
+        const hasUnresolvedSidecar = Boolean(
+          sidecar && (sidecar.outcome === "QUARANTINED" || (sidecar.unresolved_fields || []).length > 0)
+        );
         const hasCues = (ann.hard_negative_cues || []).length > 0;
-        const recordKind = primaryLoci.length > 0
+        const recordKind = allLoci.length > 0
           ? "FIGURATIVE"
-          : (hasCues ? "NEGATIVE_TRAP" : "NEGATIVE_CLEAN");
+          : (hasUnresolvedSidecar
+              ? "UNRESOLVED"
+              : (hasCues ? "NEGATIVE_TRAP" : "NEGATIVE_CLEAN"));
         items.push({
-          key: ann.annotation_id || `${ann.passage_id}__${ann.target_unit_id}`,
+          key: ann.annotation_id || targetKey,
+          targetUnitId: ann.target_unit_id || null,
           passage,
           ann,
           sidecar,
           quarantine: null,
           frames,
           recordKind,
-          isHardNeg: primaryLoci.length === 0,
+          isHardNeg: allLoci.length === 0 && !hasUnresolvedSidecar,
           isUnlabeled: false,
           isQuarantined: false,
           issues: qa.issues,
@@ -979,23 +993,48 @@
       }
 
       for (const p of passages) {
-        if (!pairedPassages.has(p.passage_id)) {
-          const qa = runRecordQA(p, null);
-          const sidecar = byPassageId.get(p.passage_id) || null;
-          items.push({
-            key: `psg_only__${p.passage_id}`,
-            passage: p,
-            ann: null,
-            sidecar,
-            quarantine: null,
-            frames: [],
-            recordKind: "UNLABELED",
-            isHardNeg: false,
-            isUnlabeled: true,
-            isQuarantined: false,
-            issues: qa.issues,
-            outOfSchema: qa.outOfSchema
-          });
+        const units = p.units || [];
+        if (units.length === 0) {
+          if (!pairedPassages.has(p.passage_id)) {
+            const qa = runRecordQA(p, null);
+            items.push({
+              key: `psg_only__${p.passage_id}`,
+              targetUnitId: null,
+              passage: p,
+              ann: null,
+              sidecar: null,
+              quarantine: null,
+              frames: [],
+              recordKind: "UNLABELED",
+              isHardNeg: false,
+              isUnlabeled: true,
+              isQuarantined: false,
+              issues: qa.issues,
+              outOfSchema: qa.outOfSchema
+            });
+          }
+          continue;
+        }
+        for (const unit of units) {
+          const uKey = `${p.passage_id}__${unit.unit_id}`;
+          if (!pairedUnits.has(uKey)) {
+            const qa = runRecordQA(p, null);
+            items.push({
+              key: `psg_only__${uKey}`,
+              targetUnitId: unit.unit_id,
+              passage: p,
+              ann: null,
+              sidecar: null,
+              quarantine: null,
+              frames: [],
+              recordKind: "UNLABELED",
+              isHardNeg: false,
+              isUnlabeled: true,
+              isQuarantined: false,
+              issues: qa.issues,
+              outOfSchema: qa.outOfSchema
+            });
+          }
         }
       }
 
@@ -1124,7 +1163,8 @@
 
       listEl.innerHTML = filtered.map((rec, idx) => {
         const isSel = idx === state.selectedIdx;
-        const unit = rec.passage?.units?.find(u => u.unit_id === rec.ann?.target_unit_id) || rec.passage?.units?.[0];
+        const targetUid = rec.targetUnitId || rec.ann?.target_unit_id;
+        const unit = rec.passage?.units?.find(u => u.unit_id === targetUid) || rec.passage?.units?.[0];
         const previewText = unit?.text_base || rec.quarantine?.original_candidate?.units?.[0]?.text || "(لا يوجد نص فقرة)";
         const revDecision = state.reviews[rec.key]?.decision || "NONE";
         const statusDot = rec.isQuarantined
@@ -1140,6 +1180,8 @@
         let pills = "";
         if (rec.isQuarantined) {
           pills = `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono-code bg-rose-50 text-rose-800 border border-rose-200">محجور (QUARANTINED)</span>`;
+        } else if (rec.recordKind === "UNRESOLVED") {
+          pills = `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono-code bg-amber-50 text-amber-800 border border-amber-200">غير محسوم (UNRESOLVED)</span>`;
         } else if (rec.frames.length > 0) {
           pills = rec.frames.map(f => `<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200">${ar(f, false)}</span>`).join("");
         } else if (rec.recordKind === "NEGATIVE_TRAP") {
@@ -1750,15 +1792,16 @@
             <div class="p-4 space-y-3">
               ${p.maqam_note_ar ? `<div class="text-xs bg-amber-50/70 border border-amber-200 rounded-lg px-3 py-2 text-amber-900 font-arabic" dir="rtl"><strong>المقام:</strong> ${escapeHtml(p.maqam_note_ar)}</div>` : ""}
               ${(p.units || []).map(u => {
-                const isTarget = ann && u.unit_id === ann.target_unit_id;
-                const hasExtHl = state.activeHighlight?.slices?.some(s => s.unit_id === u.unit_id && (!ann || u.unit_id !== ann.target_unit_id));
+                const targetUid = rec.targetUnitId || ann?.target_unit_id;
+                const isTarget = Boolean(targetUid && u.unit_id === targetUid);
+                const hasExtHl = state.activeHighlight?.slices?.some(s => s.unit_id === u.unit_id && (!targetUid || u.unit_id !== targetUid));
                 return `
                   <div class="p-3 rounded-xl border ${isTarget ? "border-emerald-300 bg-emerald-50/20" : hasExtHl ? "border-rose-300 bg-rose-50/20" : "border-slate-200 bg-slate-50/40"}">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                       <div class="flex items-center gap-2">
                         <span class="font-mono-code text-xs font-semibold text-slate-800">${escapeHtml(u.unit_id)}</span>
                         <span class="text-[11px] text-slate-500">${ar(u.unit_kind, false)}</span>
-                        ${isTarget ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">الوحدة المستهدفة</span>` : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">وحدة سياقية مجاورة</span>`}
+                        ${isTarget ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">${ann ? "الوحدة المستهدفة" : "الوحدة غير الموسومة المحددة"}</span>` : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">وحدة سياقية مجاورة</span>`}
                         ${hasExtHl ? `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-semibold">قرينة خارجية</span>` : ""}
                       </div>
                       ${u.hemistich_spans ? `
@@ -1785,7 +1828,7 @@
       if (!ann) {
         html += `
           <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 text-xs text-slate-700">
-            <strong>وحدة غير موسومة (Unlabeled / Passage Only):</strong> لا يوجد سجل تحليل بياني مرتبط بهذه الفقرة؛ لا تُعدّ هذه الفقرة مثالاً سلبياً حتى يتم وسمها صراحةً.
+            <strong>وحدة غير موسومة (Unlabeled / Passage Only):</strong> لا يوجد سجل تحليل بياني مرتبط بهذه الوحدة؛ لا تُعدّ هذه الوحدة مثالاً سلبياً حتى يتم وسمها صراحةً.
           </section>
         `;
       } else {
@@ -1832,11 +1875,21 @@
                 </div>
               ` : ""}
 
-              ${loci.length === 0 ? `
-                <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 text-xs text-amber-900">
-                  <strong>وحدة سلبية موسومة (0 مواضع بيانية نشطة)</strong> — ${cues.length > 0 ? "تحمل قرائن مصائد سلبية (Hard Negative Cues) مراجَعة أدناه." : "وحدة حقيقية خالصة بدون مواضع بيانية."}
-                </div>
-              ` : loci.map(loc => {
+              ${loci.length === 0 ? (
+                rec.recordKind === "UNRESOLVED" ? `
+                  <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-300 text-xs text-amber-900">
+                    <strong>سجل غير محسوم (UNRESOLVED):</strong> هذا السجل يحتوي على حقول غير محسومة أو سجل جانبي محجور، ولا يُعدّ وحدة سلبية حقيقية.
+                  </div>
+                ` : rec.recordKind === "FIGURATIVE" ? `
+                  <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200 text-xs text-indigo-900">
+                    <strong>توجيه خالٍ من المواضع مع وجود توجيه بديل مجازي:</strong> لا توجد مواضع بيانية في هذا التوجيه، لكن توجد مواضع بيانية في توجيه بديل أعلاه؛ لا يُعدّ السجل وحدة سلبية.
+                  </div>
+                ` : `
+                  <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 text-xs text-amber-900">
+                    <strong>وحدة سلبية موسومة (0 مواضع بيانية نشطة)</strong> — ${cues.length > 0 ? "تحمل قرائن مصائد سلبية (Hard Negative Cues) مراجَعة أدناه." : "وحدة حقيقية خالصة بدون مواضع بيانية."}
+                  </div>
+                `
+              ) : loci.map(loc => {
                 const analyses = loc.analyses || [];
                 const selRank = state.selectedAnalysisRanks[loc.locus_id] || 1;
                 const cand = analyses.find(a => a.rank === selRank) || analyses[0];

@@ -1,0 +1,35 @@
+{
+  "task": "BAYAN-010A-R1",
+  "start_utc": "2026-12-03T17:35:36Z",
+  "end_utc": "2026-12-03T17:41:40Z",
+  "pytest": {
+    "passed": 71,
+    "failed": 0,
+    "duration_seconds": 9.49
+  },
+  "calibration_internal": {
+    "input_candidates": 8,
+    "accepted_passages": 6,
+    "accepted_annotations": 6,
+    "quarantined": 2,
+    "quarantined_ids": ["cand_cal_c04", "cand_cal_c06"],
+    "sidecars": 8,
+    "store_validation_pass": true
+  },
+  "calibration_commercial_release_gate": {
+    "input_candidates": 8,
+    "accepted_passages": 0,
+    "accepted_annotations": 0,
+    "quarantined": 8
+  },
+  "combined_store_validation": {
+    "valid": true,
+    "expected_license_tier": "COMMERCIAL_CORE",
+    "total_passages": 100,
+    "total_units": 139,
+    "total_annotations": 104,
+    "raw_pool_passages": 150,
+    "raw_to_annotated_overlap": 25,
+    "issues": 0
+  }
+}
