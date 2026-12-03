@@ -14,9 +14,13 @@ from dataclasses import dataclass, field
 import json
 from pathlib import Path
 import sys
-from typing import Dict, List, Optional, Set, Tuple, Union
+from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
 from pydantic import BaseModel, ValidationError
 
+from bayan_dataset.identity import (
+    canonical_passage_preimage,
+    compute_passage_id,
+)
 from bayan_dataset.schema import (
     BaseSlice,
     FrozenUrfiyyaLexicon,
@@ -549,6 +553,243 @@ def validate_store(
 
     report.frame_counts = dict(frame_counter)
     report.license_tier_counts = dict(tier_counter)
+    return report
+
+
+@dataclass
+class CombinedStoreValidationReport:
+    store_reports: Dict[str, StoreValidationReport] = field(default_factory=dict)
+    issues: List[ValidationIssue] = field(default_factory=list)
+    total_passages: int = 0
+    total_units: int = 0
+    total_annotations: int = 0
+    distinct_passage_ids: int = 0
+    distinct_annotation_ids: int = 0
+    distinct_target_keys: int = 0
+    raw_pool_passages: int = 0
+    raw_to_annotated_overlap_ids: List[str] = field(default_factory=list)
+
+    @property
+    def is_valid(self) -> bool:
+        return len(self.issues) == 0 and all(r.is_valid for r in self.store_reports.values())
+
+
+def validate_combined_stores(
+    stores: Sequence[Union[Path, str, Tuple[Union[Path, str], Union[Path, str]]]],
+    lexicon_path: Optional[Union[str, Path]] = None,
+    raw_pool_path: Optional[Union[str, Path]] = None,
+    require_non_empty: bool = True,
+    expected_license_tier: Optional[LicenseTier] = None,
+    verify_deterministic_passage_ids: bool = True,
+) -> CombinedStoreValidationReport:
+    """Reusable read-only integrity gate across multiple annotated stores."""
+    report = CombinedStoreValidationReport()
+    if not stores:
+        report.issues.append(
+            ValidationIssue(
+                layer="combined",
+                line_no=None,
+                record_id="",
+                field_path="",
+                message_en="No stores provided to validate_combined_stores",
+                message_ar="لم يتم تحديد أي متاجر للتحقق المجمّع.",
+            )
+        )
+        return report
+
+    global_passages: Dict[str, Tuple[str, bytes]] = {}
+    global_ann_ids: Dict[str, str] = {}
+    global_targets: Dict[Tuple[str, str], str] = {}
+
+    for item in stores:
+        if isinstance(item, tuple):
+            p_path, a_path = Path(item[0]), Path(item[1])
+            store_label = str(p_path.parent.name or p_path)
+        else:
+            s_dir = Path(item)
+            p_path = s_dir / "passages.jsonl"
+            a_path = s_dir / "annotations.jsonl"
+            store_label = str(s_dir)
+
+        s_rep = validate_store(
+            passages_path=p_path,
+            annotations_path=a_path,
+            lexicon_path=lexicon_path,
+            require_non_empty=require_non_empty,
+            expected_license_tier=expected_license_tier,
+        )
+        report.store_reports[store_label] = s_rep
+        report.issues.extend(s_rep.issues)
+
+        if not p_path.is_file() or not a_path.is_file():
+            continue
+
+        local_units: Dict[str, Set[str]] = {}
+        for line_no, raw_line in enumerate(p_path.read_text(encoding="utf-8").splitlines(), start=1):
+            stripped = raw_line.strip()
+            if not stripped:
+                continue
+            try:
+                p = PassageRecord.model_validate(json.loads(stripped))
+            except Exception:
+                continue
+
+            report.total_passages += 1
+            report.total_units += len(p.units)
+            local_units[p.passage_id] = {u.unit_id for u in p.units}
+
+            preimage = canonical_passage_preimage(p.doc_work_id, p.text_register, p.units)
+            if verify_deterministic_passage_ids:
+                expected_id = compute_passage_id(p.doc_work_id, p.text_register, p.units)
+                if p.passage_id != expected_id:
+                    report.issues.append(
+                        ValidationIssue(
+                            layer="combined.passages",
+                            line_no=line_no,
+                            record_id=p.passage_id,
+                            field_path="passage_id",
+                            message_en=(
+                                f"Store '{store_label}': passage_id '{p.passage_id}' != deterministic '{expected_id}'"
+                            ),
+                            message_ar=f"معرف الفقرة '{p.passage_id}' لا يطابق المعرف الحتمي المحسوب.",
+                        )
+                    )
+
+            if p.passage_id in global_passages:
+                prev_store, _ = global_passages[p.passage_id]
+                report.issues.append(
+                    ValidationIssue(
+                        layer="combined.passages",
+                        line_no=line_no,
+                        record_id=p.passage_id,
+                        field_path="passage_id",
+                        message_en=(
+                            f"Cross-store duplicate passage_id '{p.passage_id}' in '{store_label}' "
+                            f"(already seen in '{prev_store}')"
+                        ),
+                        message_ar=f"تكرار معرف الفقرة '{p.passage_id}' عبر المتاجر.",
+                    )
+                )
+            else:
+                global_passages[p.passage_id] = (store_label, preimage)
+
+        for line_no, raw_line in enumerate(a_path.read_text(encoding="utf-8").splitlines(), start=1):
+            stripped = raw_line.strip()
+            if not stripped:
+                continue
+            try:
+                ann = UnitAnnotationRecord.model_validate(json.loads(stripped))
+            except Exception:
+                continue
+
+            report.total_annotations += 1
+            if ann.passage_id not in local_units or ann.target_unit_id not in local_units[ann.passage_id]:
+                report.issues.append(
+                    ValidationIssue(
+                        layer="combined.annotations",
+                        line_no=line_no,
+                        record_id=ann.annotation_id,
+                        field_path="passage_id",
+                        message_en=(
+                            f"Store '{store_label}': annotation '{ann.annotation_id}' does not resolve locally "
+                            f"to ({ann.passage_id}, {ann.target_unit_id})"
+                        ),
+                        message_ar="فشل ربط التحليل بالفقرة أو الوحدة داخل المتجر المحلي.",
+                    )
+                )
+
+            if ann.annotation_id in global_ann_ids:
+                report.issues.append(
+                    ValidationIssue(
+                        layer="combined.annotations",
+                        line_no=line_no,
+                        record_id=ann.annotation_id,
+                        field_path="annotation_id",
+                        message_en=(
+                            f"Cross-store duplicate annotation_id '{ann.annotation_id}' in '{store_label}' "
+                            f"(already seen in '{global_ann_ids[ann.annotation_id]}')"
+                        ),
+                        message_ar=f"تكرار معرف التحليل '{ann.annotation_id}' عبر المتاجر.",
+                    )
+                )
+            else:
+                global_ann_ids[ann.annotation_id] = store_label
+
+            tkey = (ann.passage_id, ann.target_unit_id)
+            if tkey in global_targets:
+                report.issues.append(
+                    ValidationIssue(
+                        layer="combined.annotations",
+                        line_no=line_no,
+                        record_id=ann.annotation_id,
+                        field_path="target_unit_id",
+                        message_en=(
+                            f"Cross-store duplicate target {tkey[0]}/{tkey[1]} in '{store_label}' "
+                            f"(already seen in '{global_targets[tkey]}')"
+                        ),
+                        message_ar=f"تكرار استهداف الوحدة {tkey[0]}/{tkey[1]} عبر المتاجر.",
+                    )
+                )
+            else:
+                global_targets[tkey] = store_label
+
+    report.distinct_passage_ids = len(global_passages)
+    report.distinct_annotation_ids = len(global_ann_ids)
+    report.distinct_target_keys = len(global_targets)
+
+    # Separately report expected raw-to-annotated payload overlaps (not treated as corruption)
+    if raw_pool_path is not None:
+        rp_path = Path(raw_pool_path)
+        if not rp_path.is_file():
+            report.issues.append(
+                ValidationIssue(
+                    layer="combined.raw_pool",
+                    line_no=None,
+                    record_id="",
+                    field_path="",
+                    message_en=f"Raw pool file not found: {rp_path}",
+                    message_ar=f"ملف الفقرات الخام غير موجود: {rp_path}",
+                )
+            )
+        else:
+            overlaps: List[str] = []
+            for line_no, raw_line in enumerate(rp_path.read_text(encoding="utf-8").splitlines(), start=1):
+                stripped = raw_line.strip()
+                if not stripped:
+                    continue
+                p = PassageRecord.model_validate(json.loads(stripped))
+                report.raw_pool_passages += 1
+                preimage = canonical_passage_preimage(p.doc_work_id, p.text_register, p.units)
+                if verify_deterministic_passage_ids:
+                    expected_id = compute_passage_id(p.doc_work_id, p.text_register, p.units)
+                    if p.passage_id != expected_id:
+                        report.issues.append(
+                            ValidationIssue(
+                                layer="combined.raw_pool",
+                                line_no=line_no,
+                                record_id=p.passage_id,
+                                field_path="passage_id",
+                                message_en=f"Raw pool passage_id '{p.passage_id}' != deterministic '{expected_id}'",
+                                message_ar="معرف الفقرة الخام لا يطابق المعرف الحتمي المحسوب.",
+                            )
+                        )
+                if p.passage_id in global_passages:
+                    _, ann_preimage = global_passages[p.passage_id]
+                    if ann_preimage != preimage:
+                        report.issues.append(
+                            ValidationIssue(
+                                layer="combined.raw_pool",
+                                line_no=line_no,
+                                record_id=p.passage_id,
+                                field_path="passage_id",
+                                message_en=f"Raw pool passage_id '{p.passage_id}' conflicts with annotated payload",
+                                message_ar="تعارض محتوى الفقرة الخام مع فقرة موثقة بنفس المعرف.",
+                            )
+                        )
+                    else:
+                        overlaps.append(p.passage_id)
+            report.raw_to_annotated_overlap_ids = overlaps
+
     return report
 
 

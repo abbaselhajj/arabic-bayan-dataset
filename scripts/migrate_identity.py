@@ -70,11 +70,21 @@ def migrate_stores(
 ) -> dict:
     """Apply deterministic store-local `passage_id` migration and write the rollback ledger."""
     root = repo_root.resolve()
-    store_summaries: List[dict] = []
+    resolved_ledger = ledger_path.resolve()
+    if resolved_ledger.exists():
+        raise RuntimeError(
+            f"Refusing to reapply migration: ledger already exists at '{resolved_ledger}'. "
+            "Use --verify-only or --rollback instead."
+        )
+
+    # Preflight all stores in memory before mutating any file on disk
+    staged_writes: List[dict] = []
     ledger_mappings: List[dict] = []
 
     for spec in stores:
         p_path = root / spec.passages_rel
+        if not p_path.is_file():
+            raise FileNotFoundError(f"Passages file not found during preflight: {p_path}")
         before_p_bytes = p_path.read_bytes()
         before_p_sha = _sha256_bytes(before_p_bytes)
         p_objs = _read_jsonl_objects(p_path)
@@ -83,6 +93,8 @@ def migrate_stores(
         before_a_sha: Optional[str] = None
         a_objs: List[dict] = []
         if a_path is not None:
+            if not a_path.is_file():
+                raise FileNotFoundError(f"Annotations file not found during preflight: {a_path}")
             before_a_bytes = a_path.read_bytes()
             before_a_sha = _sha256_bytes(before_a_bytes)
             a_objs = _read_jsonl_objects(a_path)
@@ -96,15 +108,20 @@ def migrate_stores(
         for row_idx, obj in enumerate(p_objs):
             p_model = PassageRecord.model_validate(obj)
             old_pid = p_model.passage_id
-            if old_pid in local_id_map:
-                raise ValueError(
-                    f"Duplicate passage_id '{old_pid}' within store '{spec.name}'"
-                )
             new_pid = compute_passage_id(
                 doc_work_id=p_model.doc_work_id,
                 text_register=p_model.text_register,
                 units=p_model.units,
             )
+            if old_pid == new_pid or old_pid.startswith("psg_v1_"):
+                raise RuntimeError(
+                    f"Refusing to reapply migration: store '{spec.name}' already contains "
+                    f"migrated passage_id '{old_pid}'"
+                )
+            if old_pid in local_id_map:
+                raise ValueError(
+                    f"Duplicate passage_id '{old_pid}' within store '{spec.name}'"
+                )
             local_id_map[old_pid] = new_pid
             local_unit_ids[old_pid] = {u.unit_id for u in p_model.units}
 
@@ -151,27 +168,42 @@ def migrate_stores(
                 }
             )
 
-        after_p_bytes = _write_jsonl_objects(p_path, migrated_p_objs)
+        staged_writes.append(
+            {
+                "spec": spec,
+                "p_path": p_path,
+                "a_path": a_path,
+                "before_p_sha": before_p_sha,
+                "before_a_sha": before_a_sha,
+                "migrated_p_objs": migrated_p_objs,
+                "migrated_a_objs": migrated_a_objs,
+            }
+        )
+        for old_pid in [o["passage_id"] for o in p_objs]:
+            ledger_mappings.append(row_meta_by_old_pid[old_pid])
+
+    # Preflight passed for all stores; perform writes
+    store_summaries: List[dict] = []
+    for item in staged_writes:
+        spec = item["spec"]
+        after_p_bytes = _write_jsonl_objects(item["p_path"], item["migrated_p_objs"])
         after_p_sha = _sha256_bytes(after_p_bytes)
 
         after_a_sha: Optional[str] = None
-        if a_path is not None:
-            after_a_bytes = _write_jsonl_objects(a_path, migrated_a_objs)
+        if item["a_path"] is not None:
+            after_a_bytes = _write_jsonl_objects(item["a_path"], item["migrated_a_objs"])
             after_a_sha = _sha256_bytes(after_a_bytes)
-
-        for old_pid in [o["passage_id"] for o in p_objs]:
-            ledger_mappings.append(row_meta_by_old_pid[old_pid])
 
         store_summaries.append(
             {
                 "name": spec.name,
                 "passages_file": spec.passages_rel,
                 "annotations_file": spec.annotations_rel,
-                "passage_count": len(migrated_p_objs),
-                "annotation_count": len(migrated_a_objs),
-                "before_passages_sha256": before_p_sha,
+                "passage_count": len(item["migrated_p_objs"]),
+                "annotation_count": len(item["migrated_a_objs"]),
+                "before_passages_sha256": item["before_p_sha"],
                 "after_passages_sha256": after_p_sha,
-                "before_annotations_sha256": before_a_sha,
+                "before_annotations_sha256": item["before_a_sha"],
                 "after_annotations_sha256": after_a_sha,
             }
         )
@@ -187,8 +219,8 @@ def migrate_stores(
         "stores": store_summaries,
         "mappings": ledger_mappings,
     }
-    ledger_path.parent.mkdir(parents=True, exist_ok=True)
-    ledger_path.write_text(
+    resolved_ledger.parent.mkdir(parents=True, exist_ok=True)
+    resolved_ledger.write_text(
         json.dumps(ledger, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
@@ -198,33 +230,72 @@ def migrate_stores(
 def rollback_stores(repo_root: Path, ledger_path: Path) -> dict:
     """Reverse the migration using `ledger_path` and verify exact before-migration SHA-256 parity."""
     root = repo_root.resolve()
-    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    resolved_ledger = ledger_path.resolve()
+    if not resolved_ledger.is_file():
+        raise FileNotFoundError(f"Migration ledger not found: {resolved_ledger}")
+    ledger = json.loads(resolved_ledger.read_text(encoding="utf-8"))
+    if ledger.get("ledger_version") != LEDGER_VERSION:
+        raise ValueError(f"Unsupported ledger_version: {ledger.get('ledger_version')}")
 
     mappings_by_store: Dict[str, List[dict]] = defaultdict(list)
     for m in ledger["mappings"]:
         mappings_by_store[m["origin_store"]].append(m)
 
-    restored_hashes: Dict[str, Tuple[str, Optional[str]]] = {}
+    # Preflight all current file hashes and row mappings before mutating any file on disk
+    staged_rollbacks: List[dict] = []
     for s_info in ledger["stores"]:
         sname = s_info["name"]
         p_path = root / s_info["passages_file"]
+        if not p_path.is_file():
+            raise FileNotFoundError(f"Passages file not found during rollback preflight: {p_path}")
+        if _sha256_bytes(p_path.read_bytes()) != s_info["after_passages_sha256"]:
+            raise RuntimeError(
+                f"Rollback preflight SHA-256 mismatch on '{s_info['passages_file']}': "
+                "file does not match ledger after_passages_sha256"
+            )
         p_objs = _read_jsonl_objects(p_path)
+
         a_path = root / s_info["annotations_file"] if s_info["annotations_file"] else None
-        a_objs = _read_jsonl_objects(a_path) if a_path is not None else []
+        a_objs: List[dict] = []
+        if a_path is not None:
+            if not a_path.is_file():
+                raise FileNotFoundError(f"Annotations file not found during rollback preflight: {a_path}")
+            if _sha256_bytes(a_path.read_bytes()) != s_info["after_annotations_sha256"]:
+                raise RuntimeError(
+                    f"Rollback preflight SHA-256 mismatch on '{s_info['annotations_file']}': "
+                    "file does not match ledger after_annotations_sha256"
+                )
+            a_objs = _read_jsonl_objects(a_path)
 
         for m in mappings_by_store[sname]:
             idx = m["store_row_index"]
-            assert p_objs[idx]["passage_id"] == m["proposed_passage_id"], (
-                f"Unexpected passage_id at {sname}[{idx}] during rollback"
-            )
+            if p_objs[idx]["passage_id"] != m["proposed_passage_id"]:
+                raise RuntimeError(f"Unexpected passage_id at {sname}[{idx}] during rollback preflight")
             p_objs[idx]["passage_id"] = m["original_passage_id"]
             for ann_ref in m["affected_annotations"]:
                 a_idx = ann_ref["annotation_row_index"]
-                assert a_objs[a_idx]["annotation_id"] == ann_ref["annotation_id"]
-                assert a_objs[a_idx]["passage_id"] == m["proposed_passage_id"]
+                if (
+                    a_objs[a_idx]["annotation_id"] != ann_ref["annotation_id"]
+                    or a_objs[a_idx]["passage_id"] != m["proposed_passage_id"]
+                ):
+                    raise RuntimeError(f"Unexpected annotation state at {sname}[{a_idx}] during rollback preflight")
                 a_objs[a_idx]["passage_id"] = m["original_passage_id"]
 
-        restored_p_bytes = _write_jsonl_objects(p_path, p_objs)
+        staged_rollbacks.append(
+            {
+                "s_info": s_info,
+                "p_path": p_path,
+                "a_path": a_path,
+                "p_objs": p_objs,
+                "a_objs": a_objs,
+            }
+        )
+
+    restored_hashes: Dict[str, Tuple[str, Optional[str]]] = {}
+    for item in staged_rollbacks:
+        s_info = item["s_info"]
+        sname = s_info["name"]
+        restored_p_bytes = _write_jsonl_objects(item["p_path"], item["p_objs"])
         restored_p_sha = _sha256_bytes(restored_p_bytes)
         if restored_p_sha != s_info["before_passages_sha256"]:
             raise RuntimeError(
@@ -233,8 +304,8 @@ def rollback_stores(repo_root: Path, ledger_path: Path) -> dict:
             )
 
         restored_a_sha: Optional[str] = None
-        if a_path is not None:
-            restored_a_bytes = _write_jsonl_objects(a_path, a_objs)
+        if item["a_path"] is not None:
+            restored_a_bytes = _write_jsonl_objects(item["a_path"], item["a_objs"])
             restored_a_sha = _sha256_bytes(restored_a_bytes)
             if restored_a_sha != s_info["before_annotations_sha256"]:
                 raise RuntimeError(
@@ -378,8 +449,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         default=DEFAULT_LEDGER_REL,
         help=f"Migration ledger path relative to repo root (default: {DEFAULT_LEDGER_REL})",
     )
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--apply", action="store_true", help="Apply migration and verify (default)")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--apply", action="store_true", help="Apply migration and verify")
     mode.add_argument("--rollback", action="store_true", help="Reverse migration using ledger")
     mode.add_argument("--verify-only", action="store_true", help="Verify already-migrated stores")
     args = parser.parse_args(argv)
@@ -393,9 +464,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         res = rollback_stores(root, ledger_path)
     elif args.verify_only:
         res = verify_migration(root, ledger_path)
-    else:
+    elif args.apply:
         migrate_stores(root, ledger_path)
         res = verify_migration(root, ledger_path)
+    else:
+        raise ValueError("Specify one of --apply, --rollback, or --verify-only")
 
     print(json.dumps(res, ensure_ascii=False, indent=2))
     return 0

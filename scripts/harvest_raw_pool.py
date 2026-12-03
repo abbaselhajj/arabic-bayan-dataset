@@ -39,6 +39,10 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from bayan_dataset.identity import (  # noqa: E402
+    canonical_passage_preimage,
+    compute_passage_id,
+)
 from bayan_dataset.projection import project_to_base, sanitize_display_text  # noqa: E402
 from bayan_dataset.schema import (  # noqa: E402
     HemistichSpans,
@@ -59,7 +63,24 @@ EXISTING_STORE_REL_PATHS: Tuple[str, ...] = (
     "data/pilot_50/passages.jsonl",
     "data/wild_batch_01/passages.jsonl",
     "data/wild_batch_02/passages.jsonl",
+    "data/gold_batch_03/passages.jsonl",
 )
+
+
+def discover_annotated_store_paths(repo_root: Path = REPO_ROOT) -> List[Path]:
+    """Return all annotated/sample `passages.jsonl` files under `data/` (excluding `raw_pool`)."""
+    data_dir = repo_root / "data"
+    discovered: List[Path] = []
+    if data_dir.is_dir():
+        for p in sorted(data_dir.glob("*/passages.jsonl")):
+            if p.parent.name == "raw_pool":
+                continue
+            discovered.append(p)
+    for rel in EXISTING_STORE_REL_PATHS:
+        p = repo_root / rel
+        if p.is_file() and p not in discovered:
+            discovered.append(p)
+    return discovered
 
 # 100 Classical Public-Domain targets (65 poetry + 35 punctuated literary prose)
 CLASSICAL_WIKISOURCE_SOURCES: List[Dict[str, object]] = [
@@ -415,11 +436,16 @@ def split_prose_sentences(paragraph: str, max_len: int = 250) -> List[str]:
     return sentences
 
 
-def load_existing_base_texts() -> Set[str]:
-    """Load existing `text_base` strings across all annotated/sample stores to prevent duplicates."""
-    seen: Set[str] = set()
-    for rel in EXISTING_STORE_REL_PATHS:
-        p = REPO_ROOT / rel
+def load_existing_payload_index(
+    repo_root: Path = REPO_ROOT,
+    store_paths: Optional[Sequence[Path]] = None,
+) -> Tuple[Dict[str, bytes], Set[str]]:
+    """Load canonical payload preimages and unit `text_base` strings across all annotated stores."""
+    paths = list(store_paths) if store_paths is not None else discover_annotated_store_paths(repo_root)
+    payloads: Dict[str, bytes] = {}
+    seen_bases: Set[str] = set()
+
+    for p in paths:
         if not p.is_file():
             continue
         for line in p.read_text(encoding="utf-8").splitlines():
@@ -427,11 +453,85 @@ def load_existing_base_texts() -> Set[str]:
             if not s:
                 continue
             obj = json.loads(s)
-            for u in obj.get("units", []):
-                tb = u.get("text_base")
-                if tb:
-                    seen.add(tb)
-    return seen
+            rec = PassageRecord.model_validate(obj)
+            preimage = canonical_passage_preimage(
+                doc_work_id=rec.doc_work_id,
+                text_register=rec.text_register,
+                units=rec.units,
+            )
+            payload_id = compute_passage_id(
+                doc_work_id=rec.doc_work_id,
+                text_register=rec.text_register,
+                units=rec.units,
+            )
+            if payload_id in payloads and payloads[payload_id] != preimage:
+                raise ValueError(
+                    f"Conflicting payload preimage in annotated stores for {payload_id}"
+                )
+            payloads[payload_id] = preimage
+            if rec.passage_id != payload_id:
+                raise ValueError(
+                    f"Annotated store '{p}' contains non-canonical passage_id '{rec.passage_id}' "
+                    f"(expected '{payload_id}')"
+                )
+            for u in rec.units:
+                if u.text_base:
+                    seen_bases.add(u.text_base)
+
+    return payloads, seen_bases
+
+
+def load_existing_base_texts(
+    repo_root: Path = REPO_ROOT,
+    store_paths: Optional[Sequence[Path]] = None,
+) -> Set[str]:
+    """Load existing `text_base` strings across all annotated/sample stores to prevent duplicates."""
+    _, seen_bases = load_existing_payload_index(repo_root=repo_root, store_paths=store_paths)
+    return seen_bases
+
+
+def filter_unannotated_candidates(
+    records: Sequence[PassageRecord],
+    annotated_payloads: Dict[str, bytes],
+) -> Tuple[List[PassageRecord], List[PassageRecord]]:
+    """Separate unannotated candidates from already-annotated payloads; fail on ID conflicts."""
+    unannotated: List[PassageRecord] = []
+    already_annotated: List[PassageRecord] = []
+    seen_batch: Dict[str, bytes] = {}
+
+    for rec in records:
+        preimage = canonical_passage_preimage(
+            doc_work_id=rec.doc_work_id,
+            text_register=rec.text_register,
+            units=rec.units,
+        )
+        expected_id = compute_passage_id(
+            doc_work_id=rec.doc_work_id,
+            text_register=rec.text_register,
+            units=rec.units,
+        )
+        if rec.passage_id != expected_id:
+            raise ValueError(
+                f"Candidate record passage_id '{rec.passage_id}' != deterministic '{expected_id}'"
+            )
+        if rec.passage_id in seen_batch:
+            if seen_batch[rec.passage_id] != preimage:
+                raise ValueError(
+                    f"Conflicting payload identity within harvested batch for {rec.passage_id}"
+                )
+            raise ValueError(f"Duplicate passage_id within harvested batch: {rec.passage_id}")
+        seen_batch[rec.passage_id] = preimage
+
+        if rec.passage_id in annotated_payloads:
+            if annotated_payloads[rec.passage_id] != preimage:
+                raise ValueError(
+                    f"Conflicting payload identity against annotated store for {rec.passage_id}"
+                )
+            already_annotated.append(rec)
+        else:
+            unannotated.append(rec)
+
+    return unannotated, already_annotated
 
 
 # ============================================================================
@@ -544,13 +644,15 @@ def extract_wikisource_prose_paragraphs(wikitext: str) -> List[str]:
 
 
 def harvest_wikisource_classical(
-    target_count: int, seen_bases: Set[str]
+    target_count: int,
+    seen_bases: Set[str],
+    annotated_payloads: Optional[Dict[str, bytes]] = None,
 ) -> List[PassageRecord]:
     titles = [str(s["page"]) for s in CLASSICAL_WIKISOURCE_SOURCES]
     rev_map = fetch_wikisource_revisions_batch(titles)
+    existing_payloads = annotated_payloads or {}
 
     records: List[PassageRecord] = []
-    seq = 1
 
     for src in CLASSICAL_WIKISOURCE_SOURCES:
         if len(records) >= target_count:
@@ -606,20 +708,27 @@ def harvest_wikisource_classical(
                             hemistich_spans=HemistichSpans(sadr=s_sp, ajuz=a_sp),
                         )
                     )
+                doc_work_id = str(src["doc_work_id"])
+                text_register = "CLASSICAL_POETRY"
+                pid = compute_passage_id(doc_work_id, text_register, units)
+                preimage = canonical_passage_preimage(doc_work_id, text_register, units)
+                if pid in existing_payloads:
+                    if existing_payloads[pid] != preimage:
+                        raise ValueError(f"Conflicting payload identity for {pid}")
+                    continue
                 rec = PassageRecord(
-                    passage_id=f"psg_raw_cls_{seq:03d}",
-                    doc_work_id=str(src["doc_work_id"]),
+                    passage_id=pid,
+                    doc_work_id=doc_work_id,
                     author_id=str(src["author_id"]),
                     split_cluster_id=f"{src['cluster_prefix']}_{added_here + 1:02d}",
                     stream_pool="NATURAL_PREVALENCE_BENCHMARK",
                     license_tier="COMMERCIAL_CORE",
                     license_spdx="Public-Domain",
                     source_provenance=provenance,
-                    text_register="CLASSICAL_POETRY",
+                    text_register=text_register,
                     units=units,
                 )
                 records.append(rec)
-                seq += 1
                 added_here += 1
         else:
             paras = extract_wikisource_prose_paragraphs(wikitext)
@@ -655,20 +764,27 @@ def harvest_wikisource_classical(
                             text_base=s_base,
                         )
                     )
+                doc_work_id = str(src["doc_work_id"])
+                text_register = "CLASSICAL_PROSE"
+                pid = compute_passage_id(doc_work_id, text_register, units)
+                preimage = canonical_passage_preimage(doc_work_id, text_register, units)
+                if pid in existing_payloads:
+                    if existing_payloads[pid] != preimage:
+                        raise ValueError(f"Conflicting payload identity for {pid}")
+                    continue
                 rec = PassageRecord(
-                    passage_id=f"psg_raw_cls_{seq:03d}",
-                    doc_work_id=str(src["doc_work_id"]),
+                    passage_id=pid,
+                    doc_work_id=doc_work_id,
                     author_id=str(src["author_id"]),
                     split_cluster_id=f"{src['cluster_prefix']}_{added_here + 1:02d}",
                     stream_pool="NATURAL_PREVALENCE_BENCHMARK",
                     license_tier="COMMERCIAL_CORE",
                     license_spdx="Public-Domain",
                     source_provenance=provenance,
-                    text_register="CLASSICAL_PROSE",
+                    text_register=text_register,
                     units=units,
                 )
                 records.append(rec)
-                seq += 1
                 added_here += 1
 
     return records
@@ -794,8 +910,13 @@ def _extract_article_provenance_and_id(article: dict, issn: str) -> Optional[Tup
     return prov, short_id
 
 
-def harvest_doaj_msa(target_count: int, seen_bases: Set[str]) -> List[PassageRecord]:
+def harvest_doaj_msa(
+    target_count: int,
+    seen_bases: Set[str],
+    annotated_payloads: Optional[Dict[str, bytes]] = None,
+) -> List[PassageRecord]:
     journals = discover_doaj_cc_by_arabic_journals(max_journals=35)
+    existing_payloads = annotated_payloads or {}
     records: List[PassageRecord] = []
     seq = 1
 
@@ -857,15 +978,24 @@ def harvest_doaj_msa(target_count: int, seen_bases: Set[str]) -> List[PassageRec
                 )
 
             issn_slug = issn.replace("-", "")
+            doc_work_id = f"doaj_{issn_slug}_{short_art_id}"
+            text_register = "MSA_EXPOSITORY"
+            pid = compute_passage_id(doc_work_id, text_register, units)
+            preimage = canonical_passage_preimage(doc_work_id, text_register, units)
+            if pid in existing_payloads:
+                if existing_payloads[pid] != preimage:
+                    raise ValueError(f"Conflicting payload identity for {pid}")
+                continue
+
             rec = PassageRecord(
-                passage_id=f"psg_raw_msa_{seq:03d}",
-                doc_work_id=f"doaj_{issn_slug}_{short_art_id}",
+                passage_id=pid,
+                doc_work_id=doc_work_id,
                 split_cluster_id=f"cl_doaj_{issn_slug}_{short_art_id}",
                 stream_pool="NATURAL_PREVALENCE_BENCHMARK",
                 license_tier="COMMERCIAL_CORE",
                 license_spdx="CC-BY-4.0",
                 source_provenance=provenance,
-                text_register="MSA_EXPOSITORY",
+                text_register=text_register,
                 units=units,
             )
             records.append(rec)
@@ -876,8 +1006,18 @@ def harvest_doaj_msa(target_count: int, seen_bases: Set[str]) -> List[PassageRec
 
 
 def write_and_validate_raw_pool(
-    records: Sequence[PassageRecord], output_path: Path
+    records: Sequence[PassageRecord],
+    output_path: Path,
+    annotated_payloads: Optional[Dict[str, bytes]] = None,
 ) -> Dict[str, int]:
+    existing_payloads = annotated_payloads or {}
+    unannotated, already_annotated = filter_unannotated_candidates(records, existing_payloads)
+    if already_annotated:
+        raise ValueError(
+            f"Refusing to write {len(already_annotated)} already-annotated payload(s) into raw pool: "
+            f"{[r.passage_id for r in already_annotated[:5]]}"
+        )
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     lines: List[str] = []
     seen_pids: Set[str] = set()
@@ -886,7 +1026,7 @@ def write_and_validate_raw_pool(
     work_counts: Counter = Counter()
     total_units = 0
 
-    for rec in records:
+    for rec in unannotated:
         dumped = json.dumps(rec.model_dump(exclude_none=True), ensure_ascii=False)
         validated = PassageRecord.model_validate(json.loads(dumped))
         if validated.license_tier != "COMMERCIAL_CORE":
@@ -934,20 +1074,29 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(argv)
 
     _prefer_ipv4_getaddrinfo()
-    seen_bases = load_existing_base_texts()
-    print(f"Loaded {len(seen_bases)} existing unit base-texts across samples/pilot_50/wild_batch_01..02 for deduplication.")
+    annotated_payloads, seen_bases = load_existing_payload_index()
+    print(
+        f"Loaded {len(annotated_payloads)} existing annotated payloads "
+        f"({len(seen_bases)} unit base-texts) across all annotated stores for exclusion."
+    )
 
     print(f"Harvesting {args.classical_count} Classical Public-Domain passages from Arabic Wikisource...")
-    classical_records = harvest_wikisource_classical(args.classical_count, seen_bases)
+    classical_records = harvest_wikisource_classical(
+        args.classical_count, seen_bases, annotated_payloads=annotated_payloads
+    )
     print(f"  -> Harvested {len(classical_records)} Classical PD passages.")
 
     print(f"Harvesting {args.msa_count} Modern MSA CC-BY-4.0 passages from DOAJ...")
-    msa_records = harvest_doaj_msa(args.msa_count, seen_bases)
+    msa_records = harvest_doaj_msa(
+        args.msa_count, seen_bases, annotated_payloads=annotated_payloads
+    )
     print(f"  -> Harvested {len(msa_records)} Modern MSA CC-BY-4.0 passages.")
 
     all_records = [*classical_records, *msa_records]
     out_path = Path(args.output)
-    stats = write_and_validate_raw_pool(all_records, out_path)
+    stats = write_and_validate_raw_pool(
+        all_records, out_path, annotated_payloads=annotated_payloads
+    )
 
     print(f"\n=== Raw Pool Harvest Summary ({out_path}) ===")
     for k, v in sorted(stats.items()):

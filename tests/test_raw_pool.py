@@ -21,7 +21,17 @@ def test_raw_pool_jsonl_validates_strictly_commercial_core():
     lines = [ln for ln in raw_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
     assert len(lines) == 150
 
-    existing_bases = harvester.load_existing_base_texts()
+    pre_batch03_stores = [
+        REPO_ROOT / rel
+        for rel in (
+            "data/samples/passages.jsonl",
+            "data/pilot_50/passages.jsonl",
+            "data/wild_batch_01/passages.jsonl",
+            "data/wild_batch_02/passages.jsonl",
+        )
+    ]
+    existing_bases = harvester.load_existing_base_texts(store_paths=pre_batch03_stores)
+    assert "data/gold_batch_03/passages.jsonl" in harvester.EXISTING_STORE_REL_PATHS
     records = [PassageRecord.model_validate(json.loads(ln)) for ln in lines]
     seen_ids = set()
     pd_count = 0
