@@ -617,17 +617,17 @@ class KinayaNisbaTarget(BaseModel):
 class KinayaFrame(BaseModel):
     frame_type: Literal["KINAYA"] = "KINAYA"
     rhetorical_science: Literal["ILM_AL_BAYAN"] = "ILM_AL_BAYAN"
-    inference_tier: Literal["QARIBA", "BAIDA_TALWIH"]
+    inference_tier: Optional[Literal["QARIBA", "BAIDA_TALWIH"]] = None
     makni_bihi_surface: RhetoricalArgument
     target: Annotated[
         Union[KinayaSifaTarget, KinayaMawsufTarget, KinayaNisbaTarget],
         Field(discriminator="target_kind"),
     ]
-    qarina: QarinaSpec
+    qarina: Optional[QarinaSpec] = None
 
     @model_validator(mode="after")
     def validate_kinaya_invariants(self):
-        if self.qarina.blocks_literal_meaning:
+        if self.qarina is not None and self.qarina.blocks_literal_meaning:
             raise ValueError("KinayaFrame requires qarina.blocks_literal_meaning == False")
         if self.makni_bihi_surface.realization != "SURFACE":
             raise ValueError("KinayaFrame requires SURFACE makni_bihi_surface")
@@ -837,8 +837,12 @@ class UnitAnnotationRecord(BaseModel):
             for loc in it.loci:
                 for cand in loc.analyses:
                     q = getattr(cand.frame, "qarina", None)
-                    if loc.context_sufficiency == "CONTEXT_DEPENDENT" and q is not None:
-                        if q.clue_nature != "SIYAQIYYA_KHARIJIYYA":
+                    if loc.context_sufficiency == "CONTEXT_DEPENDENT":
+                        if isinstance(cand.frame, KinayaFrame) and q is None:
+                            raise ValueError(
+                                f"CONTEXT_DEPENDENT locus '{loc.locus_id}' with KinayaFrame requires qarina.clue_nature == 'SIYAQIYYA_KHARIJIYYA'"
+                            )
+                        if q is not None and q.clue_nature != "SIYAQIYYA_KHARIJIYYA":
                             raise ValueError(
                                 f"CONTEXT_DEPENDENT locus '{loc.locus_id}' requires qarina.clue_nature == 'SIYAQIYYA_KHARIJIYYA', got '{q.clue_nature}'"
                             )

@@ -53,6 +53,11 @@ Fast operational guide for hand-authoring our first 50 real passages in `data/pi
    - Conventionalized MSA terms in `lexicons/frozen_urfiyya_lexicon.json` (`رأس المال`, `جدول الأعمال`, `خارطة طريق`, `تتصدر`) get **0 loci**; log them in `hard_negative_cues` (`TRAP_HAQIQA_URFIYYA_DEAD` + `lexicon_entry_id`) unless freshly revived by novel `TARSHIH` (`novelty_tier: "REVIVED_BY_TARSHIH"`).
 5. **Context Gate (`SELF_CONTAINED` vs `CONTEXT_DEPENDENT`):**
    - Default to `SELF_CONTAINED`—including single-unit passages that carry situational metadata in `maqam_note_ar`. Reserve `CONTEXT_DEPENDENT` + `clue_nature: "SIYAQIYYA_KHARIJIYYA"` + `explanation_ar` **strictly** for multi-unit passages where an anchored slice lies in a neighboring `PassageUnit` (`u0`, `u2`, etc.).
+   - For `KINAYA`, `CONTEXT_DEPENDENT` loci still require a non-null `qarina` with `clue_nature: "SIYAQIYYA_KHARIJIYYA"`, `blocks_literal_meaning: false`, an external-unit anchor slice, and `explanation_ar`—missing external context must not be downgraded to `SELF_CONTAINED`.
+6. **Unknown vs Inapplicable vs Confirmed Absent (`KinayaFrame` & Missing Evidence):**
+   - **Unknown / unspecified (`null` / omitted):** On `KinayaFrame`, `inference_tier` (`QARIBA` / `BAIDA_TALWIH`) and `qarina` are optional (`None` by default). Omit them whenever the source or evidence does not establish them—never fabricate an inference tier or cue, and never convert missing evidence into a negative/literal (`loci: []`) record. When `qarina` is supplied on `KinayaFrame`, `blocks_literal_meaning: false` remains mandatory.
+   - **Inapplicable (`NOT_APPLICABLE`):** Used on structural frame roles that cannot occur in a subtype (e.g., `lafz_mustaar` in `MAKNIYYA`, `lazima_takhyiliyya` in `TASRIHIYYA`), not for missing evidence.
+   - **Confirmed absent / literal (`loci: []`):** Reserved strictly for verified literal units after full review.
 
 ---
 

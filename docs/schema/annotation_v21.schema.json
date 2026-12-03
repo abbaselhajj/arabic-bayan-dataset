@@ -317,12 +317,20 @@
           "type": "string"
         },
         "inference_tier": {
-          "enum": [
-            "QARIBA",
-            "BAIDA_TALWIH"
+          "anyOf": [
+            {
+              "enum": [
+                "QARIBA",
+                "BAIDA_TALWIH"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
           ],
-          "title": "Inference Tier",
-          "type": "string"
+          "default": null,
+          "title": "Inference Tier"
         },
         "makni_bihi_surface": {
           "$ref": "#/$defs/RhetoricalArgument"
@@ -350,14 +358,20 @@
           "title": "Target"
         },
         "qarina": {
-          "$ref": "#/$defs/QarinaSpec"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QarinaSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
-        "inference_tier",
         "makni_bihi_surface",
-        "target",
-        "qarina"
+        "target"
       ],
       "title": "KinayaFrame",
       "type": "object"
