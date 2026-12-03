@@ -1,0 +1,38 @@
+{
+  "task": "BAYAN-012E",
+  "status": "PROVISIONAL_INTERNAL_INSPECTION_ONLY",
+  "start_utc": "2026-12-03T20:03:11Z",
+  "end_utc": "2026-12-03T20:03:13Z",
+  "primary_candidates_retrieved": 619,
+  "counts_by_source_workstream": {
+    "BAYAN-010C": 119,
+    "BAYAN-012D": 100,
+    "BAYAN-012B": 150,
+    "RECOVERED_BATCH_04": 50,
+    "BAYAN-011B": 100,
+    "BAYAN-011C": 100
+  },
+  "independent_evaluation_candidates": 50,
+  "cross_workstream_overlaps": [],
+  "compiled_passages": 523,
+  "compiled_annotations": 567,
+  "quarantined_count": 52,
+  "quarantine_reasons_summary": {
+    "review_status='UNRESOLVED' (only APPROVED candidates may be compiled)": 52,
+    "Candidate has unresolved_fields": 52,
+    "Candidate has zero figurative loci without confirmed_literal_negative=True; refu": 9,
+    "Candidate has OUT_OF_SCHEMA evidence on field 'interpretations[0].loci[0].analys": 8,
+    "Candidate has OUT_OF_SCHEMA evidence on field 'interpretations[0].loci[0].contex": 5,
+    "Missing substantive rhetorical evidence under 'interpretations[...]' for figurat": 1,
+    "Candidate has OUT_OF_SCHEMA evidence on field 'interpretations[0].loci[1].analys": 1,
+    "Candidate has OUT_OF_SCHEMA evidence on field 'interpretations'": 1,
+    "Candidate has OUT_OF_SCHEMA evidence on field 'interpretations[0].loci[1]'": 1,
+    "Candidate has OUT_OF_SCHEMA evidence on field 'interpretations[0].loci[0]'": 4
+  },
+  "temporary_test_approved_count": 567,
+  "licensing_only_cleared_for_internal_test_count": 183,
+  "notes": [
+    "BAYAN-012A linguistic remediation is pending; Wave 001 (011B/011C) remains provisional.",
+    "Temporary test approval is strictly for internal reviewer inspection and is NOT scientific/human approval or commercial clearance."
+  ]
+}

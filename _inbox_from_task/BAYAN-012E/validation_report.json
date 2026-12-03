@@ -1,0 +1,37 @@
+{
+  "task": "BAYAN-012E",
+  "store_validation_valid": true,
+  "combined_store_validation_valid": true,
+  "store_issues": [],
+  "combined_issues": [],
+  "passages_count": 523,
+  "units_count": 935,
+  "annotations_count": 567,
+  "figurative_unit_count": 356,
+  "literal_unit_count": 211,
+  "locus_count": 457,
+  "hard_negative_cue_count": 67,
+  "primary_loci_by_family": {
+    "ISTIARA": 199,
+    "TASHBIH": 113,
+    "KINAYA": 70,
+    "MAJAZ_MURSAL": 37,
+    "MAJAZ_AQLI": 38
+  },
+  "license_tier_counts": {
+    "COMMERCIAL_CORE": 523
+  },
+  "alternative_analyses_loci_count": 30,
+  "multi_interpretation_annotations_count": 1,
+  "external_siyaqiyya_qarina_count": 13,
+  "component_realization_counts": {
+    "NOT_APPLICABLE": 396,
+    "SURFACE": 915,
+    "ELIDED_CONCEPT": 745,
+    "COVERT_PRONOUN": 24
+  },
+  "commercial_release_gate_counts": {
+    "ACCEPTED": 114,
+    "QUARANTINED": 505
+  }
+}
