@@ -167,7 +167,11 @@ class CandidateIstiaraInput(_StrictInputModel):
     frame_type: Literal["ISTIARA"] = "ISTIARA"
     mention_mode: Literal["TASRIHIYYA", "MAKNIYYA", "TAMTHILIYYA"]
     locus_morphology: Literal[
-        "ISM_JAMID_ASLIYYA", "FIL_TABAIYYA", "MUSHTAQ_TABAIYYA", "HARF_TABAIYYA"
+        "ISM_JAMID_ASLIYYA",
+        "FIL_TABAIYYA",
+        "MUSHTAQ_TABAIYYA",
+        "HARF_TABAIYYA",
+        "TARKIB_TAMTHILIYYA",
     ]
     lafz_mustaar: Optional[CandidateArgumentInput] = None
     mustaar_lahu: CandidateArgumentInput
@@ -188,7 +192,7 @@ class CandidateMajazMursalInput(_StrictInputModel):
         "MAHALLIYYA",
         "HALLIYYA",
         "ITIBAR_MA_KANA",
-        "ITIBAR_MA_YAKUN",
+        "ITIBAR_MA_YAKUNU",
         "ALIYYA",
         "MUJAWARA",
     ]
@@ -199,7 +203,7 @@ class CandidateMajazMursalInput(_StrictInputModel):
 
 class CandidateMajazAqliInput(_StrictInputModel):
     frame_type: Literal["MAJAZ_AQLI"] = "MAJAZ_AQLI"
-    alaqa: Literal[
+    isnad_alaqa: Literal[
         "SABABIYYA",
         "ZAMANIYYA",
         "MAKANIYYA",
@@ -501,7 +505,7 @@ def _compile_frame(
 
     if isinstance(frame, CandidateMajazAqliInput):
         return MajazAqliFrame(
-            alaqa=frame.alaqa,
+            isnad_alaqa=frame.isnad_alaqa,
             musnad=_compile_argument(frame.musnad, unit_base_map, default_unit_id),
             musnad_ilayhi_zahir=_compile_argument(
                 frame.musnad_ilayhi_zahir, unit_base_map, default_unit_id
@@ -608,11 +612,160 @@ def _make_quarantine_outcome(
     )
 
 
+import re as _re
+
+_PATH_SEG_RE = _re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)(?:\[(\d+)\])?$")
+
+
+def _resolve_candidate_field_path(cand: ReviewedCandidateRecord, field_path: str) -> Any:
+    """Resolve a dot/bracket path from `ReviewedCandidateRecord` root; raise if invalid or missing."""
+    cur: Any = cand
+    for raw_seg in field_path.split("."):
+        m = _PATH_SEG_RE.match(raw_seg)
+        if not m:
+            raise CompilationError(
+                "INVALID_EVIDENCE_PATH",
+                f"Invalid or ambiguous field_evidence path '{field_path}' (segment '{raw_seg}')",
+            )
+        attr, idx_str = m.group(1), m.group(2)
+        if not isinstance(cur, BaseModel) or not hasattr(cur, attr):
+            raise CompilationError(
+                "NONEXISTENT_EVIDENCE_PATH",
+                f"Nonexistent field '{attr}' in field_evidence path '{field_path}'",
+            )
+        cur = getattr(cur, attr)
+        if idx_str is not None:
+            idx = int(idx_str)
+            if not isinstance(cur, list) or idx >= len(cur):
+                raise CompilationError(
+                    "NONEXISTENT_EVIDENCE_PATH",
+                    f"Out-of-range index [{idx}] in field_evidence path '{field_path}'",
+                )
+            cur = cur[idx]
+    return cur
+
+
+def _validate_evidence_and_negative_safeguards(cand: ReviewedCandidateRecord) -> List[str]:
+    """Enforce evidence integrity and negative-label safeguards; return any quarantine reasons."""
+    reasons: List[str] = []
+    total_loci = sum(len(it.loci) for it in cand.interpretations)
+
+    if cand.confirmed_literal_negative and total_loci > 0:
+        reasons.append(
+            "Contradictory confirmed_literal_negative=True on candidate with figurative loci"
+        )
+    if cand.confirmed_literal_negative and len(cand.interpretations) > 1:
+        reasons.append(
+            "Contradictory confirmed_literal_negative=True on candidate with multiple interpretations"
+        )
+    if total_loci == 0 and not cand.confirmed_literal_negative:
+        reasons.append(
+            "Candidate has zero figurative loci without confirmed_literal_negative=True; "
+            "refusing to convert unresolved/empty candidate into a literal negative"
+        )
+
+    if not cand.field_evidence:
+        reasons.append(
+            "Approved candidate requires field_evidence documenting substantive rhetorical fields"
+        )
+        return reasons
+
+    seen_status_by_path: Dict[str, str] = {}
+    has_substantive_rhetorical_evidence = False
+    has_negative_evidence = False
+
+    for fe in cand.field_evidence:
+        if fe.status == "OUT_OF_SCHEMA":
+            reasons.append(f"Candidate has OUT_OF_SCHEMA evidence on field '{fe.field_path}'")
+        try:
+            resolved_val = _resolve_candidate_field_path(cand, fe.field_path)
+        except CompilationError as exc:
+            reasons.append(str(exc))
+            continue
+
+        prev = seen_status_by_path.get(fe.field_path)
+        if prev is not None and prev != fe.status:
+            reasons.append(
+                f"Contradictory field_evidence statuses on '{fe.field_path}': '{prev}' vs '{fe.status}'"
+            )
+        seen_status_by_path[fe.field_path] = fe.status
+
+        if fe.status == "SOURCE_EXPLICIT" and resolved_val is None:
+            reasons.append(
+                f"Contradictory SOURCE_EXPLICIT evidence on null/absent field '{fe.field_path}'"
+            )
+
+        if fe.field_path.startswith("interpretations[") and fe.status in (
+            "SOURCE_EXPLICIT",
+            "ANNOTATOR_INFERRED",
+            "DISPUTED",
+        ):
+            has_substantive_rhetorical_evidence = True
+
+        if cand.confirmed_literal_negative:
+            if (
+                fe.field_path == "confirmed_literal_negative"
+                or fe.field_path.startswith("interpretations")
+            ):
+                if fe.status in ("DISPUTED", "UNSPECIFIED", "OUT_OF_SCHEMA"):
+                    reasons.append(
+                        f"Cannot certify literal negative with '{fe.status}' evidence on '{fe.field_path}'"
+                    )
+                elif fe.status in ("SOURCE_EXPLICIT", "ANNOTATOR_INFERRED"):
+                    has_negative_evidence = True
+
+    if total_loci > 0 and not has_substantive_rhetorical_evidence:
+        reasons.append(
+            "Missing substantive rhetorical evidence under 'interpretations[...]' for figurative candidate"
+        )
+    if cand.confirmed_literal_negative and not has_negative_evidence:
+        reasons.append(
+            "Confirmed literal negative requires SOURCE_EXPLICIT or ANNOTATOR_INFERRED evidence on 'confirmed_literal_negative' or 'interpretations'"
+        )
+
+    return reasons
+
+
+def _check_external_non_qarina_selectors(
+    obj: Any,
+    target_unit_id: str,
+) -> None:
+    """Reject non-qarina SurfaceSelectors pointing outside target_unit_id without relocating."""
+    if isinstance(obj, CandidateQarinaInput):
+        return
+    if isinstance(obj, SurfaceSelector):
+        if obj.unit_id is not None and obj.unit_id != target_unit_id:
+            raise CompilationError(
+                "EXTERNAL_NON_QARINA_SPAN_UNSUPPORTED",
+                f"External non-qarina selector '{obj.unit_id}:{obj.text}' cannot be faithfully "
+                f"represented in BGRG v2.1-Core (external-unit slices are supported only in "
+                f"qarina.anchor_slices with SIYAQIYYA_KHARIJIYYA)",
+            )
+        return
+    if isinstance(obj, BaseModel):
+        for fname in obj.__class__.model_fields:
+            _check_external_non_qarina_selectors(getattr(obj, fname), target_unit_id)
+    elif isinstance(obj, list):
+        for item in obj:
+            _check_external_non_qarina_selectors(item, target_unit_id)
+
+
 def compile_candidate(
     raw_candidate: dict,
     lexicon_ids: Optional[Set[str]] = None,
 ) -> CompiledCandidateOutcome:
     """Deterministically compile or quarantine a single raw candidate dict."""
+    if not isinstance(raw_candidate, dict):
+        return _make_quarantine_outcome(
+            candidate_id="<malformed_non_dict>",
+            raw_candidate={"raw_value": raw_candidate},
+            reasons=["Candidate record must be a JSON object"],
+            unresolved_fields=[],
+            field_evidence=[],
+            source_refs={},
+            warnings=[],
+        )
+
     cid = str(raw_candidate.get("candidate_id") or "<missing_candidate_id>")
     raw_source = raw_candidate.get("source") if isinstance(raw_candidate.get("source"), dict) else {}
     source_refs = {
@@ -650,18 +803,8 @@ def compile_candidate(
         quarantine_reasons.append(
             f"Candidate has unresolved_fields: {cand.unresolved_fields}"
         )
-    out_of_schema = [fe.field_path for fe in cand.field_evidence if fe.status == "OUT_OF_SCHEMA"]
-    if out_of_schema:
-        quarantine_reasons.append(
-            f"Candidate has OUT_OF_SCHEMA evidence on fields: {out_of_schema}"
-        )
 
-    total_loci = sum(len(it.loci) for it in cand.interpretations)
-    if total_loci == 0 and not cand.confirmed_literal_negative:
-        quarantine_reasons.append(
-            "Candidate has zero figurative loci without confirmed_literal_negative=True; "
-            "refusing to convert unresolved/empty candidate into a literal negative"
-        )
+    quarantine_reasons.extend(_validate_evidence_and_negative_safeguards(cand))
 
     if quarantine_reasons:
         return _make_quarantine_outcome(
@@ -714,8 +857,19 @@ def compile_candidate(
         for it in cand.interpretations:
             compiled_loci: List[RhetoricalLocus] = []
             for loc in it.loci:
+                _check_external_non_qarina_selectors(loc, cand.target_unit_id)
                 compiled_analyses: List[CandidateAnalysis] = []
                 for a in loc.analyses:
+                    if (
+                        loc.context_sufficiency == "CONTEXT_DEPENDENT"
+                        and isinstance(a.frame, CandidateTashbihInput)
+                    ):
+                        raise CompilationError(
+                            "CONTEXT_DEPENDENT_TASHBIH_UNSUPPORTED",
+                            "CONTEXT_DEPENDENT TashbihFrame cannot be faithfully represented in BGRG v2.1-Core "
+                            "(TashbihFrame lacks qarina and external non-qarina component spans are disallowed)",
+                        )
+
                     if a.school_basis is None:
                         school = "JUMHUR_QAZWINI_CANON"
                         mechanical_defaults.append(
@@ -862,7 +1016,7 @@ def compile_candidate(
 
 
 def compile_candidates(
-    raw_candidates: Sequence[dict],
+    raw_candidates: Sequence[Any],
     lexicon_ids: Optional[Set[str]] = None,
 ) -> dict:
     """Compile a sequence of raw candidate dicts deterministically."""
@@ -877,6 +1031,24 @@ def compile_candidates(
         res = compile_candidate(raw, lexicon_ids=lexicon_ids)
         if res.outcome == "ACCEPTED":
             assert res.passage is not None and res.annotation is not None
+            pid = res.passage.passage_id
+            if pid in passages_by_id and passages_by_id[pid].model_dump() != res.passage.model_dump():
+                q_out = _make_quarantine_outcome(
+                    candidate_id=res.candidate_id,
+                    raw_candidate=raw,
+                    reasons=[
+                        f"Incompatible passage metadata or unit identities for shared passage_id '{pid}'"
+                    ],
+                    unresolved_fields=list(res.sidecar.get("unresolved_fields", [])),
+                    field_evidence=list(res.sidecar.get("field_evidence", [])),
+                    source_refs=dict(res.sidecar.get("source_references", {})),
+                    warnings=list(res.sidecar.get("warnings", [])),
+                )
+                sidecars.append(q_out.sidecar)
+                assert q_out.quarantine is not None
+                quarantined.append(q_out.quarantine)
+                continue
+
             tkey = (res.annotation.passage_id, res.annotation.target_unit_id)
             if tkey in seen_targets or res.annotation.annotation_id in seen_ann_ids:
                 q_out = _make_quarantine_outcome(
@@ -897,7 +1069,7 @@ def compile_candidates(
 
             seen_targets.add(tkey)
             seen_ann_ids.add(res.annotation.annotation_id)
-            passages_by_id.setdefault(res.passage.passage_id, res.passage)
+            passages_by_id.setdefault(pid, res.passage)
             annotations.append(res.annotation)
             sidecars.append(res.sidecar)
         else:
@@ -917,26 +1089,60 @@ def compile_jsonl_file(
     input_path: Path,
     output_dir: Path,
     lexicon_path: Optional[Path] = None,
+    overwrite: bool = False,
 ) -> dict:
     """Read reviewed candidates JSONL and write accepted, sidecar, and quarantine JSONL outputs."""
-    lex_ids: Optional[Set[str]] = None
-    if lexicon_path is not None:
-        lex = load_urfiyya_lexicon(lexicon_path)
-        lex_ids = {e.entry_id for e in lex.entries}
-
-    raw_candidates = [
-        json.loads(ln)
-        for ln in input_path.read_text(encoding="utf-8").splitlines()
-        if ln.strip()
-    ]
-    compiled = compile_candidates(raw_candidates, lexicon_ids=lex_ids)
-
-    output_dir.mkdir(parents=True, exist_ok=True)
     passages_out = output_dir / "passages.jsonl"
     annotations_out = output_dir / "annotations.jsonl"
     sidecars_out = output_dir / "evidence_sidecars.jsonl"
     quarantine_out = output_dir / "quarantined.jsonl"
 
+    if not overwrite:
+        existing = [
+            p for p in (passages_out, annotations_out, sidecars_out, quarantine_out) if p.exists()
+        ]
+        if existing:
+            raise FileExistsError(
+                f"Refusing to overwrite existing compiler output(s) without overwrite=True: "
+                f"{[str(p) for p in existing]}"
+            )
+
+    lex_ids: Optional[Set[str]] = None
+    if lexicon_path is not None:
+        lex = load_urfiyya_lexicon(lexicon_path)
+        lex_ids = {e.entry_id for e in lex.entries}
+
+    raw_candidates: List[Any] = []
+    malformed_quarantined: List[dict] = []
+    malformed_sidecars: List[dict] = []
+
+    for line_no, ln in enumerate(input_path.read_text(encoding="utf-8").splitlines(), start=1):
+        stripped = ln.strip()
+        if not stripped:
+            continue
+        try:
+            obj = json.loads(stripped)
+        except json.JSONDecodeError as exc:
+            q_out = _make_quarantine_outcome(
+                candidate_id=f"<malformed_line_{line_no}>",
+                raw_candidate={"line_no": line_no, "raw_line": stripped},
+                reasons=[f"Malformed JSON on line {line_no}: {exc.msg}"],
+                unresolved_fields=[],
+                field_evidence=[],
+                source_refs={},
+                warnings=[],
+            )
+            malformed_sidecars.append(q_out.sidecar)
+            assert q_out.quarantine is not None
+            malformed_quarantined.append(q_out.quarantine)
+            continue
+        raw_candidates.append(obj)
+
+    compiled = compile_candidates(raw_candidates, lexicon_ids=lex_ids)
+    all_sidecars = [*compiled["sidecars"], *malformed_sidecars]
+    all_quarantined = [*compiled["quarantined"], *malformed_quarantined]
+
+    output_dir.mkdir(parents=True, exist_ok=True)
     passages_out.write_text(
         "".join(
             json.dumps(p.model_dump(exclude_none=True), ensure_ascii=False) + "\n"
@@ -952,21 +1158,21 @@ def compile_jsonl_file(
         encoding="utf-8",
     )
     sidecars_out.write_text(
-        "".join(json.dumps(s, ensure_ascii=False) + "\n" for s in compiled["sidecars"]),
+        "".join(json.dumps(s, ensure_ascii=False) + "\n" for s in all_sidecars),
         encoding="utf-8",
     )
     quarantine_out.write_text(
-        "".join(json.dumps(q, ensure_ascii=False) + "\n" for q in compiled["quarantined"]),
+        "".join(json.dumps(q, ensure_ascii=False) + "\n" for q in all_quarantined),
         encoding="utf-8",
     )
 
     return {
         "compiler_version": COMPILER_VERSION,
-        "input_candidates": len(raw_candidates),
+        "input_candidates": len(raw_candidates) + len(malformed_quarantined),
         "accepted_passages": len(compiled["passages"]),
         "accepted_annotations": len(compiled["annotations"]),
-        "quarantined": len(compiled["quarantined"]),
-        "sidecars": len(compiled["sidecars"]),
+        "quarantined": len(all_quarantined),
+        "sidecars": len(all_sidecars),
         "outputs": {
             "passages": str(passages_out),
             "annotations": str(annotations_out),
@@ -992,6 +1198,11 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
         action="store_true",
         help="Skip lexicon entry_id validation",
     )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Allow overwriting existing output files in --output-dir",
+    )
     args = parser.parse_args(argv)
 
     lex_path: Optional[Path] = None
@@ -1007,6 +1218,7 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
         input_path=Path(args.input),
         output_dir=Path(args.output_dir),
         lexicon_path=lex_path,
+        overwrite=args.overwrite,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0

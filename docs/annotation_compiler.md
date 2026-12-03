@@ -36,7 +36,7 @@ python3 scripts/compile_candidates.py \
   --output-dir path/to/compiled_out/
 ```
 
-Optional flags: `--lexicon <path>` (auto-detects `lexicons/frozen_urfiyya_lexicon.json`), `--no-lexicon`.
+Optional flags: `--lexicon <path>` (auto-detects `lexicons/frozen_urfiyya_lexicon.json`), `--no-lexicon`, `--overwrite` (required to overwrite existing output files in `--output-dir`).
 
 ---
 
@@ -47,7 +47,7 @@ Optional flags: `--lexicon <path>` (auto-detects `lexicons/frozen_urfiyya_lexico
 1. `passages.jsonl`: Validated `PassageRecord`s with `passage_id = compute_passage_id(...)` and `text_base` from `project_to_base`.
 2. `annotations.jsonl`: Validated `UnitAnnotationRecord`s with resolved `BaseSlice` offsets, preserved nullable `KinayaFrame` fields (`null` omitted in JSONL), and preserved alternative interpretations/analyses.
 3. `evidence_sidecars.jsonl` (`bayan-evidence-sidecar/v1`): One sidecar per candidate preserving `original_candidate`, `field_evidence`, `source_references`, `compiler_version`, `mechanical_defaults` (distinguishing schema defaults such as `school_basis` / `novelty_tier` from source claims), `warnings`, `unresolved_fields`, and `outcome` (`"ACCEPTED"` or `"QUARANTINED"`).
-4. `quarantined.jsonl` (`bayan-quarantine/v1`): Candidates rejected due to non-`APPROVED` status, `unresolved_fields`, `OUT_OF_SCHEMA` evidence, unknown fields/enums, missing/ambiguous surface selectors, missing external context, or validation errors.
+4. `quarantined.jsonl` (`bayan-quarantine/v1`): Candidates rejected due to non-`APPROVED` status, `unresolved_fields`, `OUT_OF_SCHEMA` evidence, unknown fields/enums, invalid/contradictory `field_evidence` paths, missing/ambiguous surface selectors, unsupported external non-qarina context, or validation errors.
 
 ---
 
@@ -109,8 +109,8 @@ Input candidate (`reviewed_candidates.jsonl`, single-line JSON):
     }
   ],
   "field_evidence": [
-    {"field_path": "pairings[0].mushabbah", "status": "SOURCE_EXPLICIT", "source_locator": "p.274"},
-    {"field_path": "pairings[0].pair_adat", "status": "ANNOTATOR_INFERRED", "note": "Split ك from كالورد"}
+    {"field_path": "interpretations[0].loci[0].analyses[0].frame.pairings[0].mushabbah", "status": "SOURCE_EXPLICIT", "source_locator": "p.274"},
+    {"field_path": "interpretations[0].loci[0].analyses[0].frame.pairings[0].pair_adat", "status": "ANNOTATOR_INFERRED", "note": "Split ك from كالورد"}
   ]
 }
 ```
