@@ -1,0 +1,26 @@
+{
+  "task": "BAYAN-012C-Prep",
+  "total_inventory_records": 619,
+  "pydantic_v2_candidate_valid": 608,
+  "pydantic_v2_candidate_invalid": 11,
+  "strict_original_compilation": {
+    "QUARANTINED": 619
+  },
+  "isolated_test_approval_compilation": {
+    "ACCEPTED": 555,
+    "QUARANTINED": 64
+  },
+  "restricted_licensing_test_artifacts_count": 144,
+  "commercial_release_gate_on_test_copies": {
+    "ACCEPTED": 185,
+    "QUARANTINED": 434
+  },
+  "existing_production_combined_store_valid": true,
+  "existing_production_totals": {
+    "passages": 100,
+    "units": 139,
+    "annotations": 104,
+    "raw_pool_passages": 150
+  },
+  "note": "Temporary test-approval copies are restricted internal technical test artifacts only and never constitute scientific or commercial clearance."
+}

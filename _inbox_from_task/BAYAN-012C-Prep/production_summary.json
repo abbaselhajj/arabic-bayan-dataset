@@ -1,0 +1,37 @@
+{
+  "task": "BAYAN-012C-Prep",
+  "start_utc": "2026-12-03T19:31:55Z",
+  "end_utc": "2026-12-03T19:31:57Z",
+  "primary_and_revision_records": 569,
+  "historical_revisions_count": 104,
+  "independent_evaluation_records": 50,
+  "counts_by_workstream": {
+    "BAYAN-010C": 119,
+    "BAYAN-010D": 100,
+    "BAYAN-010B": 150,
+    "BAYAN-011B": 100,
+    "BAYAN-011C": 100,
+    "BAYAN-011D": 50
+  },
+  "unique_normalized_targets_primary": 569,
+  "duplicate_and_overlap_entries": 274,
+  "overlap_kinds": {
+    "EXPECTED_HISTORICAL_REVISION_MATCH": 104,
+    "EXISTING_POOL_OR_STORE_OVERLAP": 115,
+    "BENCHMARK_OR_CALIBRATION_OVERLAP": 5,
+    "EXPECTED_INDEPENDENT_EVAL_OVERLAP": 50
+  },
+  "annotation_conflicts_total": 50,
+  "annotation_conflicts_substantive": 20,
+  "isolated_test_approval_compilation": {
+    "ACCEPTED": 555,
+    "QUARANTINED": 64
+  },
+  "commercial_release_gate": {
+    "ACCEPTED": 185,
+    "QUARANTINED": 434
+  },
+  "quality_review_queue_size": 592,
+  "confirmed_technical_failure_records": 202,
+  "heuristic_linguistic_flag_records": 592
+}

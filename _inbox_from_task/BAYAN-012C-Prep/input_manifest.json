@@ -1,0 +1,264 @@
+{
+  "task": "BAYAN-012C-Prep",
+  "retrieved_utc": "2026-12-03T19:31:55Z",
+  "machine_readable_candidate_files": [
+    {
+      "workstream": "BAYAN-010C",
+      "role": "HISTORICAL_REVISION",
+      "file_name": "reviewed_candidates_001.jsonl",
+      "bytes": 190470,
+      "sha256": "6d49497b89b44fc9d322221564350732172f522846ecfdb9dc09fb639b44e152",
+      "record_count": 26
+    },
+    {
+      "workstream": "BAYAN-010C",
+      "role": "HISTORICAL_REVISION",
+      "file_name": "reviewed_candidates_002.jsonl",
+      "bytes": 121368,
+      "sha256": "57f91194832284821d74ebff0abbe87690d9397420ebf2f2b7bf1ade77d37921",
+      "record_count": 26
+    },
+    {
+      "workstream": "BAYAN-010C",
+      "role": "HISTORICAL_REVISION",
+      "file_name": "reviewed_candidates_003.jsonl",
+      "bytes": 136304,
+      "sha256": "cc91bcc2f09ae4cbb330ced72fb1c521c7d4307302885b4e8d8d5ac434d100cf",
+      "record_count": 26
+    },
+    {
+      "workstream": "BAYAN-010C",
+      "role": "HISTORICAL_REVISION",
+      "file_name": "reviewed_candidates_004.jsonl",
+      "bytes": 170544,
+      "sha256": "63bb23be8ab761cd6214cff627628fb17843e580e43fb64d89f750b1e12b998a",
+      "record_count": 26
+    },
+    {
+      "workstream": "BAYAN-010C",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "new_target_candidates.jsonl",
+      "bytes": 87518,
+      "sha256": "c09a265d33d396897b9e2c1b302b453cb19babd80abafb7b9c125baa4abfff5e",
+      "record_count": 15
+    },
+    {
+      "workstream": "BAYAN-010D",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "natural_candidates_001.jsonl",
+      "bytes": 75839,
+      "sha256": "abcc55236aacba2d75cdd77cb43e6b78cf473cd9e65d790f0295e100c4119917",
+      "record_count": 26
+    },
+    {
+      "workstream": "BAYAN-010D",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "natural_candidates_002.jsonl",
+      "bytes": 75971,
+      "sha256": "75a578f38cef81469fec673e28b731c376c703ee3658d5a17a866df87d8b8010",
+      "record_count": 24
+    },
+    {
+      "workstream": "BAYAN-010D",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "natural_candidates_003.jsonl",
+      "bytes": 79354,
+      "sha256": "55c281924c65cfb0e918645a1335b4223a20291b20eb8d0707cbc25ff0c2e17b",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-010D",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "natural_candidates_004.jsonl",
+      "bytes": 83728,
+      "sha256": "01ea0dbaa994aed5173a23a62987c96f46d3fcd98fdbd3a55dcef147dd6488c6",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-010B",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_001.jsonl",
+      "bytes": 96546,
+      "sha256": "e2002a4cb6d2cd0e8e441a5d89b5d2def208b0829216cf3cb42fdb98e1d01857",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-010B",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_002.jsonl",
+      "bytes": 113580,
+      "sha256": "58e5e59f679580773781f184eeb673f4e89722af02cd9ee2f5659ddff1d10ac8",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-010B",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_003.jsonl",
+      "bytes": 116105,
+      "sha256": "963212c17e06c7ba9e907116428bc1c5ef97148fb6de5f305a57bf93e598e177",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-010B",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_004.jsonl",
+      "bytes": 94221,
+      "sha256": "65a47fc4ca3367b0a23483aea9d3f2420c2dcfbc71b0c4cef50ccd7bbd09a054",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-010B",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_005.jsonl",
+      "bytes": 101160,
+      "sha256": "1966c2a6b44456a199cd42d286813ea2db02058ba005f6c6da7d379d473c134c",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-010B",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_006.jsonl",
+      "bytes": 96615,
+      "sha256": "f1b003d79b4efb3dc290179ee11b34c321b504b9ee7d3db585704f728805c2f6",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-011B",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_001.jsonl",
+      "bytes": 95404,
+      "sha256": "7898089ef34f39ba03421b9a0c3da93efb60f0506d661451c8eebce8349d03ab",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-011B",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_002.jsonl",
+      "bytes": 69338,
+      "sha256": "c0b9c742d889d6e23813b69f264d3727f17528659ba0ee42ea4028ae29b135e5",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-011B",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_003.jsonl",
+      "bytes": 79455,
+      "sha256": "9a178ea52d0a30abafb350d593295bbf257bf0e517c9aacbfe12d30056990345",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-011B",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_004.jsonl",
+      "bytes": 67502,
+      "sha256": "30b7782600110ce42300e42c2813b710803f156fa0db9c83226b86247e37ff8e",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-011C",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_001.jsonl",
+      "bytes": 193445,
+      "sha256": "a163e526e7ccc0c4a233705c6e3e628470e0e19cd1026ce9ea30bd3dce776daf",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-011C",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_002.jsonl",
+      "bytes": 168415,
+      "sha256": "77e6be7d1d6a2f021e4f667a2af75e778bad660bff3193c5650aed4423929ea4",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-011C",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_003.jsonl",
+      "bytes": 220567,
+      "sha256": "834293070547955950f99d13c7d25dcc4aa0c6723da2a16ad6a39b0b89a1d95a",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-011C",
+      "role": "PRIMARY_CANDIDATE",
+      "file_name": "candidates_004.jsonl",
+      "bytes": 171005,
+      "sha256": "ae0ba351aedcc5f305387736211cdacf4d4144ca20bfcc9915a623a1aa9061c3",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-011D",
+      "role": "INDEPENDENT_EVALUATION",
+      "file_name": "independent_candidates_A.jsonl",
+      "bytes": 89283,
+      "sha256": "cfd8f0e8abe8d88699197b93d14e86fec32813bed21ddd92da65ae6d9a71164d",
+      "record_count": 25
+    },
+    {
+      "workstream": "BAYAN-011D",
+      "role": "INDEPENDENT_EVALUATION",
+      "file_name": "independent_candidates_B.jsonl",
+      "bytes": 94549,
+      "sha256": "cc04778d43b0df66973cfe3b286fdd95deabe77caac67b5911528d3d729565d2",
+      "record_count": 25
+    }
+  ],
+  "excluded_google_docs_conversions": [
+    {
+      "workstream": "BAYAN-010D",
+      "id": "1EwCNkUuS6TFwomKTy8htkGKAQP565RTHDFp2QN5UFYE",
+      "name": "natural_candidates_001.jsonl",
+      "mimeType": "application/vnd.google-apps.document"
+    },
+    {
+      "workstream": "BAYAN-010D",
+      "id": "1wocEuApNYcXoprVaNyB3ufBjA9QSGXOzZYydfDeGyOA",
+      "name": "natural_candidates_002.jsonl",
+      "mimeType": "application/vnd.google-apps.document"
+    },
+    {
+      "workstream": "BAYAN-010D",
+      "id": "1fKFBASVTQt97yl3vbDGXQfHcxrnp-tCKZzHgaRkhBn0",
+      "name": "natural_candidates_003.jsonl",
+      "mimeType": "application/vnd.google-apps.document"
+    },
+    {
+      "workstream": "BAYAN-010D",
+      "id": "1_A7OPpTxrdXO400S_WdZVqfrjbD22cHeBrg97FUcdPo",
+      "name": "natural_candidates_004.jsonl",
+      "mimeType": "application/vnd.google-apps.document"
+    },
+    {
+      "workstream": "BAYAN-010D",
+      "id": "1BNLZya94Sk5BrUbRz3uTD3zT1-rSB3Bftx61pLIiudg",
+      "name": "README.md",
+      "mimeType": "application/vnd.google-apps.document"
+    },
+    {
+      "workstream": "BAYAN-010D",
+      "id": "1TTv5O2alFks0UP05hIdzJnynzBb4W5bQdLECsvW5Yfs",
+      "name": "unresolved_cases.jsonl",
+      "mimeType": "application/vnd.google-apps.document"
+    },
+    {
+      "workstream": "BAYAN-010B",
+      "id": "1znWxkVyeH2QAtX03EM0j22Nr3XPDBktG6kwWMIQ96GU",
+      "name": "annotation_decisions.md",
+      "mimeType": "application/vnd.google-apps.document"
+    },
+    {
+      "workstream": "BAYAN-011B",
+      "id": "1DGfJwqyJgok1R7nFNfurtFBERBWb3NIpIQkmZeWZ7Cc",
+      "name": "README.md",
+      "mimeType": "application/vnd.google-apps.document"
+    },
+    {
+      "workstream": "BAYAN-011D",
+      "id": "1uOWPkW1I9SLPAc-4iAxFH4TIpjgQ1UBSF-oexO9FN6U",
+      "name": "README_converted_doc_ignore",
+      "mimeType": "application/vnd.google-apps.document"
+    }
+  ],
+  "total_primary_and_revision_records": 569,
+  "total_independent_evaluation_records": 50
+}

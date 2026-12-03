@@ -1,0 +1,1996 @@
+{
+  "task": "BAYAN-012C-Prep",
+  "distinct_source_works": 134,
+  "groups": [
+    {
+      "doc_work_id": "002c7e5e2969",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_002c7e5e2969"
+      ],
+      "workstreams": [
+        "BAYAN-011C"
+      ]
+    },
+    {
+      "doc_work_id": "003ca58d6d63",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_003ca58d6d63"
+      ],
+      "workstreams": [
+        "BAYAN-011B"
+      ]
+    },
+    {
+      "doc_work_id": "00a44388aa05",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 3,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_00a44388aa05"
+      ],
+      "workstreams": [
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "00cb97155089",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 6,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_00cb97155089"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "012fa5485655",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 6,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_012fa5485655"
+      ],
+      "workstreams": [
+        "BAYAN-011C"
+      ]
+    },
+    {
+      "doc_work_id": "0181370ad053",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 4,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_0181370ad053"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "01dfdf52947b",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_01dfdf52947b"
+      ],
+      "workstreams": [
+        "BAYAN-011B"
+      ]
+    },
+    {
+      "doc_work_id": "0231555806e1",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 4,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_0231555806e1"
+      ],
+      "workstreams": [
+        "BAYAN-011B"
+      ]
+    },
+    {
+      "doc_work_id": "025fdb0cfa28",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_025fdb0cfa28"
+      ],
+      "workstreams": [
+        "BAYAN-011B"
+      ]
+    },
+    {
+      "doc_work_id": "02c7a5a5f331",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_02c7a5a5f331"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "02e2e3c14331",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_02e2e3c14331"
+      ],
+      "workstreams": [
+        "BAYAN-011C"
+      ]
+    },
+    {
+      "doc_work_id": "03a1bf0e9050",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_03a1bf0e9050"
+      ],
+      "workstreams": [
+        "BAYAN-011C"
+      ]
+    },
+    {
+      "doc_work_id": "03c2bd55c82f",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_03c2bd55c82f"
+      ],
+      "workstreams": [
+        "BAYAN-011B"
+      ]
+    },
+    {
+      "doc_work_id": "04191aadea4a",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 4,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_04191aadea4a"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "046ce964f555",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 4,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_046ce964f555"
+      ],
+      "workstreams": [
+        "BAYAN-011B"
+      ]
+    },
+    {
+      "doc_work_id": "04780b657176",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_04780b657176"
+      ],
+      "workstreams": [
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "04a4d5319f9f",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 4,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_04a4d5319f9f"
+      ],
+      "workstreams": [
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "04cf826148f2",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 4,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_04cf826148f2"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011C"
+      ]
+    },
+    {
+      "doc_work_id": "05f98778d4eb",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_05f98778d4eb"
+      ],
+      "workstreams": [
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "072aa84b9cf5",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 5,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_072aa84b9cf5"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "075bdf1f64c8",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_075bdf1f64c8"
+      ],
+      "workstreams": [
+        "BAYAN-011C"
+      ]
+    },
+    {
+      "doc_work_id": "0b86386afcfb",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 4,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_0b86386afcfb"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011C"
+      ]
+    },
+    {
+      "doc_work_id": "0d1f6eaaa344",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 3,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_0d1f6eaaa344"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011C"
+      ]
+    },
+    {
+      "doc_work_id": "0ff67d172f87",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_0ff67d172f87"
+      ],
+      "workstreams": [
+        "BAYAN-011B"
+      ]
+    },
+    {
+      "doc_work_id": "122277675259",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 3,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_122277675259"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "1e8931362551",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_1e8931362551"
+      ],
+      "workstreams": [
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "22bc37d356f3",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_22bc37d356f3"
+      ],
+      "workstreams": [
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "4c6ba5913082",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_4c6ba5913082"
+      ],
+      "workstreams": [
+        "BAYAN-011C"
+      ]
+    },
+    {
+      "doc_work_id": "albayan_wal_tabyin_jahiz",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 13,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_albayan_wal_tabyin_jahiz",
+        "cl_ws_jahiz_bayan_01",
+        "cl_ws_jahiz_bayan_02",
+        "cl_ws_jahiz_bayan_03",
+        "cl_ws_jahiz_bayan_04",
+        "cl_ws_jahiz_bayan_06",
+        "cl_ws_jahiz_bayan_07"
+      ],
+      "workstreams": [
+        "BAYAN-010C",
+        "BAYAN-010D",
+        "BAYAN-011B"
+      ]
+    },
+    {
+      "doc_work_id": "amali_alqali_vol1_bulaq1906",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 3,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_amali_qali_v1_03",
+        "cl_ws_amali_qali_v1_06"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "classical_amthal_bayan_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_016",
+        "cluster_cls_024"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "classical_bayan_compendium_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_classical_praise_nisba_011"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "classical_bayan_shawaahid_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 4,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_017",
+        "cluster_cls_019",
+        "cluster_cls_020",
+        "cluster_cls_021"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "classical_hamasa_qafiya",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_hamasa_qafiya_hajani"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "classical_hija_matabikh_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_023"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "classical_hikam_inaya_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_014"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "classical_khutab_hajjaj_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_015"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "classical_madih_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_008"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "classical_poetry_biladi_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_018"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "classical_zuuhdiyyat_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_007"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "commissioned_msa_cc0_batch_01",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_commissioned_019"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_abu_tammam_ammuriyya",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 3,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_abutammam_sayf_01",
+        "cl_ws_abutammam_sayf_02"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_abu_tammam_babak",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 3,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_abutammam_alat_02",
+        "cl_ws_abutammam_alat_03"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_al_buhturi_iwan_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_012"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_al_buhturi_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_006"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_al_hamasa_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_025"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_al_khansa_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_022"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_al_mutanabbi_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_011"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_al_sanawbari_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_009"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_albuhturi_suntu_nafsi",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_buhturi_suntu_01"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_almutanabbi_azaim",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_mutanabbi_azaim_05"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_almutanabbi_waharra",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 4,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_mutanabbi_waharra_01",
+        "cl_ws_mutanabbi_waharra_03"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_bashshar_ibn_burd_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_010"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_buhturi_rabi",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_buhturi_rabi_dahikan"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_dibil_al_khuzai_pd",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_cls_013"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_hudhaliyyin_abu_dhuayb",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_hudhali_maniyya_azfar"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_imru_alqays_lammiyya",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_imru_alqays_qulub_altayr"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_mutanabbi_sayfiyyat",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_mutanabbi_bahr_badr"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_nabigha_dhubyani_baiyya",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_nabigha_shams_kawakib"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "diwan_ziyad_al_ajam_hashraj",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_ziyad_qubba_hashraj"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_24090867_006b42310c5a",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_24090867_006b42310c5a"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_24090867_0181370ad053",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_24090867_0181370ad053"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_24090867_072aa84b9cf5",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_24090867_072aa84b9cf5"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_24090867_0d1f6eaaa344",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 3,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_24090867_0d1f6eaaa344"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_24090867_0ff67d172f87",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 3,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_24090867_0ff67d172f87"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_24090867_122277675259",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_24090867_122277675259"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_24090867_16eb0f78657f",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_24090867_16eb0f78657f"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_25352156_002c7e5e2969",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_25352156_002c7e5e2969"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_25352156_02e2e3c14331",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_25352156_02e2e3c14331"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_25352156_04cf826148f2",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_25352156_04cf826148f2"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_25370634_089fa066e395",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_25370634_089fa066e395"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_25370634_26c3789cefc1",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_25370634_26c3789cefc1"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_25489860_30bb5263462f",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_25489860_30bb5263462f"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26175894_02d795f2b7bb",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26175894_02d795f2b7bb"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179318_00b542b0295e",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179318_00b542b0295e"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179318_03a1bf0e9050",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179318_03a1bf0e9050"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179318_0443b9ebb54b",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 3,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179318_0443b9ebb54b"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179318_04780b657176",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179318_04780b657176"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179318_05c3f746957f",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179318_05c3f746957f"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179407_0418007617e6",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179407_0418007617e6"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179407_22bc37d356f3",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179407_22bc37d356f3"
+      ],
+      "workstreams": [
+        "BAYAN-010C",
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179407_29e6dfd327c8",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179407_29e6dfd327c8"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179407_4a55ffee803e",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 5,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179407_4a55ffee803e"
+      ],
+      "workstreams": [
+        "BAYAN-010C",
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179407_7bfe35817885",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179407_7bfe35817885"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179407_82a474aee23b",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 3,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179407_82a474aee23b"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26179407_8a71e0542dcc",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26179407_8a71e0542dcc"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26641682_003cee94ce6a",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26641682_003cee94ce6a"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26641682_03327c7b27f1",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26641682_03327c7b27f1"
+      ],
+      "workstreams": [
+        "BAYAN-010C",
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26641682_06fdfcd66679",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26641682_06fdfcd66679"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26641682_0703a8b34bc4",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 2,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26641682_0703a8b34bc4"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26641682_072bf9a4c55f",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26641682_072bf9a4c55f"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_26641682_075bdf1f64c8",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_doaj_26641682_075bdf1f64c8"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "doaj_ccby4_econ_review_2025_08",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_econ_news_881"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "jawahir_albalagha_hindawi_2019",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 150,
+      "has_benchmark_or_calibration_overlap": true,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_b10b_w1_001",
+        "cl_b10b_w1_002",
+        "cl_b10b_w1_003",
+        "cl_b10b_w1_004",
+        "cl_b10b_w1_005",
+        "cl_b10b_w1_006",
+        "cl_b10b_w1_007",
+        "cl_b10b_w1_008",
+        "cl_b10b_w1_009",
+        "cl_b10b_w1_010",
+        "cl_b10b_w1_011",
+        "cl_b10b_w1_012",
+        "cl_b10b_w1_013",
+        "cl_b10b_w1_014",
+        "cl_b10b_w1_015",
+        "cl_b10b_w1_016",
+        "cl_b10b_w1_017",
+        "cl_b10b_w1_018",
+        "cl_b10b_w1_019",
+        "cl_b10b_w1_020",
+        "cl_b10b_w1_021",
+        "cl_b10b_w1_022",
+        "cl_b10b_w1_023",
+        "cl_b10b_w1_024",
+        "cl_b10b_w1_025",
+        "cl_b10b_w1_026",
+        "cl_b10b_w1_027",
+        "cl_b10b_w1_028",
+        "cl_b10b_w1_029",
+        "cl_b10b_w1_030",
+        "cl_b10b_w1_031",
+        "cl_b10b_w1_032",
+        "cl_b10b_w1_033",
+        "cl_b10b_w1_034",
+        "cl_b10b_w1_035",
+        "cl_b10b_w1_036",
+        "cl_b10b_w1_037",
+        "cl_b10b_w1_038",
+        "cl_b10b_w1_039",
+        "cl_b10b_w1_040",
+        "cl_b10b_w2_001",
+        "cl_b10b_w2_002",
+        "cl_b10b_w2_003",
+        "cl_b10b_w2_004",
+        "cl_b10b_w2_005",
+        "cl_b10b_w2_006",
+        "cl_b10b_w2_007",
+        "cl_b10b_w2_008",
+        "cl_b10b_w2_009",
+        "cl_b10b_w2_010",
+        "cl_b10b_w2_011",
+        "cl_b10b_w2_012",
+        "cl_b10b_w2_013",
+        "cl_b10b_w2_014",
+        "cl_b10b_w2_015",
+        "cl_b10b_w2_016",
+        "cl_b10b_w2_017",
+        "cl_b10b_w2_018",
+        "cl_b10b_w2_019",
+        "cl_b10b_w2_020",
+        "cl_b10b_w2_021",
+        "cl_b10b_w2_022",
+        "cl_b10b_w2_023",
+        "cl_b10b_w2_024",
+        "cl_b10b_w2_025",
+        "cl_b10b_w2_026",
+        "cl_b10b_w2_027",
+        "cl_b10b_w2_028",
+        "cl_b10b_w2_029",
+        "cl_b10b_w2_030",
+        "cl_b10b_w2_031",
+        "cl_b10b_w2_032",
+        "cl_b10b_w2_033",
+        "cl_b10b_w2_034",
+        "cl_b10b_w2_035",
+        "cl_b10b_w2_036",
+        "cl_b10b_w2_037",
+        "cl_b10b_w2_038",
+        "cl_b10b_w2_039",
+        "cl_b10b_w2_040",
+        "cl_b10b_w2_041",
+        "cl_b10b_w2_042",
+        "cl_b10b_w2_043",
+        "cl_b10b_w2_044",
+        "cl_b10b_w2_045",
+        "cl_b10b_w3_001",
+        "cl_b10b_w3_002",
+        "cl_b10b_w3_003",
+        "cl_b10b_w3_004",
+        "cl_b10b_w3_005",
+        "cl_b10b_w3_006",
+        "cl_b10b_w3_007",
+        "cl_b10b_w3_008",
+        "cl_b10b_w3_009",
+        "cl_b10b_w3_010",
+        "cl_b10b_w3_011",
+        "cl_b10b_w3_012",
+        "cl_b10b_w3_013",
+        "cl_b10b_w3_014",
+        "cl_b10b_w3_015",
+        "cl_b10b_w3_016",
+        "cl_b10b_w3_017",
+        "cl_b10b_w3_018",
+        "cl_b10b_w3_019",
+        "cl_b10b_w3_020",
+        "cl_b10b_w3_021",
+        "cl_b10b_w3_022",
+        "cl_b10b_w3_023",
+        "cl_b10b_w3_024",
+        "cl_b10b_w3_025",
+        "cl_b10b_w3_026",
+        "cl_b10b_w3_027",
+        "cl_b10b_w3_028",
+        "cl_b10b_w3_029",
+        "cl_b10b_w3_030",
+        "cl_b10b_w3_031",
+        "cl_b10b_w3_032",
+        "cl_b10b_w3_033",
+        "cl_b10b_w3_034",
+        "cl_b10b_w3_035",
+        "cl_b10b_w4_001",
+        "cl_b10b_w4_002",
+        "cl_b10b_w4_003",
+        "cl_b10b_w4_004",
+        "cl_b10b_w4_005",
+        "cl_b10b_w4_006",
+        "cl_b10b_w4_007",
+        "cl_b10b_w4_008",
+        "cl_b10b_w4_009",
+        "cl_b10b_w4_010",
+        "cl_b10b_w4_011",
+        "cl_b10b_w4_012",
+        "cl_b10b_w4_013",
+        "cl_b10b_w4_014",
+        "cl_b10b_w4_015",
+        "cl_b10b_w4_016",
+        "cl_b10b_w4_017",
+        "cl_b10b_w4_018",
+        "cl_b10b_w4_019",
+        "cl_b10b_w4_020",
+        "cl_b10b_w4_021",
+        "cl_b10b_w4_022",
+        "cl_b10b_w4_023",
+        "cl_b10b_w4_024",
+        "cl_b10b_w4_025",
+        "cl_b10b_w4_026",
+        "cl_b10b_w4_027",
+        "cl_b10b_w4_028",
+        "cl_b10b_w4_029",
+        "cl_b10b_w4_030"
+      ],
+      "workstreams": [
+        "BAYAN-010B"
+      ]
+    },
+    {
+      "doc_work_id": "kalila_wa_dimna_bum_ghirban",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 7,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_kalila_bum_01",
+        "cl_ws_kalila_bum_02",
+        "cl_ws_kalila_bum_03",
+        "cl_ws_kalila_bum_04",
+        "cl_ws_kalila_bum_05"
+      ],
+      "workstreams": [
+        "BAYAN-010C",
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "kalila_wa_dimna_fahs_dimna",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 7,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_kalila_fahs_02",
+        "cl_ws_kalila_fahs_03",
+        "cl_ws_kalila_fahs_04",
+        "cl_ws_kalila_fahs_05"
+      ],
+      "workstreams": [
+        "BAYAN-010C",
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "kalila_wa_dimna_hamama",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 6,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_kalila_hamama_02",
+        "cl_ws_kalila_hamama_03",
+        "cl_ws_kalila_hamama_04",
+        "cl_ws_kalila_hamama_05"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 50,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_lamiyyat_alarab_shanfara",
+        "cl_ws_lamiyyat_alarab_05"
+      ],
+      "workstreams": [
+        "BAYAN-010C",
+        "BAYAN-011B",
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "maqamat_alhariri",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 72,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_maqamat_alhariri"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_expository_01",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_026"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_expository_02",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_027"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_expository_03",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_037"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_journalistic_01",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_029"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_journalistic_02",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_030"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_journalistic_03",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_031"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_journalistic_04",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_032"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_journalistic_05",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_033"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_journalistic_06",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_034"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_journalistic_07",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_036"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_journalistic_08",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_038"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_literary_01",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_028"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_literary_02",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_035"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_01",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_039"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_02",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_040"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_03",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_041"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_04",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_042"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_05",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_043"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_06",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_044"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_07",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_045"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_08",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_046"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_09",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_047"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_10",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_048"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_11",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_049"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "msa_pilot_neg_12",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cluster_msa_050"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "muallaqat_alasha",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 28,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_muallaqat_alasha"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "muallaqat_alharith",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 15,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_muallaqat_alharith"
+      ],
+      "workstreams": [
+        "BAYAN-011B",
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "muallaqat_alnabigha",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 1,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_muallaqat_alnabigha"
+      ],
+      "workstreams": [
+        "BAYAN-011C"
+      ]
+    },
+    {
+      "doc_work_id": "muallaqat_amr_ibn_kulthum",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 8,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_muallaqa_amr_01",
+        "cl_ws_muallaqa_amr_02",
+        "cl_ws_muallaqa_amr_03",
+        "cl_ws_muallaqa_amr_04",
+        "cl_ws_muallaqa_amr_05",
+        "cl_ws_muallaqa_amr_06"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "muallaqat_antara",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 3,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_muallaqa_antara_01",
+        "cl_ws_muallaqa_antara_02"
+      ],
+      "workstreams": [
+        "BAYAN-010C"
+      ]
+    },
+    {
+      "doc_work_id": "muallaqat_imru_alqays",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 21,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": true,
+      "split_clusters": [
+        "cl_muallaqat_imru_alqays",
+        "cl_ws_muallaqa_imru_01",
+        "cl_ws_muallaqa_imru_02",
+        "cl_ws_muallaqa_imru_03",
+        "cl_ws_muallaqa_imru_04",
+        "cl_ws_muallaqa_imru_05",
+        "cl_ws_muallaqa_imru_06",
+        "cl_ws_muallaqa_imru_07"
+      ],
+      "workstreams": [
+        "BAYAN-010C",
+        "BAYAN-010D",
+        "BAYAN-011C",
+        "BAYAN-011D"
+      ]
+    },
+    {
+      "doc_work_id": "muallaqat_labid",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 5,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_muallaqa_labid_04",
+        "cl_ws_muallaqa_labid_05",
+        "cl_ws_muallaqa_labid_07"
+      ],
+      "workstreams": [
+        "BAYAN-010C",
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "muallaqat_tarafa",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 12,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_muallaqa_tarafa_01",
+        "cl_ws_muallaqa_tarafa_02",
+        "cl_ws_muallaqa_tarafa_03",
+        "cl_ws_muallaqa_tarafa_04",
+        "cl_ws_muallaqa_tarafa_05",
+        "cl_ws_muallaqa_tarafa_06",
+        "cl_ws_muallaqa_tarafa_07"
+      ],
+      "workstreams": [
+        "BAYAN-010C",
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "muallaqat_zuhayr",
+      "source_origin_class": "NATURALLY_ACQUIRED_OR_WAVE001",
+      "candidate_count": 10,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_muallaqa_zuhayr_01",
+        "cl_ws_muallaqa_zuhayr_02",
+        "cl_ws_muallaqa_zuhayr_03",
+        "cl_ws_muallaqa_zuhayr_04",
+        "cl_ws_muallaqa_zuhayr_05",
+        "cl_ws_muallaqa_zuhayr_06",
+        "cl_ws_muallaqa_zuhayr_07"
+      ],
+      "workstreams": [
+        "BAYAN-010D"
+      ]
+    },
+    {
+      "doc_work_id": "nahj_albalagha_khutba_1",
+      "source_origin_class": "SCHOLARLY_TEXTBOOK_REFERENCE",
+      "candidate_count": 8,
+      "has_benchmark_or_calibration_overlap": false,
+      "has_independent_eval": false,
+      "split_clusters": [
+        "cl_ws_nahj_khutba1_01",
+        "cl_ws_nahj_khutba1_02",
+        "cl_ws_nahj_khutba1_03",
+        "cl_ws_nahj_khutba1_04",
+        "cl_ws_nahj_khutba1_05",
+        "cl_ws_nahj_khutba1_06"
+      ],
+      "workstreams": [
+        "BAYAN-010C",
+        "BAYAN-010D"
+      ]
+    }
+  ],
+  "leakage_policy": "Group by doc_work_id + split_cluster_id; isolate SCHOLARLY_TEXTBOOK_REFERENCE from NATURALLY_ACQUIRED_OR_WAVE001; never claim untouched gold test set from flagged benchmark/calibration/eval records."
+}
