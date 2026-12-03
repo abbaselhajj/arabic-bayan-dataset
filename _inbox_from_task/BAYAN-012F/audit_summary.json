@@ -1,0 +1,30 @@
+{
+  "task": "BAYAN-012F",
+  "start_utc": "2026-12-03T20:52:08Z",
+  "end_utc": "2026-12-03T20:52:15Z",
+  "primary_candidates_audited": 619,
+  "compiled_annotations_audited": 567,
+  "quarantined_candidates": 52,
+  "surface_components_measured": 1224,
+  "broad_istiara_lafz_mustaar_flags": 1,
+  "flagged_candidates_total": 204,
+  "wave001_priority_queue_size": 66,
+  "remaining_workstreams_queue_size": 138,
+  "unflagged_candidates_total": 415,
+  "unflagged_quality_sample_size": 30,
+  "counts_by_priority": {
+    "LOW_PRIORITY_HEURISTIC_FLAG": 148,
+    "MEDIUM_PRIORITY_LINGUISTIC_REVIEW": 3,
+    "CONFIRMED_STRUCTURAL_ERROR": 52,
+    "HIGH_PRIORITY_LINGUISTIC_REVIEW": 1
+  },
+  "counts_by_issue_category": {
+    "EMPTY_ISTIARA_EXTENSIONS": 172,
+    "BROAD_COMPONENT_SPAN_EQ_TARGET": 3,
+    "QUARANTINED_CANDIDATE": 52,
+    "NEGATIVE_WITH_LEXICAL_CUE": 10,
+    "BROAD_LAFZ_MUSTAAR_SPAN": 1,
+    "TASHBIH_NA_WAJH": 17
+  },
+  "ui_display_issues_found": 0
+}

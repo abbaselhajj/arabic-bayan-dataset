@@ -1,0 +1,94 @@
+{
+  "ISTIARA": {
+    "lafz_mustaar": {
+      "NOT_APPLICABLE": 80,
+      "SURFACE": 135
+    },
+    "mustaar_lahu": {
+      "SURFACE": 78,
+      "ELIDED_CONCEPT": 135,
+      "COVERT_PRONOUN": 2
+    },
+    "mustaar_minhu": {
+      "ELIDED_CONCEPT": 207,
+      "SURFACE": 8
+    },
+    "lazima_takhyiliyya": {
+      "SURFACE": 80,
+      "NOT_APPLICABLE": 135
+    },
+    "jami": {
+      "ELIDED_CONCEPT": 215
+    }
+  },
+  "TASHBIH": {
+    "shared_adat": {
+      "SURFACE": 38,
+      "NOT_APPLICABLE": 79
+    },
+    "shared_wajh": {
+      "NOT_APPLICABLE": 77,
+      "SURFACE": 9,
+      "ELIDED_CONCEPT": 31
+    },
+    "pairings[].mushabbah": {
+      "SURFACE": 124,
+      "COVERT_PRONOUN": 2,
+      "ELIDED_CONCEPT": 7
+    },
+    "pairings[].mushabbah_bihi": {
+      "SURFACE": 133
+    },
+    "pairings[].pair_wajh": {
+      "ELIDED_CONCEPT": 55,
+      "SURFACE": 15,
+      "NOT_APPLICABLE": 17
+    },
+    "pairings[].pair_adat": {
+      "SURFACE": 44,
+      "NOT_APPLICABLE": 8,
+      "ELIDED_CONCEPT": 1
+    }
+  },
+  "KINAYA": {
+    "makni_bihi_surface": {
+      "SURFACE": 73
+    },
+    "target.explicit_sifa": {
+      "SURFACE": 10
+    },
+    "target.explicit_locus_container": {
+      "SURFACE": 10
+    },
+    "target.mawsuf_anchor": {
+      "SURFACE": 8,
+      "ELIDED_CONCEPT": 1,
+      "COVERT_PRONOUN": 1
+    },
+    "target.mawsuf_bearer": {
+      "SURFACE": 32,
+      "ELIDED_CONCEPT": 8,
+      "COVERT_PRONOUN": 8
+    }
+  },
+  "MAJAZ_MURSAL": {
+    "lafz_majazi": {
+      "SURFACE": 41
+    },
+    "mana_haqiqi_murad": {
+      "ELIDED_CONCEPT": 41
+    }
+  },
+  "MAJAZ_AQLI": {
+    "musnad": {
+      "SURFACE": 44
+    },
+    "musnad_ilayhi_zahir": {
+      "SURFACE": 33,
+      "COVERT_PRONOUN": 11
+    },
+    "musnad_ilayhi_haqiqi": {
+      "ELIDED_CONCEPT": 44
+    }
+  }
+}

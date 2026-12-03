@@ -1,0 +1,38 @@
+{
+  "task": "BAYAN-012F",
+  "reviewer_html": "tools/reviewer/bayan_bgrg_reviewer.html",
+  "console_errors": [],
+  "page_errors": [],
+  "family_render_checks": {
+    "TASHBIH": {
+      "visible_records": 107,
+      "highlight_marks_on_first_trigger": 1
+    },
+    "ISTIARA": {
+      "visible_records": 157,
+      "highlight_marks_on_first_trigger": 4
+    },
+    "MAJAZ_MURSAL": {
+      "visible_records": 35,
+      "highlight_marks_on_first_trigger": 1
+    },
+    "KINAYA": {
+      "visible_records": 62,
+      "highlight_marks_on_first_trigger": 1
+    },
+    "MAJAZ_AQLI": {
+      "visible_records": 36,
+      "highlight_marks_on_first_trigger": 1
+    },
+    "HARD_NEG": {
+      "visible_records": 211,
+      "highlight_marks_on_first_trigger": 1
+    },
+    "QUARANTINED": {
+      "visible_records": 52,
+      "highlight_marks_on_first_trigger": 0
+    }
+  },
+  "broad_highlight_root_cause_finding": "Confirmed via component_precision_audit: 1 ISTIARA lafz_mustaar selectors in the candidate data themselves span >=70% of target_unit or >=5 tokens (or equal the entire target unit). The existing reviewer faithfully highlights the exact stored BaseSlice [start, end] offsets; no UI rendering or role-labeling bug was found.",
+  "ui_display_issues_found": 0
+}
