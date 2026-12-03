@@ -1,0 +1,34 @@
+{
+  "task": "BAYAN-011A",
+  "total_input_records": 1060,
+  "staged_records": 1060,
+  "excluded_records": 0,
+  "metadata_corrections_reclassified_to_MSA_EXPOSITORY": 52,
+  "identity_mappings_count": 52,
+  "unverified_context_continuity_count": 947,
+  "staged_counts_by_register": {
+    "CLASSICAL_POETRY": 420,
+    "CLASSICAL_PROSE": 320,
+    "MSA_EXPOSITORY": 320
+  },
+  "staged_counts_by_stratum": {
+    "NATURAL": 653,
+    "FIGURATIVE_ENRICHED": 77,
+    "CONTEXT_DEPENDENT": 133,
+    "RARE_FAMILY_CANDIDATE": 74,
+    "MULTI_LOCUS_CANDIDATE": 103,
+    "POTENTIAL_HARD_NEGATIVE": 20
+  },
+  "wave_001_targets": 200,
+  "wave_001_packages": [
+    "wave_001_pkg_01.jsonl",
+    "wave_001_pkg_02.jsonl",
+    "wave_001_pkg_03.jsonl",
+    "wave_001_pkg_04.jsonl"
+  ],
+  "remaining_targets": 860,
+  "unresolved_source_issues": 1060,
+  "commercial_release_eligible_count": 0,
+  "wave_001_inputs_zip_bytes": 122014,
+  "wave_001_inputs_zip_sha256": "1d73786ec6fffe6c49f8491d95205cdc72d3543eb15a97887b761b1de09345f0"
+}

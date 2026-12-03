@@ -1,0 +1,1632 @@
+{
+  "task": "BAYAN-011A",
+  "start_utc": "2026-12-03T18:11:17Z",
+  "end_utc": "2026-12-03T18:11:17Z",
+  "authoritative_acquisition_commit": "27a32fb38ec33af02f94e489b7c529223d24e778",
+  "pinned_compiler_commit": "8e3258d906b712354ed5aff6726c74561a34c743",
+  "overlap_check_limitations": [
+    "BAYAN-010B Drive folder (1H19r_ZyurTQyCkzLYdAG7CGavtwEXW5i) is empty (0 files).",
+    "BAYAN-010C Drive folder (1Zg5fyd7VNo419pZiDBTnPmYppQAo-KI5) is empty (0 files)."
+  ],
+  "sampling_limitations": [
+    "NATURAL stratum is partly the complement of heuristic categories and is not an unbiased natural-prevalence benchmark.",
+    "Multi-unit context windows were constructed from filtered units; context_continuity is marked UNVERIFIED_POST_FILTER_ADJACENCY.",
+    "All 1,060 records carry asserted PD/CC-BY-4.0 metadata but commercial_release_eligible=False pending independent edition/article clearance."
+  ],
+  "wave_001_strata_distribution": {
+    "CONTEXT_DEPENDENT": 48,
+    "FIGURATIVE_ENRICHED": 30,
+    "NATURAL": 48,
+    "RARE_FAMILY_CANDIDATE": 48,
+    "MULTI_LOCUS_CANDIDATE": 14,
+    "POTENTIAL_HARD_NEGATIVE": 12
+  },
+  "wave_001_register_distribution": {
+    "CLASSICAL_POETRY": 80,
+    "CLASSICAL_PROSE": 60,
+    "MSA_EXPOSITORY": 60
+  },
+  "wave_001_target_ids": [
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_ebda8a181d095a642224cd9370be62e5cbad94ef257d2017d5ee5d39c3516b6f",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_b505e10f4018d4a6fff68b060722b3209cd0d40ab26dae2637562a4e75b1cd59",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_9b0f07517ccb140c7c826b7d1f2f9042bf1bda4fe98e20e214f01b148e0f95f0",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_9d92f304bb3a3ddb1e80f148fbe0ec827b3f09992abe846dd2e562e9217e3133",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_5152243580f4bda14104149d0fceb7c94adf4f494e5663065dc37c704276e39c",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_a725d4d6ad5b6bc9449bc4299d22035ca3766424704a338b99532d38e1447283",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_e02e44f0231cef382939a5de9ced3e314e1701efdf1709d4e70d6ac3d42837f8",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_9feae006cdb27d6819496da465ae31a82ff1cf8ffb76c0c8de52268f7d0d5dfe",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_1a2db4bdeb9fad60c1ccebbaf5083c1c824d351bc6a9ec896c0a07800d3eb59d",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_579c238a420ac1a9e6baf3021efd3b903fa8818647007d160134c1ac06d9c144",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_f6f8dcdfffb5c3b14671f512decf1ee9c10f94b531abf0e3fab9500bb33ed2db",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_ece576bb5348e0434fa16b5ace294777686b7e97f975a54c4405e3fb1555dd74",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_585253799f702e748770d8b6f97926db646b7c8099702aa83ada68d62e0d576e",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_23c5e397d5c81a3ecbc6cab106d093c7784cfd2e60343b801f6b4446064b05d5",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_bd79fffd042549d297f809107388674146a5cbf63da5ead7880609044102fca7",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_b387cdceacb979d78a22001d9f86168170baf41a7aba6a9bec900c691e2c11c4",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_0c3372f56fcd1c871da83e372fe2e5fd925edc36410d93053c9e6f0180eff4d9",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_8242ec13bb8a391e8d5b9e021a83db2658917ecda43e897c7d9b995d00c0f613",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_a5282ab229f39fb20952f2b0c53c93225a2a94e61d2c96c6f32bcb05958ef321",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_df7b0f61a2d721950a843fde5abbf8051a3e3b598a1be6f6a526b73654c3608c",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_0f6467d7082347b028f22ed993c20f3533ca5d4650905af0f8ff58df2884950a",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_8cd72c949c5143eabed9c9921af15c3fe7ef49f71f06fca2c548dd2e50a2d215",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_b80da350d74c2494e5d0da036ec48c00d285a0c0eed86ca6d367e2ddcabf2f17",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_80c1c1eacec9f1c1051f1b4d140344ada5f68e3e55864250d9397ff11fa9a0da",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "albayan_wal_tabyin_jahiz",
+      "split_cluster_id": "cl_albayan_wal_tabyin_jahiz"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_9fd28da2827c3b382b65e55ad3a3485c2fcb7920f6083387cfa6ff974994655e",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_cdfec4de057255e227e5f36ae82654888e43f00841ac5a215a2a634342424548",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_d8a0649030c9d3b058664e0bc9840aec5a331f9a3bbcf1ea33993e6788e467d5",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_a5793214f35ca646eb94a3d4c4aedb2e372ba6058619452b66f981449d64ec16",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_e523b5a342a1032194758ec6488fd3e3355ea9dbe3267242debefffebb9a0786",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "albayan_wal_tabyin_jahiz",
+      "split_cluster_id": "cl_albayan_wal_tabyin_jahiz"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_2084f6d9acca7e641254e4232d3ad2895188960a51ef478aed706f21abaa325a",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_751b0e63cb518ea74da1947ba42e0c16ed3189432a43a6006a676b908c77eaa2",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_0134075b8df7090e9897f22abe316253e10969ab69b334123d6274a8efed2a73",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_8172be8a48300b61adc7116836a9244ef6492a540a3ac8533a7b20471cdc2cdf",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "albayan_wal_tabyin_jahiz",
+      "split_cluster_id": "cl_albayan_wal_tabyin_jahiz"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_429d1de0918bcf2ac8b46edc4d0d7229d2d5c28b8b7763372055e347acd98270",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_1e5cd3ac9cb3786503eb9749846ad8649f84d80048d6aaa1c31d672eba9d89b9",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_e7ca97100bea8a5f8be4686be535950ffa6fc10fa71a6ad29ee6f953e0e8e781",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "0231555806e1",
+      "split_cluster_id": "cl_0231555806e1"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_3f21ebc7fe0c3597dc41b8c0ce054d97a37c941455ac7be749b2e7677e4deabd",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "003ca58d6d63",
+      "split_cluster_id": "cl_003ca58d6d63"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_77b2509e1cd91825b74d5718cdcdbd6c2f9f7e32ed07efd44ae73c1ae68696ec",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "00cb97155089",
+      "split_cluster_id": "cl_00cb97155089"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_a8cd1422f91467f28313145f587487fa14c9731c33f691cefb21b262a2002776",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "0231555806e1",
+      "split_cluster_id": "cl_0231555806e1"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_d945dfbe063176a9933bdc9476db53247124e16c6d1e95209aba1152dba6d09f",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "025fdb0cfa28",
+      "split_cluster_id": "cl_025fdb0cfa28"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_74f6dfb1f319f2455575b201483c2598f6ae04809a45521705363ad55ddd061c",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "04191aadea4a",
+      "split_cluster_id": "cl_04191aadea4a"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_7a0f3627b17d87d404f20ededa525b5d34b2cf8bbf8f748c0f7f366ac3779ed7",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "00cb97155089",
+      "split_cluster_id": "cl_00cb97155089"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_d9f11760f53e581b14f39e37c7c2a43c5787e27a053a3edd08fc68f4ea27f1db",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "00cb97155089",
+      "split_cluster_id": "cl_00cb97155089"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_097de42cdf6507d34e13f833695daa5978670b90fee0a6cd485c0f39eaf8acb9",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "046ce964f555",
+      "split_cluster_id": "cl_046ce964f555"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_ee728a8ba94fa1026e5ca52e9381f22bb5ad36f6438d36605466ff1780edfe0c",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "046ce964f555",
+      "split_cluster_id": "cl_046ce964f555"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_de281655894f563467e35edb649015c26495cfa9bc76ff97821bd8b035b5a3d3",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "046ce964f555",
+      "split_cluster_id": "cl_046ce964f555"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_b7fa6a08cdd20bf2f401cc7675f33c253f915326306b6aa96f85ec465cbf43f0",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "02c7a5a5f331",
+      "split_cluster_id": "cl_02c7a5a5f331"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_13d7d471a43e1b441af80ff0fc015e9b03d0adf21b1ebd2f2184e461a9c31204",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "00cb97155089",
+      "split_cluster_id": "cl_00cb97155089"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_8cfaa0f54f8a01d74788d9cb4049ff70e942a6aba89f63a5d7345b2c8be41c62",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "0b86386afcfb",
+      "split_cluster_id": "cl_0b86386afcfb"
+    },
+    {
+      "work_package_id": "wave_001_pkg_01",
+      "passage_id": "psg_v1_cc8275ac4aef04a51d370b57acc98e0ddcef039d4bc28be97cbff8f9862d50e0",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "0181370ad053",
+      "split_cluster_id": "cl_0181370ad053"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_f41d67b3e47b67c659ac04e81ec189abe83888116505ce19f07e8101266e6843",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_a4ee1fd8362bda643762421b41103efe676f12c3e52281bfb9d1a512aab34c1e",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_0c046a42b30b592727ce51a8b94744d2d5809dbd8e5b96500a57cbcdcaa8c3db",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_4097a97efcb640785db3cd9362a0176e00d36b326d3be6653c84f4e6bffeddaa",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_c64e9c06bdc910d5a8353b3bf1d8c11e5a15cc6600ef81a10f58e99bed4750f8",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_ad71214da7c12923973cd88223395d8bb7912f3b22c012255f2c0425f120610d",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_a9aa6a3fc25ad9376f3baceb10d457dc45e1c90245379f47a731454fb89f67a0",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_7f0436f961a7e3fc968f836be242c7d0ad5e722dca15c11e42ae95416aca6b85",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_2547dde94d5a3a93f97aa863c26a4d8789187ffb00f307cc28fc750089ef01bc",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_6450bf36e38b162b3581bf3bae9c94efa510c9ee26e30f64c90241aa69dddca5",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_9b0454880190f75f13d90c1ce669e5ce0365422019b9c554a829f2dfcd6eee24",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_ae015369a312f59eecdc2ca2b9b539e3cfe3cbf2f810db3b7ac3346ba7caa1e9",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_310044afde650ba4e6aead8a0d978ebd32f7ecda20b9262a812e57e4ed798579",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_9b0debfda44e34db14fd144c9e7559ac10300abeef4cc289da6593b15df47a45",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_cdc13cd0f3a5e922e90d3f7b18ead76c7fcae0dc3a2b6370c55bef42627a9cb7",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_90da2409f1858ca0754dc0d5542ebf6dd4ede543aaf9f7ea94e0fa18d1ca605f",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_809c7e60a3a1f66b0032196b175e89c67f1b1f93e0b9d54044122ec79005aca7",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_91b8dbe2c9894b833f623cb34d3c4fd4f77b4c842fd047da1b7f1942c499a9ee",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_9a8b5a20dec1306a39b1bb68850dc621ed972ab5146f221e7e99b842932df151",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_0ebef7cea6e8435f5df1179878c14bf445c639b70c25f3822a5f3b273014d110",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_fe9bf8652914e4b8c2d52acd8d9f911f618840da94dd5bb401eda820a22e76a3",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_fa4366ed7ce3480dfb5807eed7f6210db53b66af990937f1a97bff31bb19a92e",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "albayan_wal_tabyin_jahiz",
+      "split_cluster_id": "cl_albayan_wal_tabyin_jahiz"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_ad2c96450fdf17de1a332562d050eedeaeec96988840f829f5a9c754cc7b4f80",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_4185250ae88ad9d0607553e269728f9e72b012fc75174921fbe03f37f3a5106e",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_c9032c1e94ce556d3aa087714fb0943fc8124e9b91e5d5a9379102a0798368c9",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_7d31486b5d09552991cc5f501b817e9c90d60987ffefeaa4dd4000479723b0c7",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_691f42d905f95f71dc46f768cfaa8691293d59c46e8514e7d063ce095c11bd80",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_06232e1ac2fbe2cb6f34d8551d47775e48326f5c2d610a19664bc1b144302cc1",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_e79f3e9230586284585048bab71e9057a36b7dd7b21a9899d363fa84243b3a85",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_90efac33b9f46b7ba1b2b33a1c79398145ae8e3cb4f323192dfcbd2534ae7045",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_91a08c5cc6e44e86c8116b4857d168e5441589298444b4a21612d3df1d79c3b1",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_802d1b5a53b47941ceb6ead33e30fbd86e3473f621a2c5d0cf9c72cd734ce529",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_f17510219e478304e27ca5823a4b3807cd62200cdbcb0c578b7720980b800339",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_38569ed6da347fe04820a4cbdd931a639a53d7d8d8fafc4ea7b25600e679f3de",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_1d55d46df99875e01b181cd8b1659f2ffe124a72df4b2b10ab6aab316d67b540",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_36893f98b7714d8a7cddb6e40085227f56116685ba1a74edb9802df4dbc3b5ed",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "0181370ad053",
+      "split_cluster_id": "cl_0181370ad053"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_951d4a0d38922d61e123f920f507dda346b5411bcea76be001ad3de6a154962e",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "03c2bd55c82f",
+      "split_cluster_id": "cl_03c2bd55c82f"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_e3e68373cc5af4612ea60835da635a750cd0d2f5c47e675c44491d3282ad0b49",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "01dfdf52947b",
+      "split_cluster_id": "cl_01dfdf52947b"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_fc10dd1adc254488532a7137c724b219d6546464f1f57631c60806d8e8745b91",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "0ff67d172f87",
+      "split_cluster_id": "cl_0ff67d172f87"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_cc5ae4861a0044c80d9fdd39034784f493e6a2e7e280e012b01c338ca3bc2a76",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "072aa84b9cf5",
+      "split_cluster_id": "cl_072aa84b9cf5"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_2502edcdab0a8d608d1318a46a2f383aeece3acc22114906d766822d27b1e394",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "072aa84b9cf5",
+      "split_cluster_id": "cl_072aa84b9cf5"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_8d7c99434558c15aec86e293d1d2b6497148680b391b1d16fe354ae63717e2cc",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "04191aadea4a",
+      "split_cluster_id": "cl_04191aadea4a"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_aa828faf0e2ac3072035e451c9ad9efb719fcba455322e0dae1b9991487e7d01",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "0231555806e1",
+      "split_cluster_id": "cl_0231555806e1"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_c3869e0368faedd0de4761307a913126ffb7524d1a0adf5c06b5d96b9fc20def",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "122277675259",
+      "split_cluster_id": "cl_122277675259"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_9e687e53c61b69f89ad5f10b89f145bc06536c3d4ceffaf5210d3294df3c104f",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "0d1f6eaaa344",
+      "split_cluster_id": "cl_0d1f6eaaa344"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_7b8b847ff5d6139b882a744607555e9e6aa88481890373fed95ae412f5e2a3c0",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "0b86386afcfb",
+      "split_cluster_id": "cl_0b86386afcfb"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_230b788208b8bb99cee805de613b6fc088ae5f43ede55672782c6126b7d0ebd4",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "046ce964f555",
+      "split_cluster_id": "cl_046ce964f555"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_69a42619a389689d81e9c47207bc1351a81868a7f1446a65256d1526c1d4ec6f",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "0231555806e1",
+      "split_cluster_id": "cl_0231555806e1"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_d34da3cd12626792daa6aa679f533e56ddcca240d7ece8967c74a33c6a9f733d",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "04cf826148f2",
+      "split_cluster_id": "cl_04cf826148f2"
+    },
+    {
+      "work_package_id": "wave_001_pkg_02",
+      "passage_id": "psg_v1_d55af61dc092d41f4d3608717041b3369e051563ac431be0b06cb582a6df2584",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "0d1f6eaaa344",
+      "split_cluster_id": "cl_0d1f6eaaa344"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_59ab633341946dc8b80a1146622825cfce9cea4f97b6a3cd4dd4814775fe5167",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_7a368c3f2efba1385bd78ede68697104d3d0fedb6801e9958e82e2a10d576085",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_d8f83ebcf93c6d487983e901c010ce63a8aec259f8ec43d12c1269957ca86139",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_508c7e0ea7bccff5aa14daf6488113f22b528ee1f6547e8a6b9e8d725df93d6e",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_d94a65ae109aa397f751940c6d64d6cd68a74b3941692697183cbc3f6cd81622",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_5f586dfc4570427a5d97e55580da9d80d549670028d7cfd0f8e099d2fe91f9dc",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_6ebf73c19eb2759f1a322c7292d514ddb418c915873091c62c0ba31bba403456",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_f1289796d9f152884bb326b9b89c997ab4a1438d3bae96cb69da055f0e4211ef",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_38335e16105f1f3c90f841d58ca5a0f6168c1009a6ee1b3b731d3782ea7ec4b7",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_e3a8c07453df3cbe31b321a945e0921a1b8715fd4d539c51b482adb56a3f75f1",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_2c0be02aba2fb33f94990b510772b200f94352de63640bb8fe25eed60321a1fe",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_b4253072f712bd2f6474f399b47a3a2e990a3a30407043a70cd3890cdc3c62c6",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_1b47fb828fbfeb5e43d21492593affa331609e33155979dd3dab51f773db909b",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_a43abf22bb69f134d25914f92e61f30c15de0f2b3c7f2cd94b7960eb94d4d210",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_785183d3b9ff3aec76b722eab6307cc2aef7005632db751ee3fc04bd769231c4",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_90f894ce5f2baa3c09fa0ef90de474cb77b9adb751be4810c8354f0c6cf93ef1",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_alnabigha",
+      "split_cluster_id": "cl_muallaqat_alnabigha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_bd9a190bbb752589f80392dc622934bb05b6f8223646ded52c3033c3e48f11f4",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_65149b07254f4c1571c08261d836e75a5050dc381ce08a0f51e20a9b4266075b",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_e05560f5dd2bd64bc309d55a27d674b57d265cac9d8b1eb0a1e24ad5fa176cdc",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_d4c00884a79ad5396ab135228eb7a4d1b68e4f5cf1f0457e65f8f319a4561593",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_imru_alqays",
+      "split_cluster_id": "cl_muallaqat_imru_alqays"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_54c9d947066a12016af2ed16da96086d9f56868686c247da91049d6c654e7b99",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_179f998d34e1771eb54818dcfdfab9e2f34987542ff69345940bbcf2a25913f7",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_a7dfd8b3abdaf6226599e1ec4a7941dfffb23181d5820bd8f079133ff6991aa8",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_2d8762f612552ebb58e04dacee976ccbc5c2c4f666203a4be19dda843538012e",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_e87ba48491c786f783ce0500029ea7e6c25381291e37f459703266bb71877991",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_d1b545efd9eeea33c71b9452eaa3e26b66f1182119a9764e53cda0a0de86bfc6",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_43a72e77cd8dee176254f19a5d48dd3ef3675cab70d0e66695a0a24e6a5695a8",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_2059f8b37b0a507b96f6a803108088254d7740460b7a6a59c09526eb28d0e53f",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_0288dd902f573246a87ad6ceebbae9529e4537ccbf3e4c4cf4f74df08c11a828",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_dec8d103f59b9a3b1c854dea4588cb8f1602c36038b056aa475a88d92cc6c4ce",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_89be0687928322e81e9c89f9561f706301901c01b51d7e09bec1eca00178be44",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_ba01cfa325faf0c56759ead097b2686177918d3c7a7b7903106e8a69b3372663",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_791954802eb8d161343029fb79dbf4387375b11030cd185443bc02e94b61e3f9",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_d63b06127b109d86eeac87346f3fc0dacde4b436580ef57f9a2151184737c02f",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_43fcdbc71d54c4ef03f2a190a0387d6ed74170e0576af90146c5a049a371d7d0",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_a1012d0b3420cdf495cf34758faf21e1073507a10d75ba68a2bc355f02858156",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "04a4d5319f9f",
+      "split_cluster_id": "cl_04a4d5319f9f"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_79db9d2d1cf5ebd1a9817d1d51c1b569be025bc8a1eac2c8ac0299da8169b6b3",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "0d1f6eaaa344",
+      "split_cluster_id": "cl_0d1f6eaaa344"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_20b87eb09f8ad3b220921d1d22ae456226d45b8a6d9be7f225d40556db25ba41",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "04191aadea4a",
+      "split_cluster_id": "cl_04191aadea4a"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_f4c330da417cc5afd6b85fd98d874e7363a2b93d56bafb35df356154d055770f",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "00a44388aa05",
+      "split_cluster_id": "cl_00a44388aa05"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_411eb659ed46c54e6176bbcef914cd945b4cdd3059bf740d0fe0fe721d7f3d94",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "012fa5485655",
+      "split_cluster_id": "cl_012fa5485655"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_d5f02292990f89fb834b259ff4a4a3b5d0c4be56c2e55a6b05a1089c65ba8d33",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "04a4d5319f9f",
+      "split_cluster_id": "cl_04a4d5319f9f"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_06cb566576418f41e63bc8bfc39ae83d794c67bfd97776cdab39556bcca14dd8",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "122277675259",
+      "split_cluster_id": "cl_122277675259"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_8f67035ef969119bb3c8782ca8918927e4e45239553efcd15baab558d7482abd",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "0181370ad053",
+      "split_cluster_id": "cl_0181370ad053"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_37e8a5da1f970015e459574498eba23bea3e60a2aa3c863ffb0eca342ae2df8e",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "03a1bf0e9050",
+      "split_cluster_id": "cl_03a1bf0e9050"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_9d4af7f43c6c4057cf91fe6d632f57771282bd0ad6f7a7ed49ae683fc1004769",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "012fa5485655",
+      "split_cluster_id": "cl_012fa5485655"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_405ac4b1ede2082900350782ca3f1721dedd97773339fdf85a3544d0938179a0",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "04cf826148f2",
+      "split_cluster_id": "cl_04cf826148f2"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_0ae9ff106751c64e7fc7ebc7cd5945973b7ecfd48820b2bc4534010c66b9acf5",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "012fa5485655",
+      "split_cluster_id": "cl_012fa5485655"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_d98d6a87c800cd75249dbf753b5fb051992b9dc9b3a7dbcab7040da06ebcd047",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "072aa84b9cf5",
+      "split_cluster_id": "cl_072aa84b9cf5"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_b9fa898e80b42fe106524eec34b820c103abf495dbfc868e3960b92174846643",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "04780b657176",
+      "split_cluster_id": "cl_04780b657176"
+    },
+    {
+      "work_package_id": "wave_001_pkg_03",
+      "passage_id": "psg_v1_d0231ab85c4a85017eabb11daaad407af08e4f7a1dc45821ab7778b0ac00bee8",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "002c7e5e2969",
+      "split_cluster_id": "cl_002c7e5e2969"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_0b36177cc8df0bbd91ad276e9abd1e4644087ed0dbcfdf9ac4f58409a640dfe4",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_06b9f1c5c1c263d7f1df0b7ca660c45ab50ff34f9189868a8f419903f477a956",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_99e84da30bae6f798cd4bad834299c820408afa7ac44fb882cd5d56a8c19b2a6",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_61306637bd588708a6d522da245ee6a1470ac3b37015f2f0a1e41483d6b77b5d",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_imru_alqays",
+      "split_cluster_id": "cl_muallaqat_imru_alqays"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_d5d3b756c080d4327e8b3dd7d01c4ff9ed38e4a7300d90c925df6004cad60ec5",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_5f7647ccf7e48723416564c5e53e8b2264f04055c49589ba5c1ab2056b7b93f7",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "muallaqat_alasha",
+      "split_cluster_id": "cl_muallaqat_alasha"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_dbaee90aecd53421478a2ae128d525e12548970e7bb5e62925b27a6af9a47672",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_dd21886b3c853146875d19656635a4d549355af944d678313c9a3999c7743233",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_imru_alqays",
+      "split_cluster_id": "cl_muallaqat_imru_alqays"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_51f4d94dd35186cb9d487df06cfd914aec8380efc8b01901d68a0ce77eb6a53f",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_55b30b73123bec51a089fcee91bc6b34b63a2a2ed74552f55d82fa85b8081f52",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_2af4a489b3fbf7239fb6832fc7a03d7f98c2daca0e5b841845a762017c776b1d",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_4ac0f99598c0d263be4a0b0cdbf8e6fd5464a0f6075592fbabe0ad25d6e5879b",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_imru_alqays",
+      "split_cluster_id": "cl_muallaqat_imru_alqays"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_70b83cabbb61eba763fbfecf09dc12f75caaba40d2e7265b839600999ae45b13",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_70fa5ce1d46adbb8e4d3c2e581383e42a23c936ec96cba83475ee9cf9c6fb822",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_5218dcebfcc62c9fa0c3ee41d5070f8d8b4d0d210c111e3e5107bbdb9d5f10aa",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_9e7b21d82590de2ae1b271ade4a5023c75b23f3a3ab1cab25deadb835b74bfcd",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_imru_alqays",
+      "split_cluster_id": "cl_muallaqat_imru_alqays"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_e87dee546efef5103d2f02af6431701f4f6ed613420ea3132d50e6eb58e79edd",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_e05a328c14f6d028e49f8ea63a56d285dec425ad74b2181d595a660b87e905e8",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "FIGURATIVE_ENRICHED",
+      "doc_work_id": "muallaqat_alharith",
+      "split_cluster_id": "cl_muallaqat_alharith"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_7c5469af42c740c29fb4a041a1ba4e6adfbc418531aa1cfb37254473edf52073",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "lamiyyat_alarab_shanfara",
+      "split_cluster_id": "cl_lamiyyat_alarab_shanfara"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_55470579796cc16749fd530a91235c94d863baf54458fc079c1db08102d0080e",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "muallaqat_imru_alqays",
+      "split_cluster_id": "cl_muallaqat_imru_alqays"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_346ba5a688753188f56922ecab49ad1e04ff11733b8b2f9275743803477d14db",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_d936f10b51e6f0a3a64cd2064b7fa09183014a28cdfd8a0c41655d2d5f4e8b14",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_517ae170c303c09a21cdfd1443f041d58f40f95817c443fae9c465b253362fd6",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_c797ee8c1f7fdfeb6c96099f534d815f556db1d0f903e02dc44f5b8d54771af2",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_a17f2384b94ffe9d96621ba7c663e723c0fddd15fa3c649e54bb507e2690efcd",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_7cdb47fd26a9e8ea2fcb8c5fb8bbee0366d7b92e03cf5cd832def155347f90df",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_f8554e32a6367aa586055a1367641ea7d22fe9539c2b731f06fce42ac033bd60",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_008f253a1899d3be4db0b048246cf79f848d49c0efa0c94fd5f8806fc1746f6c",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_c99b17b1ffe401c5f1fbbcafa2f4d8b6b4ce74eb7bd781ebebfb72240e8e7961",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_878668a1e07564269954814c499a4e9b785cd91db2a665a922edbff1f96a8f4c",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_76aaf491bfcb76d7bcb78f650bc576cb9e57c41fee9b9ec4ede2d346bbbfa626",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_a871a95ce833572f2cd87aeaff15d653ee0e1771224fea6be982045b897643ba",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_6365a6c8a076ced7b19efc02c0a70aedbe5234eecd59893f31db7f7838c9070a",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_2d29a6b51a0a4e8f858b22dda29d87d41ee7673ad72f5b0e55d2a29d72f00ef1",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_c632a23f173732f2b98400bf8082b393bcf13f77c693c424ff6efdc2895b4757",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "maqamat_alhariri",
+      "split_cluster_id": "cl_maqamat_alhariri"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_54ac6b761d03e175ff75fa338d2c589469ec05d990e1f61a1938f0dc06ca1b2d",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "04cf826148f2",
+      "split_cluster_id": "cl_04cf826148f2"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_ad3cc9cccef20426dde5a5a67a0ffa7eded943bcfefab2636363538df8932704",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "012fa5485655",
+      "split_cluster_id": "cl_012fa5485655"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_9ff9b7a7cd66e84072eb99a5fbd805d83fa6cd92f7c61ed318357a5829791073",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "072aa84b9cf5",
+      "split_cluster_id": "cl_072aa84b9cf5"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_8ddfeb5b2e0148b6b6a601ebcc622baffd5a1b42ed274972a48d381ce5a470cc",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "05f98778d4eb",
+      "split_cluster_id": "cl_05f98778d4eb"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_073b7462edc673f8d3f468df4c1afed33a26fe4c766ed60a8dffe21fad61e367",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "02e2e3c14331",
+      "split_cluster_id": "cl_02e2e3c14331"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_cd68c24ea402d876036cb801cd9de7c820189500457bccba92577b50740acf18",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "04cf826148f2",
+      "split_cluster_id": "cl_04cf826148f2"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_650772f85d3b6cfc6e3cb22587faf57c06176ecfee4baf35cbc1736387a8cb31",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "012fa5485655",
+      "split_cluster_id": "cl_012fa5485655"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_1d867a881179f10bd9495b51c6f4429cf3584659e3fa6137dfe9d4b47d7a0e6d",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "0b86386afcfb",
+      "split_cluster_id": "cl_0b86386afcfb"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_59949a886fa5877b8a19b4834a52743b90a11bb6378e88f2f76f4b54ae804a8c",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "22bc37d356f3",
+      "split_cluster_id": "cl_22bc37d356f3"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_54acc48e8e57482fc479afabccebf82150fb301a4e437e670d1dbaa614e1db9b",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "1e8931362551",
+      "split_cluster_id": "cl_1e8931362551"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_e68562620bdb3ea81b8622b26098938e7c3cd672cba516d26e03bc97f3d51b6b",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "CONTEXT_DEPENDENT",
+      "doc_work_id": "4c6ba5913082",
+      "split_cluster_id": "cl_4c6ba5913082"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_f7e671ab3476886ff81bc8b47203d8499e294da0dabe1449e675c9e78b2d6903",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "MULTI_LOCUS_CANDIDATE",
+      "doc_work_id": "012fa5485655",
+      "split_cluster_id": "cl_012fa5485655"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_8cad5dcc4e4d09a77e8032c877d667f5a1484764fbe1e0b52e3cf1b04cf7ce16",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "NATURAL",
+      "doc_work_id": "0b86386afcfb",
+      "split_cluster_id": "cl_0b86386afcfb"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_6891d050dbd2abae8d8c48a3cd557c73380d62ab926d1c79b6e106046bff1005",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "POTENTIAL_HARD_NEGATIVE",
+      "doc_work_id": "075bdf1f64c8",
+      "split_cluster_id": "cl_075bdf1f64c8"
+    },
+    {
+      "work_package_id": "wave_001_pkg_04",
+      "passage_id": "psg_v1_76d47744e1b0effeae7785f3edb5a49c4b49731992c87b787e6cc0a51333d631",
+      "target_unit_id": "u_target",
+      "sampling_stratum": "RARE_FAMILY_CANDIDATE",
+      "doc_work_id": "00a44388aa05",
+      "split_cluster_id": "cl_00a44388aa05"
+    }
+  ],
+  "wave_001_inputs_zip_sha256": "1d73786ec6fffe6c49f8491d95205cdc72d3543eb15a97887b761b1de09345f0"
+}
