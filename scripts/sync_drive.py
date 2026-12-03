@@ -11,7 +11,8 @@ Keeps GitHub as the single source of truth:
   duplicates).
 - Moves stale Drive files/folders removed from `git ls-files` to trash via
   `gdrive mutate trash` (never calls `empty-trash`).
-- Ensures `_inbox_from_task/` exists at the Drive root and excludes it from
+- Ensures `_inbox_from_task/` exists at the Drive root and protects both
+  `_inbox_from_task/` and `_collaboration/` (and all descendants) from
   cleanup/trashing.
 - Generates and uploads/updates `SYNC_STATUS.txt` at the Drive root.
 """
@@ -30,6 +31,11 @@ from typing import Dict, List, Optional, Set, Tuple
 FOLDER_MIME = "application/vnd.google-apps.folder"
 ROOT_FOLDER_NAME = "arabic-bayan-dataset"
 INBOX_FOLDER_NAME = "_inbox_from_task"
+COLLABORATION_FOLDER_NAME = "_collaboration"
+PROTECTED_TOP_LEVEL_DIRS: Tuple[str, ...] = (
+    INBOX_FOLDER_NAME,
+    COLLABORATION_FOLDER_NAME,
+)
 SYNC_STATUS_FILENAME = "SYNC_STATUS.txt"
 CACHE_FILENAME = ".drive_sync_cache.json"
 
@@ -197,6 +203,27 @@ def resolve_or_create_root_folder(folder_id: Optional[str]) -> str:
     return gdrive_mkdir(ROOT_FOLDER_NAME)
 
 
+def is_protected_drive_path(
+    rel_path: str, protected_top_level: Optional[Set[str]] = None
+) -> bool:
+    """Return True if `rel_path` is a protected top-level collaboration folder or descendant."""
+    protected = (
+        protected_top_level
+        if protected_top_level is not None
+        else set(PROTECTED_TOP_LEVEL_DIRS)
+    )
+    if not protected:
+        return False
+    candidate = rel_path
+    if candidate.startswith("__DUP_DIR__/"):
+        candidate = candidate[len("__DUP_DIR__/") :]
+    candidate = candidate.strip("/")
+    if not candidate:
+        return False
+    parts = PurePosixPath(candidate).parts
+    return bool(parts) and parts[0] in protected
+
+
 def walk_drive_tree(
     folder_id: str,
     prefix: str = "",
@@ -209,12 +236,14 @@ def walk_drive_tree(
     for item in gdrive_ls(folder_id):
         name = item["name"]
         rel = f"{prefix}/{name}" if prefix else name
-        if not prefix and exclude_top_level and name in exclude_top_level:
+        if exclude_top_level and is_protected_drive_path(rel, exclude_top_level):
             continue
         if item.get("mimeType") == FOLDER_MIME:
             if rel not in folders:
                 folders[rel] = item["id"]
-                sub_folders, sub_files = walk_drive_tree(item["id"], prefix=rel)
+                sub_folders, sub_files = walk_drive_tree(
+                    item["id"], prefix=rel, exclude_top_level=exclude_top_level
+                )
                 folders.update(sub_folders)
                 files.update(sub_files)
             else:
@@ -248,7 +277,12 @@ def sync_repo_to_drive(
     force: bool = False,
 ) -> dict:
     repo_root = get_repo_root()
-    tracked_files = get_git_tracked_files(repo_root)
+    protected_dirs = set(PROTECTED_TOP_LEVEL_DIRS)
+    tracked_files = [
+        f
+        for f in get_git_tracked_files(repo_root)
+        if not is_protected_drive_path(f, protected_dirs)
+    ]
     git_meta = get_git_metadata(repo_root)
 
     root_id = resolve_or_create_root_folder(folder_id)
@@ -261,9 +295,9 @@ def sync_repo_to_drive(
     else:
         cached_files = dict(cache.get("files", {}))
 
-    # Inspect current Drive tree, excluding _inbox_from_task/
+    # Inspect current Drive tree, excluding protected collaboration directories
     drive_folders, drive_files = walk_drive_tree(
-        root_id, exclude_top_level={INBOX_FOLDER_NAME}
+        root_id, exclude_top_level=protected_dirs
     )
 
     # Ensure _inbox_from_task/ exists at root
@@ -318,13 +352,14 @@ def sync_repo_to_drive(
         if existing_items:
             primary = existing_items[0]
             file_id = primary["id"]
-            # Trash any accidental duplicate files at same path
-            for dup in existing_items[1:]:
-                if dry_run:
-                    print(f"[DRY-RUN] trash duplicate {rel} ({dup['id']})")
-                else:
-                    gdrive_trash(dup["id"])
-                    trashed_count += 1
+            # Trash any accidental duplicate files at same path (never inside protected collaboration dirs)
+            if not is_protected_drive_path(rel, protected_dirs):
+                for dup in existing_items[1:]:
+                    if dry_run:
+                        print(f"[DRY-RUN] trash duplicate {rel} ({dup['id']})")
+                    else:
+                        gdrive_trash(dup["id"])
+                        trashed_count += 1
 
             c_entry = cached_files.get(rel, {})
             if (
@@ -361,10 +396,10 @@ def sync_repo_to_drive(
                 "mime_type": mime_type,
             }
 
-    # Trash stale Drive files removed from git ls-files (excluding SYNC_STATUS.txt and _inbox_from_task/)
+    # Trash stale Drive files removed from git ls-files (excluding SYNC_STATUS.txt and protected collaboration dirs)
     tracked_set = set(tracked_files)
     for rel, items in sorted(drive_files.items()):
-        if rel == SYNC_STATUS_FILENAME:
+        if rel == SYNC_STATUS_FILENAME or is_protected_drive_path(rel, protected_dirs):
             continue
         if rel.startswith("__DUP_DIR__/") or rel not in tracked_set:
             for item in items:
@@ -375,9 +410,11 @@ def sync_repo_to_drive(
                     trashed_count += 1
                     print(f"Trashed stale: {rel} ({item['id']})")
 
-    # Trash stale Drive folders that are no longer needed (deepest first)
+    # Trash stale Drive folders that are no longer needed (deepest first, never protected collaboration dirs)
     stale_dirs = [
-        d for d in drive_folders.keys() if d and d not in required_dirs
+        d
+        for d in drive_folders.keys()
+        if d and d not in required_dirs and not is_protected_drive_path(d, protected_dirs)
     ]
     for rel_dir in sorted(stale_dirs, key=lambda d: (-d.count("/"), d)):
         dir_id = drive_folders[rel_dir]
@@ -391,6 +428,7 @@ def sync_repo_to_drive(
 
     # Generate and upload/update SYNC_STATUS.txt at Drive root
     utc_now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    protected_label = ", ".join(f"{d}/" for d in PROTECTED_TOP_LEVEL_DIRS)
     status_lines = [
         "=== arabic-bayan-dataset Google Drive Mirror Status ===",
         f"Repository     : {git_meta['repo_name']}",
@@ -400,7 +438,7 @@ def sync_repo_to_drive(
         f"Synced At (UTC): {utc_now}",
         f"Drive Folder ID: {root_id}",
         f"Drive URL      : {root_url}",
-        f"Inbox Folder   : {INBOX_FOLDER_NAME}/ (excluded from sync cleanup)",
+        f"Protected Dirs : {protected_label} (excluded from sync cleanup)",
         f"Tracked Files  : {len(tracked_files)}",
         "",
         "--- Synced Files (git ls-files) ---",
