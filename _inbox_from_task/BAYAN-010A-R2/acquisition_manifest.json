@@ -1,0 +1,58 @@
+{
+  "task": "BAYAN-010A-R2",
+  "start_utc": "2026-12-03T17:58:51Z",
+  "end_utc": "2026-12-03T17:59:36Z",
+  "dedup_checked_sources": [
+    "historical_store:gold_batch_03 (45 units)",
+    "historical_store:pilot_50 (52 units)",
+    "historical_store:samples (8 units)",
+    "historical_store:wild_batch_01 (18 units)",
+    "historical_store:wild_batch_02 (16 units)",
+    "existing_raw_pool (237 units)",
+    "batch04 (78 units)",
+    "bayan_009b_calibration (8 units)",
+    "bayan_007a_blind (35 lines)",
+    "bayan_007a_refkey (143 lines)",
+    "bayan_010d:natural_candidates_001.jsonl (46 units)",
+    "bayan_010d:natural_candidates_002.jsonl (44 units)",
+    "bayan_010d:natural_candidates_003.jsonl (47 units)",
+    "bayan_010d:natural_candidates_004.jsonl (43 units)",
+    "bayan_010d:unresolved_cases.jsonl (19 units)"
+  ],
+  "dedup_unavailable_sources": [
+    "BAYAN-010B (Drive folder empty)",
+    "BAYAN-010C (Drive folder empty)"
+  ],
+  "checkpoints": [
+    "_inbox_from_task/BAYAN-010A-R2/checkpoints/checkpoint_001.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/checkpoints/checkpoint_002.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/checkpoints/checkpoint_003.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/checkpoints/checkpoint_004.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/checkpoints/checkpoint_005.jsonl"
+  ],
+  "annotation_batches": [
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_001.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_002.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_003.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_004.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_005.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_006.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_007.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_008.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_009.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_010.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_011.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_012.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_013.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_014.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_015.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_016.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_017.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_018.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_019.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_020.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_021.jsonl",
+    "_inbox_from_task/BAYAN-010A-R2/annotation_batches/batch_022.jsonl"
+  ],
+  "failures": []
+}

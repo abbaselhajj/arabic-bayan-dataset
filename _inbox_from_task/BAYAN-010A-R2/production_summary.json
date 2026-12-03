@@ -1,0 +1,30 @@
+{
+  "task": "BAYAN-010A-R2",
+  "start_utc": "2026-12-03T17:58:51Z",
+  "end_utc": "2026-12-03T17:59:36Z",
+  "sources_accessed": 89,
+  "source_retrieval_failures": 0,
+  "distinct_source_works": 107,
+  "raw_passages_acquired": 1060,
+  "unique_target_units_acquired": 1060,
+  "counts_by_register": {
+    "CLASSICAL_POETRY": 420,
+    "CLASSICAL_PROSE": 320,
+    "MSA_EXPOSITORY": 268,
+    "MSA_LITERARY": 32,
+    "MSA_JOURNALISTIC": 20
+  },
+  "counts_by_stratum": {
+    "NATURAL": 653,
+    "FIGURATIVE_ENRICHED": 77,
+    "CONTEXT_DEPENDENT": 133,
+    "RARE_FAMILY_CANDIDATE": 74,
+    "MULTI_LOCUS_CANDIDATE": 103,
+    "POTENTIAL_HARD_NEGATIVE": 20
+  },
+  "duplicate_exclusions": 331,
+  "verified_rights_count": 1060,
+  "pending_rights_count": 0,
+  "annotation_batches_produced": 22,
+  "checkpoints_persisted": 5
+}
