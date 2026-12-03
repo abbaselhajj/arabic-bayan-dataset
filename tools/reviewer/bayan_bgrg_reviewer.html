@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُراجِع مدونة البيان العربي — BGRG v2.1-Core</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+      margin: 0;
+    }
+    button { cursor: pointer; background: transparent; border: 0; }
+    .font-arabic {
+      font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Scheherazade New', serif;
+      line-height: 2.05;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .slice-hl {
+      background-color: #fef08a;
+      color: #713f12;
+      border-bottom: 2px solid #eab308;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+    .slice-hl-qarina {
+      background-color: #fecdd3;
+      color: #881337;
+      border-bottom: 2px solid #e11d48;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+    .slice-hl-tarshih {
+      background-color: #bbf7d0;
+      color: #14532d;
+      border-bottom: 2px solid #16a34a;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+    .slice-hl-trap {
+      background-color: #fed7aa;
+      color: #7c2d12;
+      border-bottom: 2px solid #ea580c;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+    .slice-hl-overlap {
+      background: repeating-linear-gradient(135deg, #fef08a, #fef08a 4px, #fde68a 4px, #fde68a 8px);
+      color: #713f12;
+      border-bottom: 2px dashed #b45309;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+    .char-cell {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 1.35rem;
+      padding: 2px 3px;
+      margin: 1px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      cursor: default;
+      transition: background-color 0.12s;
+    }
+    .char-cell:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .char-cell.hl {
+      background: #fef08a;
+      border-color: #eab308;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Self-contained offline utility classes matching original Tailwind design */
+    .min-h-screen { min-height: 100vh; }
+    .max-w-screen-2xl { max-width: 1536px; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-h-\[70vh\] { max-height: 70vh; }
+    .max-h-\[85vh\] { max-height: 85vh; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .p-0\.5 { padding: 0.125rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-8 { padding: 2rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .w-2 { width: 0.5rem; }
+    .h-2 { height: 0.5rem; }
+    .w-8 { width: 2rem; }
+    .h-8 { height: 2rem; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .inline-block { display: inline-block; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gap-0\.5 { gap: 0.125rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-x-3 { column-gap: 0.75rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; border-top-style: solid; border-color: #f1f5f9; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cursor-pointer { cursor: pointer; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; border-color: #e2e8f0; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-dashed { border-style: dashed; }
+    .last\:border-b-0:last-child { border-bottom-width: 0; }
+    .shadow-xs { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .shadow-sm { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .italic { font-style: italic; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .uppercase { text-transform: uppercase; }
+    .opacity-40 { opacity: 0.4; }
+    .opacity-65 { opacity: 0.65; }
+    .opacity-80 { opacity: 0.8; }
+    .transition { transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+    /* Colors */
+    .bg-white { background-color: #ffffff; }
+    .bg-white\/70 { background-color: rgba(255,255,255,0.7); }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-50\/40 { background-color: rgba(248,250,252,0.4); }
+    .bg-slate-50\/50 { background-color: rgba(248,250,252,0.5); }
+    .bg-slate-50\/70 { background-color: rgba(248,250,252,0.7); }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-700 { background-color: #334155; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/60 { background-color: rgba(15,23,42,0.6); }
+    .bg-slate-950\/60 { background-color: rgba(2,6,23,0.6); }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-50\/20 { background-color: rgba(236,253,245,0.2); }
+    .bg-emerald-50\/40 { background-color: rgba(236,253,245,0.4); }
+    .bg-emerald-50\/70 { background-color: rgba(236,253,245,0.7); }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-500\/20 { background-color: rgba(16,185,129,0.2); }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-50\/30 { background-color: rgba(255,251,235,0.3); }
+    .bg-amber-50\/50 { background-color: rgba(255,251,235,0.5); }
+    .bg-amber-50\/70 { background-color: rgba(255,251,235,0.7); }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-50\/20 { background-color: rgba(255,241,242,0.2); }
+    .bg-rose-50\/50 { background-color: rgba(255,241,242,0.5); }
+    .bg-rose-100 { background-color: #ffe4e6; }
+    .bg-rose-500 { background-color: #f43f5e; }
+    .bg-rose-600 { background-color: #e11d48; }
+    .bg-sky-50 { background-color: #f0f9ff; }
+    .bg-sky-600 { background-color: #0284c7; }
+    .bg-indigo-50 { background-color: #eef2ff; }
+    .bg-indigo-50\/70 { background-color: rgba(238,242,255,0.7); }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-purple-50 { background-color: #faf5ff; }
+    .bg-purple-600 { background-color: #9333ea; }
+    .bg-violet-50 { background-color: #f5f3ff; }
+    .bg-cyan-50 { background-color: #ecfeff; }
+    .bg-cyan-50\/50 { background-color: rgba(236,254,255,0.5); }
+    .bg-cyan-100 { background-color: #cffafe; }
+    .bg-slate-300 { background-color: #cbd5e1; }
+
+    .text-white { color: #ffffff; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-800 { color: #065f46; }
+    .text-emerald-900 { color: #064e3b; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-700 { color: #b45309; }
+    .text-amber-900 { color: #78350f; }
+    .text-rose-300 { color: #fda4af; }
+    .text-rose-600 { color: #e11d48; }
+    .text-rose-700 { color: #be123c; }
+    .text-rose-800 { color: #9f1239; }
+    .text-sky-700 { color: #0369a1; }
+    .text-indigo-700 { color: #4338ca; }
+    .text-indigo-800 { color: #3730a3; }
+    .text-indigo-950 { color: #1e1b4b; }
+    .text-purple-700 { color: #7e22ce; }
+    .text-violet-800 { color: #5b21b6; }
+    .text-cyan-800 { color: #155e75; }
+
+    .border-slate-100 { border-color: #f1f5f9; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-slate-800\/80 { border-color: rgba(30,41,59,0.8); }
+    .border-slate-900 { border-color: #0f172a; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-300 { border-color: #6ee7b7; }
+    .border-emerald-400\/40 { border-color: rgba(52,211,153,0.4); }
+    .border-emerald-500 { border-color: #10b981; }
+    .border-emerald-600 { border-color: #059669; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-500 { border-color: #f59e0b; }
+    .border-rose-200 { border-color: #fecdd3; }
+    .border-rose-300 { border-color: #fda4af; }
+    .border-rose-600 { border-color: #e11d48; }
+    .border-sky-200 { border-color: #bae6fd; }
+    .border-sky-600 { border-color: #0284c7; }
+    .border-indigo-200 { border-color: #c7d2fe; }
+    .border-indigo-600 { border-color: #4f46e5; }
+    .border-purple-200 { border-color: #e9d5ff; }
+    .border-purple-600 { border-color: #9333ea; }
+    .border-violet-200 { border-color: #ddd6fe; }
+    .border-cyan-200 { border-color: #a5f3fc; }
+
+    .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+    .hover\:bg-slate-700:hover { background-color: #334155; }
+    .hover\:bg-emerald-50:hover { background-color: #ecfdf5; }
+    .hover\:bg-emerald-100:hover { background-color: #d1fae5; }
+    .hover\:bg-emerald-500:hover { background-color: #10b981; }
+    .hover\:bg-amber-50:hover { background-color: #fffbeb; }
+    .hover\:bg-amber-100:hover { background-color: #fef3c7; }
+    .hover\:bg-rose-50:hover { background-color: #fff1f2; }
+    .hover\:bg-rose-100:hover { background-color: #ffe4e6; }
+    .hover\:bg-indigo-100:hover { background-color: #e0e7ff; }
+    .hover\:bg-sky-50:hover { background-color: #f0f9ff; }
+    .hover\:bg-purple-50:hover { background-color: #faf5ff; }
+    .hover\:text-white:hover { color: #ffffff; }
+    .hover\:text-slate-700:hover { color: #334155; }
+    .hover\:border-slate-300:hover { border-color: #cbd5e1; }
+    .hover\:border-emerald-400:hover { border-color: #34d399; }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:ring-2:focus { box-shadow: 0 0 0 2px #10b981; }
+
+    @media (min-width: 640px) {
+      .sm\:block { display: block; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .sm\:col-span-4 { grid-column: span 4 / span 4; }
+      .sm\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:col-span-3 { grid-column: span 3 / span 3; }
+      .xl\:col-span-9 { grid-column: span 9 / span 9; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-screen-2xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold text-sm">
+          بيان
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm sm:text-base font-semibold tracking-tight">مُراجِع مدونة البيان العربي (BGRG v2.1-Core)</h1>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300 border border-slate-700 font-mono-code">bgrg-v2.1-core</span>
+            <span id="datasetOriginBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-slate-700 font-mono-code">لم يُحمَّل مصدر بعد</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">فاحص الطبقتين المترابطتين · الفقرات + التحليلات البيانية + أدلة المُصرِّف الجانبية + ضوابط القزويني</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-lg border border-slate-700 bg-slate-800 p-0.5 text-xs" role="group" aria-label="وضع العرض">
+          <button id="viewModeFullBtn" type="button" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white font-medium transition">كامل التفاصيل</button>
+          <button id="viewModeCoreBtn" type="button" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition">الأركان الأساسية فقط</button>
+        </div>
+
+        <select id="presetSelect" class="bg-slate-800 text-slate-100 text-xs rounded-lg px-2.5 py-1.5 border border-slate-700 focus:outline-none focus:ring-2">
+          <option value="none">— اختر مخزوناً أو حمّل ملفاً —</option>
+          <option value="custom">ملفات محمّلة مخصصة</option>
+        </select>
+
+        <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+          <span>passages.jsonl</span>
+          <input id="passagesFileInput" type="file" accept=".jsonl,.json,.txt" class="hidden" />
+        </label>
+
+        <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+          <span>annotations.jsonl</span>
+          <input id="annotationsFileInput" type="file" accept=".jsonl,.json,.txt" class="hidden" />
+        </label>
+
+        <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+          <span>sidecars.jsonl</span>
+          <input id="sidecarsFileInput" type="file" accept=".jsonl,.json,.txt" class="hidden" />
+        </label>
+
+        <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-rose-300 text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+          <span>quarantined.jsonl</span>
+          <input id="quarantinedFileInput" type="file" accept=".jsonl,.json,.txt" class="hidden" />
+        </label>
+
+        <button id="openPasteBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg transition">
+          لصق JSONL
+        </button>
+
+        <button id="exportReviewsBtn" type="button" class="bg-indigo-600 hover:bg-emerald-500 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg transition">
+          تصدير قرارات المراجعة
+        </button>
+
+        <button id="openLexiconBtn" type="button" class="bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-700 transition">
+          معجم العرفية (<span id="lexCountBadge">63</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary Stats Strip -->
+    <div id="statsStrip" class="bg-slate-950/60 border-t border-slate-800/80 px-4 py-1.5">
+      <div class="max-w-screen-2xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+        <div id="statsLeft" class="flex flex-wrap items-center gap-3"></div>
+        <div id="statsRight" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-screen-2xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 p-4">
+    <!-- Left Sidebar: Record Navigator -->
+    <aside class="lg:col-span-4 xl:col-span-3 flex flex-col gap-3">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3 space-y-2.5">
+        <input id="searchInput" type="text" placeholder="ابحث بالمعرّف أو الشاعر أو النص العربي أو المرشح..." class="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="frameFilter" class="text-xs px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50">
+            <option value="ALL">جميع السجلات</option>
+            <option value="TASHBIH">التشبيه (TASHBIH)</option>
+            <option value="ISTIARA">الاستعارة (ISTIARA)</option>
+            <option value="MAJAZ_MURSAL">المجاز المرسل (MAJAZ_MURSAL)</option>
+            <option value="MAJAZ_AQLI">المجاز العقلي (MAJAZ_AQLI)</option>
+            <option value="KINAYA">الكناية (KINAYA)</option>
+            <option value="HARD_NEG">السلبيات (0 مواضع)</option>
+            <option value="UNLABELED">وحدات غير موسومة</option>
+            <option value="QUARANTINED">مرشحات محجورة (Quarantined)</option>
+          </select>
+          <select id="qaFilter" class="text-xs px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50">
+            <option value="ALL">جميع حالات التدقيق والمراجعة</option>
+            <option value="PASS">سليمة بنيوياً</option>
+            <option value="ISSUE">بها أخطاء بنيوية</option>
+            <option value="ACCEPT">مقبولة علمياً (ACCEPT)</option>
+            <option value="CORRECT">تحتاج تصحيحاً (CORRECT)</option>
+            <option value="NEEDS_ADJUDICATION">تحتاج تحكيماً (ADJUDICATION)</option>
+            <option value="INSUFFICIENT_CONTEXT">سياق غير كافٍ (INSUFFICIENT_CONTEXT)</option>
+            <option value="OUT_OF_SCHEMA">خارج المخطط (OUT_OF_SCHEMA)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="dropZone" class="border-2 border-dashed border-slate-300 rounded-xl p-3 text-center text-xs text-slate-500 bg-white/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition">
+        أسقط ملفات <span class="font-mono-code font-medium text-slate-700">passages</span> و<span class="font-mono-code font-medium text-slate-700">annotations</span> و<span class="font-mono-code font-medium text-slate-700">evidence_sidecars</span> و<span class="font-mono-code font-medium text-slate-700">quarantined</span> هنا
+      </div>
+
+      <div id="recordList" class="space-y-2 max-h-[70vh] overflow-y-auto pr-1"></div>
+    </aside>
+
+    <!-- Right Main Panel: Linked 2-Layer Inspector -->
+    <main id="detailPanel" class="lg:col-span-8 xl:col-span-9 space-y-4"></main>
+  </div>
+
+  <!-- Paste JSONL Modal -->
+  <div id="pasteModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-3xl w-full border border-slate-200 overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-900">لصق محتوى JSONL</h2>
+        <button id="closePasteModal" type="button" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-3 overflow-y-auto flex-1">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">passages.jsonl</label>
+          <textarea id="pastePassages" rows="3" class="w-full font-mono-code text-xs p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:outline-none" placeholder='{"schema_version": "2.1.0", "passage_id": ...}'></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">annotations.jsonl</label>
+          <textarea id="pasteAnnotations" rows="3" class="w-full font-mono-code text-xs p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:outline-none" placeholder='{"schema_version": "2.1.0", "annotation_id": ...}'></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">evidence_sidecars.jsonl (اختياري)</label>
+          <textarea id="pasteSidecars" rows="2" class="w-full font-mono-code text-xs p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:outline-none" placeholder='{"sidecar_version": "bayan-evidence-sidecar/v1", ...}'></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">quarantined.jsonl (اختياري)</label>
+          <textarea id="pasteQuarantined" rows="2" class="w-full font-mono-code text-xs p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:outline-none" placeholder='{"quarantine_version": "bayan-quarantine/v1", ...}'></textarea>
+        </div>
+        <div id="pasteError" class="text-xs text-rose-600 hidden"></div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button id="cancelPasteBtn" type="button" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100">إلغاء</button>
+        <button id="applyPasteBtn" type="button" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-500">تحميل وفحص</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lexicon Modal -->
+  <div id="lexiconModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-4xl w-full max-h-[85vh] flex flex-col border border-slate-200 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-900">معجم الحقيقة العرفية والمجازات الميتة (v0.3.1 — 63 مدخلاً)</h2>
+          <p class="text-xs text-slate-500">تُقيَّد هذه العبارات مصيدةَ <span class="font-mono-code">TRAP_HAQIQA_URFIYYA_DEAD</span> ما لم يُحْيِها ترشيحٌ مبتكر (<span class="font-mono-code">TARSHIH</span>)</p>
+        </div>
+        <button id="closeLexiconModal" type="button" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+      </div>
+      <div class="p-4 border-b border-slate-100">
+        <input id="lexSearchInput" type="text" placeholder="ابحث بالجذر أو الصيغة أو المعرف..." class="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:outline-none" />
+      </div>
+      <div id="lexiconBody" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+
+  <script>
+    // Read-only fallback reference lexicon (current frozen_urfiyya_lexicon.json); overridden via /api/lexicon when served over HTTP.
+    let ACTIVE_LEXICON = {"lexicon_version":"0.3.1","schema_version":"2.1.0","reference_dictionary":"معجم اللغة العربية المعاصرة — أحمد مختار عمر","description":"v0.3.1 registry of conventionalized MSA dead metaphors (حقيقة عرفية / مجاز ميت). Expressions in this lexicon must be logged as TRAP_HAQIQA_URFIYYA_DEAD in hard_negative_cues rather than active 'Ilm al-Bayan loci, unless explicitly revived by novel tarshih (REVIVED_BY_TARSHIH).","entries":[{"entry_id":"urf_lex_0001_khatwa","lemma_ar":"خطوة","surface_forms_base":["خطوة","خطوات"],"domain":"GENERAL_MSA","literal_origin_ar":"نقل القدم في المشي","conventional_sense_ar":"إجراء عملي أو مرحلة في مسار عمل أو مشروع","example_base":"اتخذت اللجنة خطوة إيجابية نحو الحل"},{"entry_id":"urf_lex_0002_dawr","lemma_ar":"دور","surface_forms_base":["دور","دورا","أدوار","لعب دورا","أدى دورا"],"domain":"GENERAL_MSA","literal_origin_ar":"الدور التمثيلي على المسرح أو الدوران الحسي","conventional_sense_ar":"الوظيفة أو الإسهام العملي في أمر ما","example_base":"يؤدي التعليم دورا أساسيا في التنمية"},{"entry_id":"urf_lex_0003_majal","lemma_ar":"مجال","surface_forms_base":["مجال","مجالات"],"domain":"ACADEMIC_EXPOSITORY","literal_origin_ar":"موضع الجولان والحركة المكانية","conventional_sense_ar":"التخصص العلمي أو نطاق النشاط المهني","example_base":"حقق الباحثون تقدما في مجال الطب"},{"entry_id":"urf_lex_0004_ras_almal","lemma_ar":"رأس المال","surface_forms_base":["رأس المال","رأس مال","رؤوس الأموال"],"domain":"ECONOMICS_FINANCE","literal_origin_ar":"الرأس العضوي مضافا إلى المال","conventional_sense_ar":"مجموع الأموال والأصول المستثمرة في النشاط الاقتصادي","example_base":"حماية رأس المال شرط لجذب الاستثمار"},{"entry_id":"urf_lex_0005_suq_amal","lemma_ar":"سوق العمل","surface_forms_base":["سوق العمل","أسواق العمل"],"domain":"ECONOMICS_FINANCE","literal_origin_ar":"الموضع المكاني للبيع والشراء","conventional_sense_ar":"منظومة العرض والطلب على الوظائف والمهارات","example_base":"تأهيل الخريجين لمتطلبات سوق العمل"},{"entry_id":"urf_lex_0006_waraqat_amal","lemma_ar":"ورقة عمل","surface_forms_base":["ورقة عمل","أوراق عمل","أوراق العمل"],"domain":"ADMINISTRATIVE_ACADEMIC","literal_origin_ar":"القرطاس المادي المفرد","conventional_sense_ar":"وثيقة بحثية أو مقترح رسمي يعرض في مؤتمر أو اجتماع","example_base":"قدم الوفد ورقة عمل مفصلة"},{"entry_id":"urf_lex_0007_kharitat_tariq","lemma_ar":"خارطة طريق","surface_forms_base":["خارطة طريق","خريطة طريق","خارطة الطريق","خريطة الطريق"],"domain":"POLITICS_DIPLOMACY","literal_origin_ar":"الرسم الجغرافي للطرق البرية","conventional_sense_ar":"خطة تنفيذية مرحلية متفق عليها","example_base":"أقرت الأطراف خارطة طريق للتنفيذ"},{"entry_id":"urf_lex_0008_hajar_asas","lemma_ar":"حجر الأساس","surface_forms_base":["حجر الأساس","حجر أساس"],"domain":"GENERAL_MSA","literal_origin_ar":"أول حجر يوضع في بناء مادي","conventional_sense_ar":"المرتكز الأول أو البداية التأسيسية لمشروع أو نظام","example_base":"يمثل البحث العلمي حجر الأساس للنهضة"},{"entry_id":"urf_lex_0009_nuqtat_intilaq","lemma_ar":"نقطة انطلاق","surface_forms_base":["نقطة انطلاق","نقطة الانطلاق"],"domain":"GENERAL_MSA","literal_origin_ar":"الموضع الهندسي أو المكاني لبدء السير","conventional_sense_ar":"بداية العمل أو المرجع الأول للمعالجة","example_base":"كانت الاتفاقية نقطة انطلاق للتعاون"},{"entry_id":"urf_lex_0010_nuqtat_tahawul","lemma_ar":"نقطة تحول","surface_forms_base":["نقطة تحول","نقطة التحول"],"domain":"JOURNALISTIC_HISTORICAL","literal_origin_ar":"موضع الانعطاف المكاني","conventional_sense_ar":"حدث فاصل يغير مسار الأمور","example_base":"شكل الاكتشاف نقطة تحول في الصناعة"},{"entry_id":"urf_lex_0011_daw_akhdar","lemma_ar":"الضوء الأخضر","surface_forms_base":["الضوء الأخضر","ضوءا أخضر"],"domain":"POLITICS_MEDIA","literal_origin_ar":"إشارة المرور الضوئية الخضراء","conventional_sense_ar":"الموافقة الرسمية أو الإذن بالمضي في التنفيذ","example_base":"منح المجلس الضوء الأخضر للمشروع"},{"entry_id":"urf_lex_0012_khat_ahmar","lemma_ar":"خط أحمر","surface_forms_base":["خط أحمر","خطا أحمر","الخطوط الحمراء"],"domain":"POLITICS_MEDIA","literal_origin_ar":"الخط المرسوم باللون الأحمر","conventional_sense_ar":"حد صارم لا يسمح بتجاوزه أو المساس به","example_base":"أمن المواطنين خط أحمر لا يقبل المساومة"},{"entry_id":"urf_lex_0013_ghata_qanuni","lemma_ar":"غطاء قانوني","surface_forms_base":["غطاء قانوني","الغطاء القانوني","غطاء شرعي"],"domain":"LAW_POLITICS","literal_origin_ar":"الستر المادي الذي يغطى به الشيء","conventional_sense_ar":"السند أو المسوغ التشريعي الذي يجيز الإجراء","example_base":"يوفر التشريع الجديد غطاء قانونيا للهيئة"},{"entry_id":"urf_lex_0014_mizalla","lemma_ar":"مظلة","surface_forms_base":["تحت مظلة","مظلة"],"domain":"ADMINISTRATIVE_POLITICAL","literal_origin_ar":"ما يستظل به من الشمس والمطر","conventional_sense_ar":"الإطار المؤسسي أو التنظيمي الجامع","example_base":"تعمل اللجان تحت مظلة المنظمة الدولية"},{"entry_id":"urf_lex_0015_qimma","lemma_ar":"قمة","surface_forms_base":["قمة","مؤتمر القمة","القمة"],"domain":"POLITICS_DIPLOMACY","literal_origin_ar":"أعلى الجبل أو الشيء المرتفع","conventional_sense_ar":"اجتماع رسمي على مستوى رؤساء الدول أو الحكومات","example_base":"انطلقت أعمال القمة الاقتصادية صباحا"},{"entry_id":"urf_lex_0016_ala_hamish","lemma_ar":"على هامش","surface_forms_base":["على هامش","بهامش"],"domain":"POLITICS_MEDIA","literal_origin_ar":"حاشية الكتاب أو طرف الورقة","conventional_sense_ar":"بموازاة انعقاد مؤتمر أو حدث رسمي","example_base":"التقى الوزيران على هامش المؤتمر"},{"entry_id":"urf_lex_0017_milaf","lemma_ar":"ملف","surface_forms_base":["ملف","ملفات","الملف"],"domain":"POLITICS_ADMINISTRATION","literal_origin_ar":"الحافظة الورقية التي تجمع فيها المستندات","conventional_sense_ar":"قضية عامة أو موضوع إداري/سياسي قيد المتابعة","example_base":"ناقشت الوزارة ملف الطاقة المتجددة"},{"entry_id":"urf_lex_0018_huzma","lemma_ar":"حزمة","surface_forms_base":["حزمة","حزمة إجراءات","حزم"],"domain":"ECONOMICS_ADMINISTRATION","literal_origin_ar":"ما جمع وربط من الحطب أو الزرع","conventional_sense_ar":"مجموعة متكاملة من القرارات أو الإصلاحات أو البرامج","example_base":"أقرت الحكومة حزمة إصلاحات مالية"},{"entry_id":"urf_lex_0019_shariha","lemma_ar":"شريحة","surface_forms_base":["شريحة","شرائح"],"domain":"SOCIOLOGY_ECONOMICS","literal_origin_ar":"القطعة المرققة المقطوعة من اللحم أو نحوه","conventional_sense_ar":"فئة اجتماعية أو سعرية أو ضريبية محددة","example_base":"يستهدف البرنامج شريحة الشباب"},{"entry_id":"urf_lex_0020_qita","lemma_ar":"قطاع","surface_forms_base":["قطاع","قطاعات","القطاع"],"domain":"ECONOMICS_ADMINISTRATION","literal_origin_ar":"الجزء المقتطع هندسيا أو مكانيا","conventional_sense_ar":"فرع رئيسي من النشاط الاقتصادي أو المؤسسي","example_base":"يشهد القطاع الصناعي توسعا ملحوظا"},{"entry_id":"urf_lex_0021_far","lemma_ar":"فرع","surface_forms_base":["فرع","فروع"],"domain":"GENERAL_MSA","literal_origin_ar":"غصن الشجرة المتشعب عن أصلها","conventional_sense_ar":"قسم تابع لمؤسسة أو مصرف أو علم","example_base":"افتتح المصرف فرعا جديدا في المدينة"},{"entry_id":"urf_lex_0022_shabaka","lemma_ar":"شبكة","surface_forms_base":["شبكة","شبكات","الشبكة"],"domain":"TECHNOLOGY_INFRASTRUCTURE","literal_origin_ar":"خيوط الصيد المتداخلة","conventional_sense_ar":"منظومة مترابطة من الاتصالات أو الحواسيب أو الطرق","example_base":"تطوير شبكة النقل العام والاتصالات"},{"entry_id":"urf_lex_0023_qanat_ittisal","lemma_ar":"قناة","surface_forms_base":["قناة","قنوات","قناة اتصال","قنوات التواصل"],"domain":"MEDIA_DIPLOMACY","literal_origin_ar":"المجرى المائي المحفور","conventional_sense_ar":"محطة بث إعلامي أو وسيلة تواصل رسمي","example_base":"فتحت الدولتان قنوات اتصال دبلوماسية"},{"entry_id":"urf_lex_0024_minassa","lemma_ar":"منصة","surface_forms_base":["منصة","منصات","المنصة"],"domain":"TECHNOLOGY_MEDIA","literal_origin_ar":"الموضع المرتفع يجلس عليه الخطيب أو العروس","conventional_sense_ar":"نظام رقمي تفاعلي أو إطار إعلامي","example_base":"أطلقت الجامعة منصة تعليمية إلكترونية"},{"entry_id":"urf_lex_0025_saqf","lemma_ar":"سقف","surface_forms_base":["سقف","سقوف","السقف الزمني"],"domain":"ECONOMICS_POLITICS","literal_origin_ar":"أعلى البيت المقابل للأرض","conventional_sense_ar":"الحد الأعلى المسموح به للأسعار أو المدة أو المطالب","example_base":"حددت اللجنة سقفا زمنيا لإنجاز المهام"},{"entry_id":"urf_lex_0026_tajmid","lemma_ar":"تجميد","surface_forms_base":["تجميد","جمد","جمدت","مجمدة"],"domain":"LAW_FINANCE","literal_origin_ar":"تحويل السائل إلى صلب بالتبريد","conventional_sense_ar":"إيقاف التصرف في الأصول المالية أو تعليق العمل بقرار","example_base":"قررت المحكمة تجميد الحسابات المصرفية"},{"entry_id":"urf_lex_0027_suyula","lemma_ar":"سيولة","surface_forms_base":["سيولة","السيولة","السيولة النقدية"],"domain":"ECONOMICS_FINANCE","literal_origin_ar":"جريان الماء والمائعات","conventional_sense_ar":"النقد الجاهز أو الأصول السريعة التحول إلى نقد","example_base":"وفر البنك المركزي سيولة إضافية في المصارف"},{"entry_id":"urf_lex_0028_tadakhkhum","lemma_ar":"تضخم","surface_forms_base":["تضخم","التضخم"],"domain":"ECONOMICS_FINANCE","literal_origin_ar":"عظم الحجم الجسدي أو المادي","conventional_sense_ar":"الارتفاع العام المستمر في مستوى الأسعار وانخفاض القوة الشرائية","example_base":"تراجعت معدلات التضخم في الربع الأخير"},{"entry_id":"urf_lex_0029_numuw","lemma_ar":"نمو","surface_forms_base":["نمو","النمو","النمو الاقتصادي"],"domain":"ECONOMICS_FINANCE","literal_origin_ar":"زيادة جسم الكائن الحي أو النبات","conventional_sense_ar":"الزيادة القياسية في الناتج المحلي أو المؤشرات الاقتصادية","example_base":"سجل الاقتصاد نموا بنسبة أربعة بالمئة"},{"entry_id":"urf_lex_0030_rukud","lemma_ar":"ركود","surface_forms_base":["ركود","الركود"],"domain":"ECONOMICS_FINANCE","literal_origin_ar":"سكون الماء أو الريح عن الحركة","conventional_sense_ar":"تباطؤ النشاط الاقتصادي وانكماش التداول التجاري","example_base":"حذر التقرير من دخول الأسواق مرحلة ركود"},{"entry_id":"urf_lex_0031_jadwal_amal","lemma_ar":"جدول الأعمال","surface_forms_base":["جدول الأعمال","جدول أعمال"],"domain":"ADMINISTRATIVE_POLITICAL","literal_origin_ar":"الساقية الصغيرة من الماء ثم القائمة المسطرة","conventional_sense_ar":"قائمة الموضوعات والبنود المقررة للمناقشة في اجتماع رسمي","example_base":"أدرج البند على جدول الأعمال الرسمي"},{"entry_id":"urf_lex_0032_maida_mustadira","lemma_ar":"مائدة مستديرة","surface_forms_base":["مائدة مستديرة","المائدة المستديرة"],"domain":"POLITICS_ACADEMIC","literal_origin_ar":"الخوان المستدير الذي يوضع عليه الطعام","conventional_sense_ar":"حلقة نقاشية أو حوارية متكافئة بين خبراء أو أطراف متعددة","example_base":"عقد المركز مائدة مستديرة لبحث السياسات"},{"entry_id":"urf_lex_0033_warshat_amal","lemma_ar":"ورشة عمل","surface_forms_base":["ورشة عمل","ورش عمل","ورش العمل"],"domain":"ADMINISTRATIVE_ACADEMIC","literal_origin_ar":"مشغل الحرفيين والصناعة اليدوية","conventional_sense_ar":"لقاء تدريبي أو تطبيقي متخصص","example_base":"نظمت الكلية ورشة عمل حول التحقيق النصي"},{"entry_id":"urf_lex_0034_taghdhiya_rajia","lemma_ar":"تغذية راجعة","surface_forms_base":["تغذية راجعة","التغذية الراجعة"],"domain":"EDUCATION_SYSTEMS","literal_origin_ar":"إمداد الجسم بالغذاء","conventional_sense_ar":"المعلومات المرتدة لتقييم الأداء وتصحيح المسار","example_base":"تساعد التغذية الراجعة على تحسين المنهج"},{"entry_id":"urf_lex_0035_shafafiyya","lemma_ar":"شفافية","surface_forms_base":["شفافية","الشفافية"],"domain":"GOVERNANCE_LAW","literal_origin_ar":"نفاذ الضوء عبر الجسم كالزجاج والماء","conventional_sense_ar":"وضوح الإجراءات الإدارية والمالية وإتاحة المعلومات للمساءلة","example_base":"تلتزم الهيئة بمعايير الشفافية والحوكمة"},{"entry_id":"urf_lex_0036_munakh_istithmari","lemma_ar":"مناخ","surface_forms_base":["مناخ","مناخ الاستثمار","المناخ السياسي"],"domain":"ECONOMICS_POLITICS","literal_origin_ar":"موضع إناخة الإبل ثم حالة الجو الطبيعية","conventional_sense_ar":"مجموع الظروف والأوضاع التنظيمية أو السياسية السائدة","example_base":"تحسين مناخ الاستثمار لتشجيع الشركات"},{"entry_id":"urf_lex_0037_hamla","lemma_ar":"حملة","surface_forms_base":["حملة","حملات","حملة إعلامية","حملة انتخابية"],"domain":"MEDIA_PUBLIC_AFFAIRS","literal_origin_ar":"الهجوم العسكري في المعركة","conventional_sense_ar":"نشاط توعوي أو إعلامي أو انتخابي منظم ومحدد المدة","example_base":"أطلقت وزارة الصحة حملة تطعيم وطنية"},{"entry_id":"urf_lex_0038_taghtiya_ilamiyya","lemma_ar":"تغطية إعلامية","surface_forms_base":["تغطية","تغطية إعلامية","تغطية صحفية"],"domain":"MEDIA_PUBLIC_AFFAIRS","literal_origin_ar":"وضع غطاء مادي فوق الشيء","conventional_sense_ar":"متابعة الحدث ونقل تفاصيله عبر وسائل الإعلام","example_base":"حظي المعرض بتغطية إعلامية واسعة"},{"entry_id":"urf_lex_0039_mawja","lemma_ar":"موجة","surface_forms_base":["موجة حر","موجة برد","موجة غلاء","موجة وبائية","موجات حر"],"domain":"JOURNALISTIC_GENERAL","literal_origin_ar":"ارتفاع الماء واضطرابه في البحر","conventional_sense_ar":"امتداد متتابع لظاهرة مناخية أو سعرية أو وبائية في تراكيب اصطلاحية معيارية","example_base":"تشهد المنطقة موجة حر شديدة هذا الأسبوع"},{"entry_id":"urf_lex_0040_masar","lemma_ar":"مسار","surface_forms_base":["مسار","مسارات","المسار"],"domain":"GENERAL_MSA","literal_origin_ar":"الطريق المادي الذي يسار فيه","conventional_sense_ar":"اتجاه تطوري أو تخصص تعليمي أو خط تفاوضي","example_base":"استؤنفت المباحثات في المسار القانوني"},{"entry_id":"urf_lex_0041_itar","lemma_ar":"إطار","surface_forms_base":["إطار","في إطار","الأطر"],"domain":"GENERAL_MSA","literal_origin_ar":"ما يحيط بالشيء من خشب أو معدن","conventional_sense_ar":"النظام المرجعي أو النطاق التنظيمي العام","example_base":"جاءت الزيارة في إطار تعزيز العلاقات الثنائية"},{"entry_id":"urf_lex_0042_mihwar","lemma_ar":"محور","surface_forms_base":["محور","محاور","المحور"],"domain":"ACADEMIC_EXPOSITORY","literal_origin_ar":"العود الذي تدور عليه البكرة","conventional_sense_ar":"الموضوع الرئيسي الذي يدور حوله البحث أو النقاش","example_base":"يتناول الكتاب ثلاثة محاور أساسية"},{"entry_id":"urf_lex_0043_rakiza","lemma_ar":"ركيزة","surface_forms_base":["ركيزة","ركائز"],"domain":"GENERAL_MSA","literal_origin_ar":"العمود أو القطعة المثبتة في الأرض","conventional_sense_ar":"مقوم أساسي يقوم عليه نظام أو منهج","example_base":"يعد القضاء المستقل ركيزة لدولة القانون"},{"entry_id":"urf_lex_0044_nakla_nawiyya","lemma_ar":"نقلة نوعية","surface_forms_base":["نقلة نوعية","قفزة نوعية"],"domain":"JOURNALISTIC_GENERAL","literal_origin_ar":"الانتقال المكاني أو الوثب الجسدي","conventional_sense_ar":"تحسن جوهري وملموس في مستوى الأداء أو التقنية","example_base":"حققت الخدمات الرقمية نقلة نوعية هذا العام"},{"entry_id":"urf_lex_0045_tawilat_mufawadat","lemma_ar":"طاولة المفاوضات","surface_forms_base":["طاولة المفاوضات","طاولة الحوار"],"domain":"POLITICS_DIPLOMACY","literal_origin_ar":"المنضدة الخشبية التي يجلس حولها المتفاوضون","conventional_sense_ar":"الإطار الدبلوماسي الرسمي للتفاوض المباشر بين الأطراف","example_base":"عاد الوفدان إلى طاولة المفاوضات هذا الأسبوع"},{"entry_id":"urf_lex_0046_masdar","lemma_ar":"مصدر","surface_forms_base":["مصدر","مصادر","مصادر مطلعة","مصدر مسؤول"],"domain":"MEDIA_PUBLIC_AFFAIRS","literal_origin_ar":"موضع الصدور والانصراف عن الماء","conventional_sense_ar":"الجهة أو الشخص الذي تستقى منه الأخبار أو المعلومات الرسمية","example_base":"أفاد مصدر مسؤول بصدور اللائحة التنفيذية"},{"entry_id":"urf_lex_0047_sulta","lemma_ar":"سلطة","surface_forms_base":["سلطة","السلطة التشريعية","السلطة القضائية","السلطة التنفيذية"],"domain":"LAW_POLITICS","literal_origin_ar":"التسلط والقهر الحسي ثم القدرة والنفوذ","conventional_sense_ar":"إحدى هيئات الحكم الدستورية المختصة بالتشريع أو القضاء أو التنفيذ","example_base":"يكفل الدستور استقلال السلطة القضائية"},{"entry_id":"urf_lex_0048_haqiba_wizariyya","lemma_ar":"حقيبة وزارية","surface_forms_base":["حقيبة وزارية","الحقيبة الوزارية","حقائب وزارية"],"domain":"POLITICS_ADMINISTRATION","literal_origin_ar":"الوعاء الجلدي الذي يحمل فيه المسافر أو الموظف أوراقه","conventional_sense_ar":"منصب الوزير واختصاص الوزارة الإداري في الحكومة","example_base":"تولى الوزير الجديد حقيبة وزارية خدمية"},{"entry_id":"urf_lex_0049_ala_said","lemma_ar":"صعيد","surface_forms_base":["على صعيد","على الصعيد","على الصعيد الدولي","على الصعيد المحلي"],"domain":"GENERAL_MSA","literal_origin_ar":"وجه الأرض المرتفع والتراب الطاهر","conventional_sense_ar":"على مستوى معين أو في نطاق محدد من الشؤون","example_base":"تحققت نتائج إيجابية على الصعيد المحلي"},{"entry_id":"urf_lex_0050_watira","lemma_ar":"وتيرة","surface_forms_base":["وتيرة","بوتيرة","الوتيرة"],"domain":"JOURNALISTIC_GENERAL","literal_origin_ar":"وتر القوس أو الطريقة المطردة المتتابعة","conventional_sense_ar":"معدل السرعة والانتظام في سير العمل أو التغير","example_base":"تزداد المشاريع التنموية بوتيرة متسارعة"},{"entry_id":"urf_lex_0051_aliyya","lemma_ar":"آلية","surface_forms_base":["آلية","آليات","الآلية","آلية التنفيذ"],"domain":"ADMINISTRATIVE_ACADEMIC","literal_origin_ar":"مجموعة الأجزاء الميكانيكية في الآلة","conventional_sense_ar":"الطريقة الإجرائية أو النظام التنظيمي المتبع لإنجاز عمل","example_base":"اعتمدت الهيئة آلية التنفيذ الجديدة"},{"entry_id":"urf_lex_0052_binya_tahtiyya","lemma_ar":"بنية تحتية","surface_forms_base":["بنية تحتية","البنية التحتية","بنى تحتية"],"domain":"ECONOMICS_INFRASTRUCTURE","literal_origin_ar":"البناء المادي الواقع تحت سطح المنشأة","conventional_sense_ar":"المرافق والتجهيزات الأساسية اللازمة لعمل الاقتصاد والمجتمع","example_base":"تستثمر الدولة في تحديث البنية التحتية"},{"entry_id":"urf_lex_0053_kutla","lemma_ar":"كتلة","surface_forms_base":["كتلة","كتلة برلمانية","كتلة نقدية","الكتل البرلمانية"],"domain":"POLITICS_ECONOMICS","literal_origin_ar":"القطعة المجتمعة المتماسكة من الطين أو الحديد ونحوه","conventional_sense_ar":"تجمع نيابي منظم أو مجموع النقد المتداول في الاقتصاد","example_base":"قدمت الكتل البرلمانية مقترحات تعديل القانون"},{"entry_id":"urf_lex_0054_tayyar","lemma_ar":"تيار","surface_forms_base":["تيار سياسي","تيار فكري","تيار كهربائي","تيارات سياسية"],"domain":"POLITICS_GENERAL","literal_origin_ar":"شدة جريان الماء في النهر أو البحر","conventional_sense_ar":"اتجاه فكري أو سياسي مشترك أو سريان الشحنات الكهربائية","example_base":"يمثل المؤلف تيارا فكريا معاصرا"},{"entry_id":"urf_lex_0055_janah","lemma_ar":"جناح","surface_forms_base":["جناح سياسي","جناح عسكري","جناح المعرض","أجنحة"],"domain":"POLITICS_GENERAL","literal_origin_ar":"عضو الطيران لدى الطائر","conventional_sense_ar":"قسم متخصص في تنظيم أو مبنى أو معرض","example_base":"زار الجمهور جناح المعرض المخصص للكتب"},{"entry_id":"urf_lex_0056_jabha","lemma_ar":"جبهة","surface_forms_base":["جبهة سياسية","جبهة هوائية","الجبهة الداخلية"],"domain":"POLITICS_GENERAL","literal_origin_ar":"مقدم الرأس فوق الحاجبين","conventional_sense_ar":"تحالف سياسي أو نطاق جوي مناخي أو الوضع الوطني الداخلي","example_base":"تتأثر البلاد بمرور جبهة هوائية باردة"},{"entry_id":"urf_lex_0057_thaghra","lemma_ar":"ثغرة","surface_forms_base":["ثغرة قانونية","ثغرة أمنية","ثغرات أمنية","ثغرات قانونية"],"domain":"LAW_TECHNOLOGY","literal_origin_ar":"الفرجة في الجدار أو الموضع المخوف في الحدود","conventional_sense_ar":"نقص تشريعي أو خلل تقني يتيح النفاذ غير المقصود","example_base":"أصلح الفريق التقني ثغرة أمنية في النظام"},{"entry_id":"urf_lex_0058_bia","lemma_ar":"بيئة","surface_forms_base":["بيئة العمل","البيئة الاستثمارية","البيئة الرقمية","بيئة تشريعية"],"domain":"ECONOMICS_TECHNOLOGY","literal_origin_ar":"المنزل والمقام الحسي الذي يأوي إليه الإنسان","conventional_sense_ar":"الإطار التنظيمي أو المهني أو التقني المحيط بالنشاط","example_base":"تسهم القوانين الحديثة في تطوير البيئة الاستثمارية"},{"entry_id":"urf_lex_0059_sunduq","lemma_ar":"صندوق","surface_forms_base":["صندوق استثماري","صندوق النقد","صندوق التمويل","صناديق استثمارية"],"domain":"ECONOMICS_FINANCE","literal_origin_ar":"الوعاء الخشبي أو المعدني لحفظ المتاع والمال","conventional_sense_ar":"مؤسسة مالية أو وعاء قانوني لإدارة الأصول والتمويل","example_base":"أنشأت الوزارة صندوق التمويل لدعم الباحثين"},{"entry_id":"urf_lex_0060_muashshir","lemma_ar":"مؤشر","surface_forms_base":["مؤشر","مؤشرات","مؤشر اقتصادي","المؤشرات المالية"],"domain":"ECONOMICS_FINANCE","literal_origin_ar":"العقرب المادي الذي يشير إلى التدريج في الآلة","conventional_sense_ar":"مقياس إحصائي رقمي يرصد أداء السوق أو الاقتصاد","example_base":"أظهرت المؤشرات المالية تحسنا في الربع الثالث"},{"entry_id":"urf_lex_0061_akasa","lemma_ar":"عكس","surface_forms_base":["عكس","يعكس","تعكس","عكست","انعكس","ينعكس"],"domain":"ACADEMIC_EXPOSITORY","literal_origin_ar":"ارتداد الضوء أو الصورة عن سطح المرآة","conventional_sense_ar":"الدلالة على أمر معنوي أو إظهاره بوضوح في السياق العلمي والإعلامي","example_base":"يعكس التقرير تحسنا ملحوظا في مستوى الأداء"},{"entry_id":"urf_lex_0062_taslit_aldaw","lemma_ar":"تسليط الضوء","surface_forms_base":["تسليط الضوء","سلط الضوء","يسلط الضوء","تسلط الضوء"],"domain":"ACADEMIC_EXPOSITORY","literal_origin_ar":"توجيه شعاع ضوئي مادي على جسم أو موضع","conventional_sense_ar":"إبراز موضوع أو قضية بالشرح والتحليل والتركيز الإعلامي أو البحثي","example_base":"يسلط البحث الضوء على أسباب تراجع الإنتاج"},{"entry_id":"urf_lex_0192_tasaddara","lemma_ar":"تصدر","surface_forms_base":["تصدر","تصدرت","يتصدر","تتصدر"],"domain":"JOURNALISTIC_GENERAL","literal_origin_ar":"الجلوس في صدر المجلس ومقدمته المكانية","conventional_sense_ar":"احتلال المرتبة الأولى في الأهمية أو الترتيب أو جدول الأعمال","example_base":"تتصدر القضايا الاقتصادية جدول الأعمال"}]};
+
+    // Exact port of projection.py rules for client-side verification & display highlight mapping
+    const INVISIBLE_CHARS = new Set([
+      "\u200b", "\u200c", "\u200d", "\u200e", "\u200f", "\u061c", "\ufeff",
+      "\u202a", "\u202b", "\u202c", "\u202d", "\u202e",
+      "\u2066", "\u2067", "\u2068", "\u2069"
+    ]);
+    const NON_ASCII_SPACES = new Set(["\u00a0", "\u202f", "\u2009"]);
+
+    function isStrippableChar(ch) {
+      if (INVISIBLE_CHARS.has(ch)) return true;
+      const c = ch.charCodeAt(0);
+      if (c >= 0x064b && c <= 0x0652) return true; // excludes 0653..0655
+      if (c >= 0x0656 && c <= 0x0658) return true;
+      if (c === 0x0670 || c === 0x0640) return true;
+      if (c >= 0x06d6 && c <= 0x06e4) return true;
+      if (c >= 0x06e7 && c <= 0x06ed) return true;
+      return false;
+    }
+
+    function sanitizeDisplayTextJS(raw) {
+      let out = "";
+      for (const ch of String(raw ?? "")) {
+        if (INVISIBLE_CHARS.has(ch)) continue;
+        out += NON_ASCII_SPACES.has(ch) ? " " : ch;
+      }
+      return out.normalize("NFC");
+    }
+
+    function projectToBaseJS(textDisplay) {
+      const nfc = String(textDisplay ?? "").normalize("NFC");
+      const base = [];
+      for (let i = 0; i < nfc.length; i++) {
+        const ch = nfc[i];
+        if (isStrippableChar(ch)) continue;
+        if ((ch === "\u0653" || ch === "\u0654" || ch === "\u0655") && base.length > 0) {
+          const comp = (base[base.length - 1] + ch).normalize("NFC");
+          if (comp.length === 1) {
+            base[base.length - 1] = comp;
+            continue;
+          }
+        }
+        base.push(ch === "\u0671" ? "\u0627" : ch);
+      }
+      return base.join("");
+    }
+
+    // Port of projection.py project_span_to_display: maps text_base [start, end) to NFC text_display [dStart, dEnd)
+    function projectSpanToDisplayJS(textDisplay, baseStart, baseEnd) {
+      const nfc = String(textDisplay ?? "").normalize("NFC");
+      const base = [];
+      const clusters = []; // [dispStart, dispEnd] per base char
+      for (let i = 0; i < nfc.length; i++) {
+        const ch = nfc[i];
+        if (isStrippableChar(ch)) {
+          if (clusters.length > 0) clusters[clusters.length - 1][1] = i + 1;
+          continue;
+        }
+        if ((ch === "\u0653" || ch === "\u0654" || ch === "\u0655") && base.length > 0) {
+          const comp = (base[base.length - 1] + ch).normalize("NFC");
+          if (comp.length === 1) {
+            base[base.length - 1] = comp;
+            clusters[clusters.length - 1][1] = i + 1;
+            continue;
+          }
+        }
+        base.push(ch === "\u0671" ? "\u0627" : ch);
+        clusters.push([i, i + 1]);
+      }
+      if (baseStart < 0 || baseEnd > clusters.length || baseStart >= baseEnd) {
+        return null;
+      }
+      return [clusters[baseStart][0], clusters[baseEnd - 1][1]];
+    }
+
+    const KNOWN_FRAME_TYPES = new Set(["TASHBIH", "ISTIARA", "MAJAZ_MURSAL", "MAJAZ_AQLI", "KINAYA"]);
+    const KNOWN_INFERENCE_TIERS = new Set(["QARIBA", "BAIDA_TALWIH"]);
+
+    const AR_LABELS = {
+      // Frame types
+      TASHBIH: "التشبيه",
+      ISTIARA: "الاستعارة",
+      MAJAZ_MURSAL: "المجاز المرسل",
+      MAJAZ_AQLI: "المجاز العقلي",
+      KINAYA: "الكناية",
+      // Registers & Unit kinds
+      CLASSICAL_POETRY: "شعر عربي كلاسيكي",
+      CLASSICAL_PROSE: "نثر عربي كلاسيكي",
+      MSA_LITERARY: "أدب عربي معاصر",
+      MSA_JOURNALISTIC: "إعلام وصحافة فصحى",
+      MSA_EXPOSITORY: "نثر علمي/تقريري فصيح",
+      QURAN_IMLAI_STANDARD: "نص قرآني (رسم إملائي)",
+      HADITH: "حديث نبوي",
+      POETIC_BAYT: "بيت شعري",
+      PROSE_SENTENCE: "جملة نثرية",
+      QURANIC_AYA: "آية قرآنية",
+      // Pools & Licenses
+      COMMERCIAL_CORE: "نواة تجارية نظيفة",
+      SHAREALIKE_ISOLATED: "مشاع إبداعي متشابه معزول",
+      CANONICAL_SHAWAAHID_TRAIN_ONLY: "شواهد بلاغية معيارية (للتدريب)",
+      NATURAL_PREVALENCE_BENCHMARK: "نصوص طبيعية للقياس (Benchmark)",
+      ENRICHED_TRAIN_DIAGNOSTIC: "نصوص مثراة للتشخيص والتدريب",
+      // Granularity
+      WORD: "كلمة كاملة",
+      SUBWORD_PROCLITIC: "سابقة متصلة",
+      SUBWORD_STEM: "جذع الكلمة",
+      SUBWORD_ENCLITIC: "ضمير/لاحقة متصلة",
+      PHRASE: "عبارة / مركب",
+      CLAUSE: "جملة تامة",
+      // Realization
+      SURFACE: "مصرَّح به في النص",
+      ELIDED_CONCEPT: "مقدَّر ذهني / محذوف",
+      COVERT_PRONOUN: "ضمير مستتر",
+      NOT_APPLICABLE: "غير منطبق",
+      // Context & School & Novelty
+      SELF_CONTAINED: "مستقل الدلالة بذاته",
+      CONTEXT_DEPENDENT: "مفتقر إلى السياق الخارجي",
+      JUMHUR_QAZWINI_CANON: "مذهب الجمهور والقزويني",
+      SAKKAKI_REDUCTION: "مذهب السكاكي",
+      ZAMAKHSHARI_TAFSIR: "منهج الزمخشري",
+      PRAGMATIC_MAJAZ_KINAYA_DUALITY: "توجيه تداولي (مجاز/كناية)",
+      CREATIVE_NOVEL: "ابتكار بياني جديد",
+      CONVENTIONAL_ACTIVE: "مألوف حيّ مستعمل",
+      REVIVED_BY_TARSHIH: "مُحْيا بالترشيح",
+      // Tashbih
+      MUFRAD: "تشبيه مفرد",
+      TAMTHILI: "تشبيه تمثيلي",
+      DIMNI: "تشبيه ضمني",
+      MAQLUB: "تشبيه مقلوب",
+      SINGLE: "طرفان مفردان",
+      MALFUF: "تشبيه ملفوف",
+      MAFRUQ: "تشبيه مفروق",
+      TASWIYA: "تشبيه تسوية",
+      JAM: "تشبيه جمع",
+      HARF: "حرف تشبيه",
+      ISM: "اسم تشبيه",
+      FIL: "فعل تشبيه",
+      MUBTADA_KHABAR: "مبتدأ وخبر (أو ما أصلهما ذلك)",
+      IDAFAT_MUSHABBAH_BIHI_ILA_MUSHABBAH: "إضافة المشبه به إلى المشبه",
+      HAL_WA_SAHIBUHA: "حال وصاحبها",
+      MAFUL_MUTLAQ: "مفعول مطلق",
+      MURSAL_MUFASSAL: "مرسل مفصَّل",
+      MURSAL_MUJMAL: "مرسل مجمل",
+      MUAKKAD_MUFASSAL: "مؤكَّد مفصَّل",
+      MUAKKAD_MUJMAL: "مؤكَّد مجمل",
+      BALIGH: "تشبيه بليغ",
+      // Istiara
+      TASRIHIYYA: "استعارة تصريحية",
+      MAKNIYYA: "استعارة مكنية",
+      TAMTHILIYYA: "استعارة تمثيلية",
+      ISM_JAMID_ASLIYYA: "اسم جامد (أصلية)",
+      FIL_TABAIYYA: "فعل (تبعية)",
+      MUSHTAQ_TABAIYYA: "مشتق (تبعية)",
+      HARF_TABAIYYA: "حرف (تبعية)",
+      TARKIB_TAMTHILIYYA: "تركيب تمثيلي",
+      TARSHIH: "ترشيح (ملائم المستعار منه)",
+      TAJRID: "تجريد (ملائم المستعار له)",
+      // Majaz Mursal 'Alaqat
+      SABABIYYA: "السببية",
+      MUSABBABIYYA: "المسبَّبية",
+      JUZIYYA: "الجزئية",
+      KULLIYYA: "الكلية",
+      MAHALLIYYA: "المحلية",
+      HALLIYYA: "الحالية",
+      ITIBAR_MA_KANA: "اعتبار ما كان",
+      ITIBAR_MA_YAKUNU: "اعتبار ما يكون",
+      ALIYYA: "الآلية",
+      MUJAWARA: "المجاورة",
+      // Majaz Aqli 'Alaqat
+      ZAMANIYYA: "الزمانية",
+      MAKANIYYA: "المكانية",
+      MASDARIYYA: "المصدرية",
+      FAILIYYA: "الفاعلية",
+      MAFULIYYA: "المفعولية",
+      // Kinaya
+      SIFA: "كناية عن صفة",
+      MAWSUF: "كناية عن موصوف",
+      NISBA: "كناية عن نسبة",
+      QARIBA: "كناية قريبة",
+      BAIDA_TALWIH: "كناية بعيدة (تلويح)",
+      AFFIRM_ATTRIBUTION: "إثبات النسبة",
+      NEGATE_ATTRIBUTION: "نفي النسبة",
+      // Qarina
+      LAFZIYYA: "قرينة لفظية",
+      TARKIBIYYA_DAKHILIYYA: "قرينة حالية/تركيبية داخلية",
+      SIYAQIYYA_KHARIJIYYA: "قرينة سياقية خارجية",
+      // Relations & Traps
+      COORDINATED_PARALLEL: "توازي عطفي",
+      EXTENDS_MUMTADDA: "امتداد صورة (ممتدة)",
+      SHARED_PIVOT_MURAKKABA: "تركيب متداخل (مركبة)",
+      CONTRASTIVE_MUQABALA: "مقابلة تضادية",
+      TRAP_TAXONOMIC_KAF: "مصيدة: كاف التمثيل الحقيقية",
+      TRAP_EPISTEMIC_KAANNA: "مصيدة: كأنّ للظن والتوقع الحقيقي",
+      TRAP_LITERAL_MITHL_PARITY: "مصيدة: مثل/شبه للمماثلة الحقيقية",
+      TRAP_HAQIQA_URFIYYA_DEAD: "مصيدة: حقيقة عرفية (مجاز ميت)",
+      TRAP_LITERAL_KINAYA_LOOKALIKE: "مصيدة: تعبير حقيقي يشبه الكناية",
+      TRAP_LITERAL_IDAFAT_GENITIVE: "مصيدة: إضافة حقيقية غير تشبيهية",
+      // Review Decisions
+      ACCEPT: "قبول علمي (ACCEPT)",
+      CORRECT: "يحتاج تصحيحاً (CORRECT)",
+      NEEDS_ADJUDICATION: "يحتاج تحكيماً (NEEDS_ADJUDICATION)",
+      INSUFFICIENT_CONTEXT: "سياق غير كافٍ (INSUFFICIENT_CONTEXT)",
+      OUT_OF_SCHEMA: "خارج المخطط (OUT_OF_SCHEMA)"
+    };
+
+    const REVIEW_DECISIONS = [
+      { id: "ACCEPT", label: "✓ قبول علمي (ACCEPT)", activeCls: "bg-emerald-600 text-white border-emerald-600", idleCls: "bg-white text-slate-700 border-slate-300 hover:bg-emerald-50" },
+      { id: "CORRECT", label: "✎ تصحيح مطلوب (CORRECT)", activeCls: "bg-sky-600 text-white border-sky-600", idleCls: "bg-white text-slate-700 border-slate-300 hover:bg-sky-50" },
+      { id: "NEEDS_ADJUDICATION", label: "⚑ يحتاج تحكيماً (ADJUDICATION)", activeCls: "bg-amber-500 text-white border-amber-500", idleCls: "bg-white text-slate-700 border-slate-300 hover:bg-amber-50" },
+      { id: "INSUFFICIENT_CONTEXT", label: "؟ سياق غير كافٍ", activeCls: "bg-purple-600 text-white border-purple-600", idleCls: "bg-white text-slate-700 border-slate-300 hover:bg-purple-50" },
+      { id: "OUT_OF_SCHEMA", label: "⊘ خارج المخطط", activeCls: "bg-rose-600 text-white border-rose-600", idleCls: "bg-white text-slate-700 border-slate-300 hover:bg-rose-50" }
+    ];
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function ar(code, showCode = state.viewMode === "full") {
+      if (code === null || code === undefined || code === "") return "";
+      const label = AR_LABELS[code];
+      if (!label) {
+        return `<span class="text-rose-700 font-mono-code" title="Out-of-schema enum">${escapeHtml(code)} [خارج المخطط]</span>`;
+      }
+      return showCode
+        ? `${escapeHtml(label)} <span class="opacity-65 font-mono-code text-[10px]" dir="ltr">(${escapeHtml(code)})</span>`
+        : escapeHtml(label);
+    }
+
+    const state = {
+      origin: "none",
+      preset: "none",
+      passages: [],
+      annotations: [],
+      sidecars: [],
+      quarantined: [],
+      records: [],
+      selectedIdx: 0,
+      selectedInterpRank: 1,
+      selectedAnalysisRanks: {},
+      viewMode: "full", // "full" | "core"
+      textMode: "base", // "base" | "display" | "ruler"
+      activeHighlight: null,
+      filters: { search: "", frame: "ALL", qa: "ALL" },
+      reviews: {} // recordKey -> { decision: "NONE"|..., note: "", fieldNotes: [{field, note}] }
+    };
+
+    try {
+      const saved = localStorage.getItem("bgrg_v21_reviews_v2");
+      if (saved) state.reviews = JSON.parse(saved);
+    } catch (_) {}
+
+    function saveReviews() {
+      try {
+        localStorage.setItem("bgrg_v21_reviews_v2", JSON.stringify(state.reviews));
+      } catch (_) {}
+    }
+
+    function getLexiconMap() {
+      return new Map(((ACTIVE_LEXICON && ACTIVE_LEXICON.entries) || []).map(e => [e.entry_id, e]));
+    }
+
+    function runRecordQA(passage, ann) {
+      const issues = [];
+      const outOfSchema = [];
+      const lexMap = getLexiconMap();
+
+      if (passage) {
+        const lic = (passage.license_spdx || "").toLowerCase();
+        const prov = (passage.source_provenance || "").toLowerCase();
+        if (lic.includes("nc") || /(^|[^a-z0-9])nc([^a-z0-9]|$)/.test(prov) ||
+            prov.includes("openiti") || prov.includes("aramip") || prov.includes("bayan_")) {
+          issues.push("رخصة أو مصدر محظور تجارياً (NC أو OpenITI أو AraMIP أو Bayan_)");
+        }
+        for (const u of (passage.units || [])) {
+          if (u.text_display !== sanitizeDisplayTextJS(u.text_display)) {
+            issues.push(`Unit ${u.unit_id}: نص العرض غير مطبَّع بصيغة NFC أو يحتوي على محارف خفية/مسافات غير قياسية`);
+          }
+          const expBase = projectToBaseJS(u.text_display);
+          if (u.text_base !== expBase) {
+            issues.push(`Unit ${u.unit_id}: عدم تطابق text_base مع إسقاط project_to_base(text_display)`);
+          }
+          if (u.hemistich_spans) {
+            const { sadr, ajuz } = u.hemistich_spans;
+            if (!(0 <= sadr[0] && sadr[0] < sadr[1] && sadr[1] <= ajuz[0] && ajuz[0] < ajuz[1] && ajuz[1] <= u.text_base.length)) {
+              issues.push(`Unit ${u.unit_id}: حدود الشطرين (الصدر والعجز) غير صالحة`);
+            }
+          }
+        }
+      } else if (ann) {
+        issues.push(`الفقرة '${ann.passage_id}' غير موجودة في passages.jsonl`);
+      }
+
+      if (ann && passage) {
+        const unitMap = new Map((passage.units || []).map(u => [u.unit_id, u]));
+        const targetUnit = unitMap.get(ann.target_unit_id);
+        if (!targetUnit) {
+          issues.push(`الوحدة المستهدفة '${ann.target_unit_id}' غير موجودة في ${passage.passage_id}`);
+        } else {
+          const checkSlice = (s, allowExt = false) => {
+            const u = unitMap.get(s.unit_id);
+            if (!u) {
+              issues.push(`المقطع يشير إلى وحدة غير موجودة '${s.unit_id}'`);
+              return;
+            }
+            if (!allowExt && s.unit_id !== ann.target_unit_id) {
+              issues.push(`مقطع غير تابع للقرينة '${s.text}' يشير إلى وحدة خارجية '${s.unit_id}'`);
+            }
+            const actual = u.text_base.slice(s.start, s.end);
+            if (actual !== s.text) {
+              issues.push(`عدم تطابق المقطع [${s.start}:${s.end}]: المتوقع '${s.text}'، الفعلي '${actual}'`);
+            }
+          };
+
+          const walkSlices = (obj, inQarinaExt = false) => {
+            if (!obj || typeof obj !== "object") return;
+            if (Array.isArray(obj)) {
+              obj.forEach(item => walkSlices(item, inQarinaExt));
+              return;
+            }
+            if ("clue_nature" in obj && Array.isArray(obj.anchor_slices)) {
+              const extOk = obj.clue_nature === "SIYAQIYYA_KHARIJIYYA";
+              obj.anchor_slices.forEach(s => checkSlice(s, extOk));
+              return;
+            }
+            if ("unit_id" in obj && "start" in obj && "end" in obj && "text" in obj) {
+              checkSlice(obj, inQarinaExt);
+              return;
+            }
+            Object.values(obj).forEach(v => walkSlices(v, inQarinaExt));
+          };
+          walkSlices(ann.interpretations);
+          walkSlices(ann.hard_negative_cues);
+
+          for (const it of (ann.interpretations || [])) {
+            for (const loc of (it.loci || [])) {
+              for (const cand of (loc.analyses || [])) {
+                const fr = cand.frame;
+                if (!fr) {
+                  issues.push(`${loc.locus_id}: الإطار البلاغي مفقود (null)`);
+                  continue;
+                }
+                if (!KNOWN_FRAME_TYPES.has(fr.frame_type)) {
+                  outOfSchema.push(`نوع إطار غير معروف خارج المخطط: ${fr.frame_type}`);
+                  issues.push(`${loc.locus_id}: نوع إطار غير معروف خارج المخطط (${fr.frame_type})`);
+                }
+                if (fr.frame_type === "TASHBIH") {
+                  if (!Array.isArray(fr.pairings) || fr.pairings.length === 0) {
+                    issues.push(`${loc.locus_id}: التشبيه يفتقر إلى pairings`);
+                  }
+                }
+                if (fr.frame_type === "ISTIARA") {
+                  if (!fr.qarina || fr.qarina.blocks_literal_meaning !== true) {
+                    issues.push(`${loc.locus_id}: الاستعارة تشترط قرينة مانعة (blocks_literal_meaning == true)`);
+                  }
+                  if (fr.mention_mode === "MAKNIYYA" && (!fr.lazima_takhyiliyya || fr.lazima_takhyiliyya.realization !== "SURFACE")) {
+                    issues.push(`${loc.locus_id}: الاستعارة المكنية تشترط وجود لازمة تخييلية ظاهرة على السطح`);
+                  }
+                  for (const ext of (fr.extensions || [])) {
+                    for (const es of (ext.slices || [])) {
+                      for (const qs of (fr.qarina?.anchor_slices || [])) {
+                        if (es.unit_id === qs.unit_id && es.start < qs.end && qs.start < es.end) {
+                          issues.push(`${loc.locus_id}: مخالفة ضابط القزويني (تداخل ${ext.kind} مع ألفاظ القرينة)`);
+                        }
+                      }
+                    }
+                  }
+                }
+                if (fr.frame_type === "MAJAZ_MURSAL" && fr.qarina?.blocks_literal_meaning !== true) {
+                  issues.push(`${loc.locus_id}: المجاز المرسل يشترط قرينة مانعة (blocks_literal_meaning == true)`);
+                }
+                if (fr.frame_type === "MAJAZ_AQLI") {
+                  if (!fr.qarina || fr.qarina.blocks_literal_meaning !== true) {
+                    issues.push(`${loc.locus_id}: المجاز العقلي يشترط قرينة مانعة (blocks_literal_meaning == true)`);
+                  }
+                  if (!fr.isnad_alaqa) {
+                    issues.push(`${loc.locus_id}: المجاز العقلي يشترط تحديد isnad_alaqa`);
+                  }
+                }
+                if (fr.frame_type === "KINAYA") {
+                  if (fr.inference_tier !== null && fr.inference_tier !== undefined && !KNOWN_INFERENCE_TIERS.has(fr.inference_tier)) {
+                    outOfSchema.push(`مرتبة خفاء غير معروفة: ${fr.inference_tier}`);
+                  }
+                  if (fr.qarina) {
+                    if (fr.qarina.blocks_literal_meaning !== false) {
+                      issues.push(`${loc.locus_id}: الكناية تشترط عدم منع المعنى الأصلي (blocks_literal_meaning == false)`);
+                    }
+                  } else if (loc.context_sufficiency === "CONTEXT_DEPENDENT") {
+                    issues.push(`${loc.locus_id}: الكناية المعتمدة على السياق (CONTEXT_DEPENDENT) تشترط قرينة سياقية خارجية غير فارغة`);
+                  }
+                }
+                if (loc.context_sufficiency === "CONTEXT_DEPENDENT" && fr.qarina) {
+                  if (fr.qarina.clue_nature !== "SIYAQIYYA_KHARIJIYYA") {
+                    issues.push(`${loc.locus_id}: الموضع المعتمد على السياق يشترط قرينة سياقية خارجية (SIYAQIYYA_KHARIJIYYA)`);
+                  }
+                  const hasExtSlice = (fr.qarina.anchor_slices || []).some(s => s.unit_id !== ann.target_unit_id);
+                  if (!hasExtSlice) {
+                    issues.push(`${loc.locus_id}: الموضع المعتمد على السياق يشترط مقطع قرينة واحد على الأقل في وحدة خارجية مجاورة`);
+                  }
+                }
+              }
+            }
+          }
+
+          for (const cue of (ann.hard_negative_cues || [])) {
+            if (cue.trap_type === "TRAP_HAQIQA_URFIYYA_DEAD") {
+              if (!cue.lexicon_entry_id || !lexMap.has(cue.lexicon_entry_id)) {
+                issues.push(`معرّف المعجم غير موجود أو مفقود '${cue.lexicon_entry_id}'`);
+              }
+            }
+          }
+        }
+      }
+      return { issues, outOfSchema };
+    }
+
+    function buildSidecarLookup(sidecars) {
+      const byAnnId = new Map();
+      const byPassageId = new Map();
+      for (const sc of (sidecars || [])) {
+        if (sc.compiled_annotation_id) byAnnId.set(sc.compiled_annotation_id, sc);
+        if (sc.compiled_passage_id) byPassageId.set(sc.compiled_passage_id, sc);
+      }
+      return { byAnnId, byPassageId };
+    }
+
+    function buildUnifiedRecords(passages, annotations, sidecars = [], quarantined = []) {
+      const pMap = new Map(passages.map(p => [p.passage_id, p]));
+      const { byAnnId, byPassageId } = buildSidecarLookup(sidecars);
+      const items = [];
+      const pairedPassages = new Set();
+
+      for (const ann of annotations) {
+        const passage = pMap.get(ann.passage_id) || null;
+        if (passage) pairedPassages.add(passage.passage_id);
+        const primaryLoci = ann.interpretations?.[0]?.loci || [];
+        const frames = [...new Set(primaryLoci.map(l => l.analyses?.[0]?.frame?.frame_type).filter(Boolean))];
+        const qa = runRecordQA(passage, ann);
+        const sidecar = byAnnId.get(ann.annotation_id) || byPassageId.get(ann.passage_id) || null;
+        const hasCues = (ann.hard_negative_cues || []).length > 0;
+        const recordKind = primaryLoci.length > 0
+          ? "FIGURATIVE"
+          : (hasCues ? "NEGATIVE_TRAP" : "NEGATIVE_CLEAN");
+        items.push({
+          key: ann.annotation_id || `${ann.passage_id}__${ann.target_unit_id}`,
+          passage,
+          ann,
+          sidecar,
+          quarantine: null,
+          frames,
+          recordKind,
+          isHardNeg: primaryLoci.length === 0,
+          isUnlabeled: false,
+          isQuarantined: false,
+          issues: qa.issues,
+          outOfSchema: qa.outOfSchema
+        });
+      }
+
+      for (const p of passages) {
+        if (!pairedPassages.has(p.passage_id)) {
+          const qa = runRecordQA(p, null);
+          const sidecar = byPassageId.get(p.passage_id) || null;
+          items.push({
+            key: `psg_only__${p.passage_id}`,
+            passage: p,
+            ann: null,
+            sidecar,
+            quarantine: null,
+            frames: [],
+            recordKind: "UNLABELED",
+            isHardNeg: false,
+            isUnlabeled: true,
+            isQuarantined: false,
+            issues: qa.issues,
+            outOfSchema: qa.outOfSchema
+          });
+        }
+      }
+
+      for (const q of (quarantined || [])) {
+        items.push({
+          key: `quarantine__${q.candidate_id || items.length}`,
+          passage: null,
+          ann: null,
+          sidecar: null,
+          quarantine: q,
+          frames: [],
+          recordKind: "QUARANTINED",
+          isHardNeg: false,
+          isUnlabeled: false,
+          isQuarantined: true,
+          issues: (q.reasons || []).map(r => `محجور من المُصرِّف: ${r}`),
+          outOfSchema: []
+        });
+      }
+      return items;
+    }
+
+    function loadDataset(passages, annotations, presetName, originLabel, sidecars = null, quarantined = null) {
+      state.preset = presetName;
+      state.origin = originLabel || presetName;
+      state.passages = passages || [];
+      state.annotations = annotations || [];
+      if (sidecars !== null) state.sidecars = sidecars;
+      if (quarantined !== null) state.quarantined = quarantined;
+      state.records = buildUnifiedRecords(state.passages, state.annotations, state.sidecars, state.quarantined);
+      state.selectedIdx = 0;
+      state.selectedInterpRank = 1;
+      state.selectedAnalysisRanks = {};
+      state.activeHighlight = null;
+
+      const sel = document.getElementById("presetSelect");
+      if ([...sel.options].some(o => o.value === presetName)) {
+        sel.value = presetName;
+      } else {
+        sel.value = "custom";
+      }
+      const badge = document.getElementById("datasetOriginBadge");
+      badge.textContent = state.origin;
+      renderAll();
+    }
+
+    function getFilteredRecords() {
+      const q = state.filters.search.trim().toLowerCase();
+      return state.records.filter(rec => {
+        if (state.filters.frame === "HARD_NEG" && !rec.isHardNeg) return false;
+        if (state.filters.frame === "UNLABELED" && !rec.isUnlabeled) return false;
+        if (state.filters.frame === "QUARANTINED" && !rec.isQuarantined) return false;
+        if (!["ALL", "HARD_NEG", "UNLABELED", "QUARANTINED"].includes(state.filters.frame) && !rec.frames.includes(state.filters.frame)) return false;
+
+        const revDecision = state.reviews[rec.key]?.decision || "NONE";
+        if (state.filters.qa === "PASS" && rec.issues.length > 0) return false;
+        if (state.filters.qa === "ISSUE" && rec.issues.length === 0) return false;
+        if (["ACCEPT", "CORRECT", "NEEDS_ADJUDICATION", "INSUFFICIENT_CONTEXT", "OUT_OF_SCHEMA"].includes(state.filters.qa) && revDecision !== state.filters.qa) return false;
+
+        if (q) {
+          const hay = [
+            rec.key,
+            rec.passage?.passage_id,
+            rec.passage?.author_id,
+            rec.passage?.doc_work_id,
+            rec.sidecar?.candidate_id,
+            rec.quarantine?.candidate_id,
+            ...(rec.passage?.units || []).map(u => (u.text_base || "") + " " + (u.text_display || "")),
+            ...(rec.quarantine?.original_candidate?.units || []).map(u => u.text || "")
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderStats() {
+      const totalP = state.passages.length;
+      const totalU = state.passages.reduce((a, p) => a + (p.units?.length || 0), 0);
+      const totalA = state.annotations.length;
+      const fig = state.records.filter(r => r.recordKind === "FIGURATIVE").length;
+      const neg = state.records.filter(r => r.isHardNeg).length;
+      const unl = state.records.filter(r => r.isUnlabeled).length;
+      const quar = state.quarantined.length;
+      const totalIssues = state.records.reduce((a, r) => a + r.issues.length, 0);
+      const schemaVersions = [...new Set([...state.passages, ...state.annotations].map(x => x?.schema_version).filter(Boolean))];
+      const compilerVersions = [...new Set([...state.sidecars, ...state.quarantined].map(x => x?.compiler_version).filter(Boolean))];
+      const hasSidecars = state.sidecars.length > 0;
+
+      const frameCounts = {};
+      for (const r of state.records) {
+        for (const loc of (r.ann?.interpretations?.[0]?.loci || [])) {
+          const ft = loc.analyses?.[0]?.frame?.frame_type;
+          if (ft) frameCounts[ft] = (frameCounts[ft] || 0) + 1;
+        }
+      }
+
+      document.getElementById("statsLeft").innerHTML = `
+        <span><strong class="text-white">${totalP}</strong> فقرات (${totalU} وحدات)</span>
+        <span>·</span>
+        <span><strong class="text-white">${totalA}</strong> تحليلات (<span class="text-emerald-300">${fig} مجازي</span> / <span class="text-amber-300">${neg} سلبي 0-مواضع</span>${unl ? ` / <span class="text-slate-300">${unl} غير موسوم</span>` : ""}${quar ? ` / <span class="text-rose-300">${quar} محجور</span>` : ""})</span>
+        <span>·</span>
+        <span class="${totalIssues === 0 ? "text-emerald-300" : "text-rose-300 font-semibold"}">
+          ${totalIssues === 0 ? "البنية: سليمة (0 أخطاء)" : `البنية: ${totalIssues} ملاحظات/أخطاء`}
+        </span>
+        ${schemaVersions.length ? `<span>·</span><span class="font-mono-code text-[11px] text-slate-400">schema: ${escapeHtml(schemaVersions.join(","))}</span>` : ""}
+        ${compilerVersions.length ? `<span>·</span><span class="font-mono-code text-[11px] text-indigo-300">compiler: ${escapeHtml(compilerVersions.join(","))}</span>` : ""}
+        ${(totalP > 0 || totalA > 0) ? `<span>·</span><span class="${hasSidecars ? "text-emerald-300" : "text-amber-300"}">${hasSidecars ? `أدلة جانبية: ${state.sidecars.length}` : "⚠ بدون ملف أدلة جانبي (توثيق غير موثق)"}</span>` : ""}
+      `;
+
+      const frameBadges = Object.entries(frameCounts).map(([k, v]) =>
+        `<span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px]">${ar(k, false)}: <strong class="text-white">${v}</strong></span>`
+      ).join("");
+      document.getElementById("statsRight").innerHTML = frameBadges || `<span class="text-slate-400">لا توجد أطر نشطة</span>`;
+    }
+
+    function renderSidebar() {
+      const filtered = getFilteredRecords();
+      const listEl = document.getElementById("recordList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-4 text-center text-xs text-slate-500">لا توجد سجلات محملة أو مطابقة للبحث.</div>`;
+        return;
+      }
+
+      if (state.selectedIdx >= filtered.length) state.selectedIdx = 0;
+
+      listEl.innerHTML = filtered.map((rec, idx) => {
+        const isSel = idx === state.selectedIdx;
+        const unit = rec.passage?.units?.find(u => u.unit_id === rec.ann?.target_unit_id) || rec.passage?.units?.[0];
+        const previewText = unit?.text_base || rec.quarantine?.original_candidate?.units?.[0]?.text || "(لا يوجد نص فقرة)";
+        const revDecision = state.reviews[rec.key]?.decision || "NONE";
+        const statusDot = rec.isQuarantined
+          ? `<span class="w-2 h-2 rounded-full bg-rose-600 shrink-0" title="Quarantined"></span>`
+          : rec.issues.length > 0
+            ? `<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0" title="Structural Issue"></span>`
+            : revDecision === "ACCEPT"
+              ? `<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="ACCEPT"></span>`
+              : revDecision !== "NONE"
+                ? `<span class="w-2 h-2 rounded-full bg-amber-500 shrink-0" title="${escapeHtml(revDecision)}"></span>`
+                : `<span class="w-2 h-2 rounded-full bg-slate-300 shrink-0" title="Unreviewed"></span>`;
+
+        let pills = "";
+        if (rec.isQuarantined) {
+          pills = `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono-code bg-rose-50 text-rose-800 border border-rose-200">محجور (QUARANTINED)</span>`;
+        } else if (rec.frames.length > 0) {
+          pills = rec.frames.map(f => `<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200">${ar(f, false)}</span>`).join("");
+        } else if (rec.recordKind === "NEGATIVE_TRAP") {
+          pills = `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono-code bg-amber-50 text-amber-700 border border-amber-200">وحدة سلبية بمصيدة (0 مواضع · ${rec.ann.hard_negative_cues?.length || 0})</span>`;
+        } else if (rec.recordKind === "NEGATIVE_CLEAN") {
+          pills = `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono-code bg-amber-50 text-amber-700 border border-amber-200">وحدة سلبية خالصة (0 مواضع)</span>`;
+        } else {
+          pills = `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono-code bg-slate-100 text-slate-600 border border-slate-200">وحدة غير موسومة (UNLABELED)</span>`;
+        }
+
+        if (rec.sidecar) {
+          pills += `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono-code bg-indigo-50 text-indigo-700 border border-indigo-200">موثق جانبياً</span>`;
+        }
+
+        return `
+          <button type="button" data-idx="${idx}" class="rec-item w-full text-right p-3 rounded-xl border transition ${isSel ? "bg-emerald-50/70 border-emerald-500 shadow-xs" : "bg-white border-slate-200 hover:border-slate-300"}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                ${statusDot}
+                <span class="text-xs font-mono-code font-semibold text-slate-800 truncate">${escapeHtml(rec.key)}</span>
+              </div>
+              <span class="text-[10px] text-slate-500 shrink-0">${ar(rec.passage?.text_register || "", false)}</span>
+            </div>
+            <p class="font-arabic text-base text-slate-800 text-right truncate" dir="rtl">${escapeHtml(previewText)}</p>
+            <div class="flex flex-wrap items-center gap-1 mt-1.5">${pills}</div>
+          </button>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".rec-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedIdx = Number(btn.dataset.idx);
+          state.selectedInterpRank = 1;
+          state.activeHighlight = null;
+          renderSidebar();
+          renderDetail();
+        });
+      });
+    }
+
+    // Interval-based highlighter supporting overlapping spans cleanly
+    function renderHighlightedIntervals(text, unitId, mapSpanFn) {
+      if (!state.activeHighlight || !state.activeHighlight.slices?.length) {
+        return escapeHtml(text);
+      }
+      const relevant = state.activeHighlight.slices.filter(s => s.unit_id === unitId);
+      if (relevant.length === 0) return escapeHtml(text);
+
+      const mapped = [];
+      for (const s of relevant) {
+        const span = mapSpanFn(s);
+        if (span && span[0] < span[1]) {
+          mapped.push({ start: span[0], end: span[1], slice: s });
+        }
+      }
+      if (mapped.length === 0) return escapeHtml(text);
+
+      const boundaries = new Set([0, text.length]);
+      for (const m of mapped) {
+        boundaries.add(Math.max(0, Math.min(text.length, m.start)));
+        boundaries.add(Math.max(0, Math.min(text.length, m.end)));
+      }
+      const pts = [...boundaries].sort((a, b) => a - b);
+
+      const baseCls = state.activeHighlight.kind === "qarina"
+        ? "slice-hl-qarina"
+        : state.activeHighlight.kind === "tarshih"
+          ? "slice-hl-tarshih"
+          : state.activeHighlight.kind === "trap"
+            ? "slice-hl-trap"
+            : "slice-hl";
+
+      let out = "";
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i];
+        const b = pts[i + 1];
+        if (a >= b) continue;
+        const active = mapped.filter(m => m.start <= a && m.end >= b);
+        const seg = escapeHtml(text.slice(a, b));
+        if (active.length === 0) {
+          out += seg;
+        } else {
+          const cls = active.length > 1 ? "slice-hl-overlap" : baseCls;
+          const tip = active.map(m => `[${m.slice.start}:${m.slice.end}] ${m.slice.granularity}`).join(" | ");
+          out += `<mark class="${cls}" title="${escapeHtml(tip)}">${seg}</mark>`;
+        }
+      }
+      return out;
+    }
+
+    function highlightTextBase(textBase, unitId) {
+      return renderHighlightedIntervals(textBase, unitId, s => [s.start, s.end]);
+    }
+
+    function highlightTextDisplay(textDisplay, unitId) {
+      return renderHighlightedIntervals(textDisplay, unitId, s => projectSpanToDisplayJS(textDisplay, s.start, s.end));
+    }
+
+    function renderCharRuler(textBase, unitId) {
+      const hlRanges = (state.activeHighlight?.slices || []).filter(s => s.unit_id === unitId);
+      let html = `<div class="flex flex-wrap gap-0.5 p-2 bg-slate-50 rounded-lg border border-slate-200" dir="rtl">`;
+      for (let i = 0; i < textBase.length; i++) {
+        const ch = textBase[i] === " " ? "␣" : escapeHtml(textBase[i]);
+        const isHl = hlRanges.some(r => i >= r.start && i < r.end);
+        html += `<span class="char-cell ${isHl ? "hl" : ""}" title="index ${i}"><span class="font-arabic text-base leading-none">${ch}</span><span class="text-[9px] font-mono-code text-slate-400 mt-1">${i}</span></span>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function renderSliceChips(slices, kind = "default") {
+      if (!slices || slices.length === 0) return `<span class="text-xs text-slate-400 italic">لا يوجد</span>`;
+      const payload = encodeURIComponent(JSON.stringify({ slices, kind }));
+      const chipColor = kind === "qarina"
+        ? "bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100"
+        : kind === "tarshih"
+          ? "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+          : kind === "trap"
+            ? "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100"
+            : "bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100";
+
+      return slices.map(s => `
+        <button type="button" data-hl="${escapeHtml(payload)}" class="hl-trigger inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-xs transition ${chipColor}">
+          <span class="font-arabic text-sm leading-tight" dir="rtl">${escapeHtml(s.text)}</span>
+          ${state.viewMode === "core" ? "" : `<span class="text-[10px] opacity-80">${ar(s.granularity, false)} <span class="font-mono-code" dir="ltr">[${escapeHtml(s.unit_id)} ${escapeHtml(s.start)}:${escapeHtml(s.end)}]</span></span>`}
+        </button>
+      `).join(" ");
+    }
+
+    function hasMechanicalDefault(sidecar, fieldKey) {
+      if (!sidecar || !Array.isArray(sidecar.mechanical_defaults)) return false;
+      return sidecar.mechanical_defaults.some(d => {
+        const s = typeof d === "string" ? d : (d?.field || d?.field_path || JSON.stringify(d));
+        return String(s).includes(fieldKey);
+      });
+    }
+
+    function renderArgRow(label, arg, kind = "default", opts = {}) {
+      const required = Boolean(opts.required);
+      const isMech = Boolean(opts.isMechanicalDefault);
+      const mechBadge = isMech
+        ? `<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-mono-code">افتراضي آلي (Compiler Default)</span>`
+        : "";
+
+      if (arg === null || arg === undefined) {
+        if (required) {
+          return `
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 py-2 border-b border-slate-100 last:border-b-0 items-start bg-rose-50/50 px-2 rounded">
+              <div class="sm:col-span-4 flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-medium text-rose-800">${escapeHtml(label)}</span>
+                <span class="px-1.5 py-0.5 rounded border text-[10px] bg-rose-100 text-rose-800 border-rose-300 font-semibold">مفقود إلزامي (Missing Required)</span>
+              </div>
+              <div class="sm:col-span-8 text-xs text-rose-700">قيمة إلزامية مفقودة أو null في البنية.</div>
+            </div>
+          `;
+        }
+        if (state.viewMode === "core") return "";
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 py-2 border-b border-slate-100 last:border-b-0 items-start">
+            <div class="sm:col-span-4 flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-medium text-slate-600">${escapeHtml(label)}</span>
+              <span class="px-1.5 py-0.5 rounded border text-[10px] bg-slate-100 text-slate-600 border-slate-200">غير محدد (Unspecified / null)</span>
+              ${mechBadge}
+            </div>
+            <div class="sm:col-span-8 text-xs text-slate-400 italic">لم يُصرَّح بقيمة اختيارية</div>
+          </div>
+        `;
+      }
+
+      if (arg.realization === "NOT_APPLICABLE") {
+        if (state.viewMode === "core") return "";
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 py-2 border-b border-slate-100 last:border-b-0 items-start">
+            <div class="sm:col-span-4 flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-medium text-slate-600">${escapeHtml(label)}</span>
+              <span class="px-1.5 py-0.5 rounded border text-[10px] bg-slate-100 text-slate-600 border-slate-200">غير منطبق (NOT_APPLICABLE)</span>
+              ${mechBadge}
+            </div>
+            <div class="sm:col-span-8 text-xs text-slate-400 italic">هذا الركن غير منطبق في هذا النمط البلاغي</div>
+          </div>
+        `;
+      }
+
+      const realBadge = arg.realization === "SURFACE"
+        ? "bg-sky-50 text-sky-700 border-sky-200"
+        : arg.realization === "ELIDED_CONCEPT"
+          ? "bg-purple-50 text-purple-700 border-purple-200"
+          : arg.realization === "COVERT_PRONOUN"
+            ? "bg-amber-50 text-amber-700 border-amber-200"
+            : "bg-rose-100 text-rose-800 border-rose-200";
+
+      let body = "";
+      if (arg.realization === "SURFACE") {
+        body += `<div class="flex flex-wrap gap-1.5">${renderSliceChips(arg.extent_slices, kind)}</div>`;
+        if (state.viewMode === "full") {
+          if (arg.coref_clitic_slices?.length) {
+            body += `<div class="mt-1 text-[11px] text-slate-600 flex flex-wrap items-center gap-1"><span class="font-medium">ضمير عائد:</span> ${renderSliceChips(arg.coref_clitic_slices, kind)}</div>`;
+          }
+          if (arg.nested_locus_id) {
+            body += `<div class="mt-1 text-[11px] font-mono-code text-purple-700">nested_locus_id: ${escapeHtml(arg.nested_locus_id)}</div>`;
+          }
+        }
+      } else if (arg.realization === "ELIDED_CONCEPT") {
+        body += `<p class="font-arabic text-base text-slate-800" dir="rtl">${escapeHtml(arg.concept_gloss_ar || "")}</p>`;
+      } else if (arg.realization === "COVERT_PRONOUN" && arg.governor_slice) {
+        body += `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-slate-500">العامل المسند:</span> ${renderSliceChips([arg.governor_slice], kind)}</div>`;
+      }
+      if (state.viewMode === "full" && arg.category) {
+        body += `<span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono-code text-[10px]">${escapeHtml(arg.category)}</span>`;
+      }
+
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 py-2 border-b border-slate-100 last:border-b-0 items-start">
+          <div class="sm:col-span-4 flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-medium text-slate-700">${escapeHtml(label)}</span>
+            <span class="px-1.5 py-0.5 rounded border text-[10px] ${realBadge}">${ar(arg.realization, false)}</span>
+            ${mechBadge}
+          </div>
+          <div class="sm:col-span-8">${body}</div>
+        </div>
+      `;
+    }
+
+    function renderFrameDetails(frame, loc, sidecar) {
+      if (!frame) {
+        return `<div class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">الإطار البلاغي مفقود (Missing Frame)</div>`;
+      }
+      const ft = frame.frame_type;
+      let html = "";
+
+      if (ft === "TASHBIH") {
+        html += `
+          <div class="flex flex-wrap gap-2 mb-3 text-xs">
+            <span class="px-2 py-0.5 rounded bg-slate-100">النطاق: <strong>${ar(frame.scope)}</strong></span>
+            <span class="px-2 py-0.5 rounded bg-slate-100">البنية: <strong>${ar(frame.pairing_topology || "SINGLE")}</strong></span>
+            ${frame.adat_pos ? `<span class="px-2 py-0.5 rounded bg-slate-100 font-mono-code">نوع الأداة: <strong>${ar(frame.adat_pos)}</strong></span>` : ""}
+          </div>
+          ${renderArgRow("shared_adat (أداة مشتركة)", frame.shared_adat, "default", { required: true, isMechanicalDefault: hasMechanicalDefault(sidecar, "shared_adat") })}
+          ${renderArgRow("shared_wajh (وجه مشترك)", frame.shared_wajh, "default", { required: true, isMechanicalDefault: hasMechanicalDefault(sidecar, "shared_wajh") })}
+          <div class="mt-3 space-y-2.5">
+            ${(frame.pairings || []).map(p => `
+              <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-mono-code font-semibold text-slate-700">${escapeHtml(p.pair_id)}</span>
+                  ${p.baligh_syntax ? `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono-code text-[11px]">بنية البليغ: ${ar(p.baligh_syntax)}</span>` : ""}
+                </div>
+                ${renderArgRow("mushabbah (المشبَّه)", p.mushabbah, "default", { required: true })}
+                ${renderArgRow("mushabbah_bihi (المشبَّه به)", p.mushabbah_bihi, "default", { required: true })}
+                ${renderArgRow("pair_adat (الأداة)", p.pair_adat, "default", { required: false })}
+                ${renderArgRow("pair_wajh (وجه الشبه)", p.pair_wajh, "default", { required: false })}
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (ft === "ISTIARA") {
+        html += `
+          <div class="flex flex-wrap gap-2 mb-3 text-xs">
+            <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono-code">نوع الاستعارة: <strong>${ar(frame.mention_mode)}</strong></span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 font-mono-code">الصرف: <strong>${ar(frame.locus_morphology)}</strong></span>
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${renderArgRow("lafz_mustaar (اللفظ المستعار)", frame.lafz_mustaar, "default", { required: frame.mention_mode !== "MAKNIYYA" })}
+            ${renderArgRow("mustaar_lahu (المستعار له / المشبه)", frame.mustaar_lahu, "default", { required: true })}
+            ${renderArgRow("mustaar_minhu (المستعار منه / المشبه به)", frame.mustaar_minhu, "default", { required: true })}
+            ${renderArgRow("lazima_takhyiliyya (لازمة تخييلية)", frame.lazima_takhyiliyya, "qarina", { required: frame.mention_mode === "MAKNIYYA" })}
+            ${renderArgRow("jami (الجامع)", frame.jami, "default", { required: true, isMechanicalDefault: hasMechanicalDefault(sidecar, "jami") })}
+          </div>
+        `;
+      } else if (ft === "MAJAZ_MURSAL") {
+        html += `
+          <div class="flex flex-wrap gap-2 mb-3 text-xs">
+            <span class="px-2 py-0.5 rounded bg-violet-50 text-violet-800 border border-violet-200 font-mono-code">العلاقة المجازية: <strong>${ar(frame.alaqa)}</strong></span>
+          </div>
+          ${renderArgRow("lafz_majazi (اللفظ المجازي)", frame.lafz_majazi, "default", { required: true })}
+          ${renderArgRow("mana_haqiqi_murad (المعنى الحقيقي المراد)", frame.mana_haqiqi_murad, "default", { required: true })}
+        `;
+      } else if (ft === "MAJAZ_AQLI") {
+        html += `
+          <div class="flex flex-wrap gap-2 mb-3 text-xs">
+            <span class="px-2 py-0.5 rounded bg-violet-50 text-violet-800 border border-violet-200 font-mono-code">علاقة الإسناد: <strong>${ar(frame.isnad_alaqa)}</strong></span>
+          </div>
+          ${renderArgRow("musnad (المسند)", frame.musnad, "default", { required: true })}
+          ${renderArgRow("musnad_ilayhi (المسند إليه المجازي)", frame.musnad_ilayhi, "default", { required: true })}
+          ${renderArgRow("haqiqi_musnad_ilayhi (المسند إليه الحقيقي)", frame.haqiqi_musnad_ilayhi, "default", { required: true })}
+        `;
+      } else if (ft === "KINAYA") {
+        const t = frame.target || {};
+        const tierHtml = frame.inference_tier
+          ? ar(frame.inference_tier)
+          : `<span class="text-slate-500">غير محدد (null)</span>`;
+        html += `
+          <div class="flex flex-wrap gap-2 mb-3 text-xs">
+            <span class="px-2 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200 font-mono-code">المكنى عنه: <strong>${ar(t.target_kind)}</strong></span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 font-mono-code">مرتبة الخفاء: <strong>${tierHtml}</strong></span>
+          </div>
+          ${renderArgRow("makni_bihi_surface (المكنى به)", frame.makni_bihi_surface, "default", { required: true })}
+          ${t.target_kind === "SIFA" ? `
+            <div class="py-2 border-b border-slate-100">
+              <div class="text-xs font-medium text-slate-700 mb-1">implied_sifa_gloss_ar (الصفة المقصودة)</div>
+              <p class="font-arabic text-base text-slate-800" dir="rtl">${escapeHtml(t.implied_sifa_gloss_ar)}</p>
+            </div>
+            ${renderArgRow("mawsuf_bearer (الموصوف)", t.mawsuf_bearer, "default", { required: true })}
+          ` : ""}
+          ${t.target_kind === "MAWSUF" ? `
+            <div class="py-2 border-b border-slate-100">
+              <div class="text-xs font-medium text-slate-700 mb-1">implied_mawsuf_gloss_ar (الموصوف المقصود)</div>
+              <p class="font-arabic text-base text-slate-800" dir="rtl">${escapeHtml(t.implied_mawsuf_gloss_ar)}</p>
+            </div>
+          ` : ""}
+          ${t.target_kind === "NISBA" ? `
+            ${renderArgRow("explicit_sifa (الصفة المصرح بها)", t.explicit_sifa, "default", { required: true })}
+            ${renderArgRow("explicit_locus_container (المحتوى / الحيز)", t.explicit_locus_container, "default", { required: true })}
+            ${renderArgRow("mawsuf_anchor (الموصوف المنسوب إليه)", t.mawsuf_anchor, "default", { required: true })}
+            <div class="py-2 border-b border-slate-100">
+              <div class="text-xs font-medium text-slate-700 mb-1">المعنى الكنائي المراد (${ar(t.polarity || "AFFIRM_ATTRIBUTION", false)})</div>
+              <p class="font-arabic text-base text-slate-800" dir="rtl">${escapeHtml(t.proposition_gloss_ar)}</p>
+            </div>
+          ` : ""}
+        `;
+      } else {
+        html += `<div class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">نوع إطار غير مدعوم في المخطط (Out of Schema): <span class="font-mono-code">${escapeHtml(ft)}</span></div>`;
+      }
+
+      if (frame.qarina) {
+        const q = frame.qarina;
+        if (state.viewMode === "core") {
+          if (q.anchor_slices?.length) {
+            html += `
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 py-2 border-t border-slate-100 items-start">
+                <div class="sm:col-span-4 text-xs font-medium text-rose-800">القرينة</div>
+                <div class="sm:col-span-8 flex flex-wrap gap-1.5">${renderSliceChips(q.anchor_slices, "qarina")}</div>
+              </div>
+            `;
+          }
+        } else {
+          html += `
+            <div class="mt-3 p-3 rounded-lg border ${q.blocks_literal_meaning ? "bg-rose-50/50 border-rose-200" : "bg-cyan-50/50 border-cyan-200"}">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold text-slate-800">القرينة (Qarīna)</span>
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-mono-code">
+                  <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200">${ar(q.clue_nature)}</span>
+                  <span class="px-1.5 py-0.5 rounded ${q.blocks_literal_meaning ? "bg-rose-100 text-rose-800" : "bg-cyan-100 text-cyan-800"}">
+                    ${q.blocks_literal_meaning ? "تمنع إرادة المعنى الحقيقي (مانعة)" : "لا تمنع المعنى الأصلي (غير مانعة)"}
+                  </span>
+                </div>
+              </div>
+              ${q.anchor_slices?.length ? `<div class="flex flex-wrap gap-1.5 mt-1">${renderSliceChips(q.anchor_slices, "qarina")}</div>` : ""}
+              ${q.explanation_ar ? `<p class="font-arabic text-sm text-slate-700 mt-1.5" dir="rtl">${escapeHtml(q.explanation_ar)}</p>` : ""}
+            </div>
+          `;
+        }
+      } else if (ft === "KINAYA") {
+        const ctxDep = loc?.context_sufficiency === "CONTEXT_DEPENDENT";
+        html += `
+          <div class="mt-3 p-2.5 rounded-lg border ${ctxDep ? "bg-rose-50 border-rose-300 text-rose-800" : "bg-slate-50 border-slate-200 text-slate-600"} text-xs">
+            <strong>القرينة (Qarīna):</strong>
+            ${ctxDep
+              ? "مفقودة — الكناية المعتمدة على السياق (CONTEXT_DEPENDENT) تشترط قرينة سياقية خارجية!"
+              : "غير مصرح بها (null — مسموح في الكناية المستقلة بذاتها SELF_CONTAINED)"}
+          </div>
+        `;
+      }
+
+      if (state.viewMode === "full" && frame.extensions?.length) {
+        html += `
+          <div class="mt-3 p-3 rounded-lg border bg-emerald-50/40 border-emerald-200 space-y-2">
+            <div class="text-xs font-semibold text-emerald-900">الامتدادات (ترشيح / تجريد — منفصلة على مذهب القزويني)</div>
+            ${frame.extensions.map(ext => `
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-medium">${ar(ext.kind)}</span>
+                  ${renderSliceChips(ext.slices, "tarshih")}
+                </div>
+                ${ext.gloss_ar ? `<p class="font-arabic text-sm text-slate-700 mt-1" dir="rtl">${escapeHtml(ext.gloss_ar)}</p>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
+    function renderSidecarPanel(sidecar) {
+      if (!sidecar) {
+        return `
+          <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3 text-xs text-amber-900">
+            <strong>توثيق الأدلة:</strong> سجل قديم / بدون ملف أدلة جانبي (<span class="font-mono-code">evidence_sidecars.jsonl</span> غير محمل أو غير مرتبط) — الأدلة على مستوى الحقول غير موثقة آلياً.
+          </div>
+        `;
+      }
+      const refs = sidecar.source_references || [];
+      const fe = sidecar.field_evidence || [];
+      const md = sidecar.mechanical_defaults || [];
+      const warns = sidecar.warnings || [];
+      const unres = sidecar.unresolved_fields || [];
+      return `
+        <section class="bg-white rounded-xl border border-indigo-200 shadow-sm overflow-hidden">
+          <div class="px-4 py-2.5 bg-indigo-50/70 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-xs font-semibold text-indigo-950">ملف الأدلة الجانبي للمُصرِّف (Evidence Sidecar)</h3>
+              <span class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-white border border-indigo-200 text-indigo-800">${escapeHtml(sidecar.candidate_id)}</span>
+              <span class="font-mono-code text-[11px] text-slate-500">${escapeHtml(sidecar.compiler_version || "")}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[11px] font-mono-code bg-emerald-100 text-emerald-800">${escapeHtml(sidecar.outcome || "ACCEPTED")}</span>
+          </div>
+          <div class="p-4 space-y-3 text-xs">
+            ${refs.length ? `
+              <div>
+                <div class="font-semibold text-slate-700 mb-1">المراجع ومواضع المصدر (Source Locators):</div>
+                <ul class="space-y-1">
+                  ${refs.map(r => `<li class="p-2 rounded bg-slate-50 border border-slate-200 font-mono-code text-[11px]">${escapeHtml(JSON.stringify(r))}</li>`).join("")}
+                </ul>
+              </div>
+            ` : ""}
+            ${fe.length ? `
+              <div>
+                <div class="font-semibold text-slate-700 mb-1">أدلة الحقول (Field-Level Evidence):</div>
+                <div class="space-y-1.5">
+                  ${fe.map(ev => `
+                    <div class="p-2 rounded bg-slate-50 border border-slate-200">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-mono-code text-[11px] font-semibold text-indigo-800">${escapeHtml(ev.field_path || ev.field || "")}</span>
+                        ${ev.status ? `<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-mono-code text-[10px]">${escapeHtml(ev.status)}</span>` : ""}
+                      </div>
+                      ${ev.source_locator ? `<div class="font-mono-code text-[10px] text-slate-600 mt-0.5">الموضع: ${escapeHtml(ev.source_locator)}</div>` : ""}
+                      ${ev.evidence_text_ar || ev.quote ? `<div class="font-arabic text-sm text-slate-800 mt-0.5" dir="rtl">${escapeHtml(ev.evidence_text_ar || ev.quote)}</div>` : ""}
+                      ${ev.notes_ar || ev.note ? `<div class="text-slate-600 mt-0.5">${escapeHtml(ev.notes_ar || ev.note)}</div>` : ""}
+                      ${ev.locator ? `<div class="font-mono-code text-[10px] text-slate-500 mt-0.5">${escapeHtml(JSON.stringify(ev.locator))}</div>` : ""}
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+            ${md.length ? `
+              <div class="p-2.5 rounded bg-indigo-50 border border-indigo-200">
+                <strong class="text-indigo-900">قيم افتراضية آلية من المُصرِّف (Mechanical Defaults):</strong>
+                <ul class="mt-1 space-y-1 font-mono-code text-[11px]" dir="ltr">
+                  ${md.map(m => typeof m === "string"
+                    ? `<li>• ${escapeHtml(m)}</li>`
+                    : `<li>• <strong>${escapeHtml(m.field || m.field_path || "")}</strong> = ${escapeHtml(JSON.stringify(m.applied_default ?? m.default_value))}${m.note || m.reason ? ` <span class="text-slate-600">(${escapeHtml(m.note || m.reason)})</span>` : ""}</li>`
+                  ).join("")}
+                </ul>
+              </div>
+            ` : ""}
+            ${warns.length ? `
+              <div class="p-2.5 rounded bg-amber-50 border border-amber-200 text-amber-900">
+                <strong>تحذيرات المُصرِّف (Warnings):</strong>
+                <ul class="mt-1 space-y-0.5">${warns.map(w => `<li>• ${escapeHtml(String(w))}</li>`).join("")}</ul>
+              </div>
+            ` : ""}
+            ${unres.length ? `
+              <div class="p-2.5 rounded bg-rose-50 border border-rose-200 text-rose-800">
+                <strong>حقول غير محسومة (Unresolved Fields):</strong>
+                <span class="font-mono-code text-[11px]">${unres.map(u => escapeHtml(String(u))).join(", ")}</span>
+              </div>
+            ` : ""}
+            ${sidecar.original_candidate ? `
+              <details class="rounded border border-slate-200 bg-slate-50 p-2">
+                <summary class="cursor-pointer font-medium text-slate-700">عرض المرشح الأصلي (Original Candidate JSON)</summary>
+                <pre class="mt-2 text-[11px] font-mono-code overflow-y-auto max-h-[70vh] text-slate-800" dir="ltr">${escapeHtml(JSON.stringify(sidecar.original_candidate, null, 2))}</pre>
+              </details>
+            ` : ""}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderQuarantineDetail(q) {
+      return `
+        <section class="bg-white rounded-xl border border-rose-300 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 bg-rose-50 border-b border-rose-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-xs font-mono-code">QUARANTINED</span>
+              <span class="font-mono-code text-xs font-semibold text-slate-900">${escapeHtml(q.candidate_id)}</span>
+            </div>
+            <span class="font-mono-code text-[11px] text-slate-500">${escapeHtml(q.compiler_version || "")} · ${escapeHtml(q.quarantine_version || "")}</span>
+          </div>
+          <div class="p-4 space-y-3 text-xs">
+            <div class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800">
+              <strong>أسباب الحجر (Quarantine Reasons):</strong>
+              <ul class="mt-1 space-y-1">${(q.reasons || []).map(r => `<li>• ${escapeHtml(r)}</li>`).join("")}</ul>
+            </div>
+            ${q.unresolved_fields?.length ? `
+              <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+                <strong>حقول غير محسومة (Unresolved Fields):</strong>
+                <span class="font-mono-code">${q.unresolved_fields.map(f => escapeHtml(f)).join(", ")}</span>
+              </div>
+            ` : ""}
+            ${q.original_candidate ? `
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <div class="font-semibold text-slate-700 mb-1">بيانات المرشح الأصلي (Original Candidate):</div>
+                <pre class="text-[11px] font-mono-code overflow-y-auto max-h-[70vh] text-slate-800" dir="ltr">${escapeHtml(JSON.stringify(q.original_candidate, null, 2))}</pre>
+              </div>
+            ` : ""}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDetail() {
+      const panel = document.getElementById("detailPanel");
+      const filtered = getFilteredRecords();
+      if (filtered.length === 0) {
+        panel.innerHTML = `
+          <div class="bg-white rounded-xl border border-slate-200 p-8 text-center space-y-2">
+            <div class="text-sm font-semibold text-slate-800">لم تُحمَّل بيانات بعد أو لا توجد نتائج مطابقة</div>
+            <p class="text-xs text-slate-500">اختر مخزوناً من القائمة العلوية (عند التشغيل عبر الخادم المحلي)، أو حمّل ملفات <span class="font-mono-code">passages.jsonl</span> و<span class="font-mono-code">annotations.jsonl</span> عبر الأزرار أو السحب والإفلات.</p>
+          </div>`;
+        return;
+      }
+
+      const rec = filtered[state.selectedIdx] || filtered[0];
+      const p = rec.passage;
+      const ann = rec.ann;
+      const rev = state.reviews[rec.key] || { decision: "NONE", note: "", fieldNotes: [] };
+      const fieldNotes = Array.isArray(rev.fieldNotes) ? rev.fieldNotes : [];
+
+      let html = "";
+
+      // QA Banner + Structured Reviewer Decision Controls
+      html += `
+        <div class="bg-white rounded-xl border ${rec.issues.length ? "border-rose-300" : "border-slate-200"} shadow-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium ${rec.issues.length === 0 ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+                ${rec.issues.length === 0 ? "✓ صالح بنيوياً (لا يغني عن التحكيم العلمي)" : `✗ ${rec.issues.length} ملاحظات/أخطاء بنيوية`}
+              </span>
+              <span class="text-xs font-mono-code text-slate-500">${escapeHtml(rec.key)}</span>
+            </div>
+            <button type="button" id="btnClearHl" class="px-2.5 py-1 rounded-lg text-xs border border-slate-200 text-slate-600 hover:bg-slate-100 ${state.activeHighlight ? "" : "opacity-40"}">
+              إزالة التظليل
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${REVIEW_DECISIONS.map(d => `
+              <button type="button" data-decision="${escapeHtml(d.id)}" class="decision-btn px-2.5 py-1 rounded-lg text-xs font-medium border transition ${rev.decision === d.id ? d.activeCls : d.idleCls}">
+                ${escapeHtml(d.label)}
+              </button>
+            `).join("")}
+          </div>
+
+          ${rec.issues.length ? `
+            <ul class="space-y-1 text-xs text-rose-700 bg-rose-50 p-2.5 rounded-lg border border-rose-200">
+              ${rec.issues.map(iss => `<li>• ${escapeHtml(iss)}</li>`).join("")}
+            </ul>
+          ` : ""}
+
+          <div class="space-y-2">
+            <input id="reviewNoteInput" type="text" value="${escapeHtml(rev.note || "")}" placeholder="ملاحظة المراجع العامة حول هذا السجل (تُحفظ محلياً دون تعديل ملفات المدونة)..." class="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-200 focus:ring-2 focus:outline-none" />
+            <div class="flex flex-wrap gap-2 items-center">
+              <input id="fieldNotePathInput" type="text" placeholder="مسار الحقل (مثل: frame.qarina أو frame.alaqa)" class="text-xs font-mono-code px-2.5 py-1.5 rounded-lg border border-slate-200 w-full sm:col-span-4" style="max-width: 15rem;" />
+              <input id="fieldNoteTextInput" type="text" placeholder="ملاحظة خاصة بهذا الحقل..." class="flex-1 text-xs px-2.5 py-1.5 rounded-lg border border-slate-200" />
+              <button id="addFieldNoteBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-white hover:bg-slate-700">إضافة ملاحظة حقل</button>
+            </div>
+            ${fieldNotes.length ? `
+              <div class="space-y-1">
+                ${fieldNotes.map((fn, idx) => `
+                  <div class="flex items-center justify-between gap-2 text-xs bg-slate-50 border border-slate-200 rounded px-2.5 py-1">
+                    <div><span class="font-mono-code font-semibold text-indigo-700">${escapeHtml(fn.field)}</span>: <span>${escapeHtml(fn.note)}</span></div>
+                    <button type="button" data-fnidx="${idx}" class="rm-field-note text-rose-600 font-mono-code text-[11px]">حذف</button>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+
+      // Quarantined View
+      if (rec.isQuarantined && rec.quarantine) {
+        html += renderQuarantineDetail(rec.quarantine);
+        panel.innerHTML = html;
+        attachDetailListeners(rec);
+        return;
+      }
+
+      // Compiler Sidecar / Legacy Provenance Banner
+      html += renderSidecarPanel(rec.sidecar);
+
+      // Layer 1: Passage Card
+      if (p) {
+        html += `
+          <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">الطبقة الأولى · الفقرة النصية</h2>
+                  <span class="font-mono-code text-xs font-semibold text-slate-900">${escapeHtml(p.passage_id)}</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px]">${ar(p.license_tier, false)} · <span class="font-mono-code" dir="ltr">${escapeHtml(p.license_spdx)}</span></span>
+                </div>
+                ${state.viewMode === "full" ? `
+                <div class="text-[11px] text-slate-500 mt-0.5 flex flex-wrap gap-x-3">
+                  <span>المصدر: <strong class="text-slate-700">${escapeHtml(p.doc_work_id)}</strong></span>
+                  ${p.author_id ? `<span>المؤلف: <strong class="text-slate-700">${escapeHtml(p.author_id)}</strong></span>` : ""}
+                  <span>المسار: <strong class="text-slate-700">${ar(p.stream_pool, false)}</strong></span>
+                  <span>التوثيق: <strong class="text-slate-700">${escapeHtml(p.source_provenance)}</strong></span>
+                </div>` : ""}
+              </div>
+              <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs">
+                <button type="button" data-mode="base" class="mode-btn px-2.5 py-1 rounded-md ${state.textMode === "base" ? "bg-slate-900 text-white" : "text-slate-600"}">النص الأساس (text_base)</button>
+                <button type="button" data-mode="display" class="mode-btn px-2.5 py-1 rounded-md ${state.textMode === "display" ? "bg-slate-900 text-white" : "text-slate-600"}">النص المشكول (text_display)</button>
+                <button type="button" data-mode="ruler" class="mode-btn px-2.5 py-1 rounded-md ${state.textMode === "ruler" ? "bg-slate-900 text-white" : "text-slate-600"}">مسطرة الفهارس</button>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-3">
+              ${p.maqam_note_ar ? `<div class="text-xs bg-amber-50/70 border border-amber-200 rounded-lg px-3 py-2 text-amber-900 font-arabic" dir="rtl"><strong>المقام:</strong> ${escapeHtml(p.maqam_note_ar)}</div>` : ""}
+              ${(p.units || []).map(u => {
+                const isTarget = ann && u.unit_id === ann.target_unit_id;
+                const hasExtHl = state.activeHighlight?.slices?.some(s => s.unit_id === u.unit_id && (!ann || u.unit_id !== ann.target_unit_id));
+                return `
+                  <div class="p-3 rounded-xl border ${isTarget ? "border-emerald-300 bg-emerald-50/20" : hasExtHl ? "border-rose-300 bg-rose-50/20" : "border-slate-200 bg-slate-50/40"}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono-code text-xs font-semibold text-slate-800">${escapeHtml(u.unit_id)}</span>
+                        <span class="text-[11px] text-slate-500">${ar(u.unit_kind, false)}</span>
+                        ${isTarget ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">الوحدة المستهدفة</span>` : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">وحدة سياقية مجاورة</span>`}
+                        ${hasExtHl ? `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-semibold">قرينة خارجية</span>` : ""}
+                      </div>
+                      ${u.hemistich_spans ? `
+                        <span class="text-[11px] font-mono-code text-slate-500">
+                          الصدر [${escapeHtml(u.hemistich_spans.sadr[0])}:${escapeHtml(u.hemistich_spans.sadr[1])}] · العجز [${escapeHtml(u.hemistich_spans.ajuz[0])}:${escapeHtml(u.hemistich_spans.ajuz[1])}]
+                        </span>
+                      ` : ""}
+                    </div>
+                    ${state.textMode === "ruler"
+                      ? renderCharRuler(u.text_base, u.unit_id)
+                      : state.textMode === "display"
+                        ? `<p class="font-arabic text-2xl text-slate-900 text-right" dir="rtl">${highlightTextDisplay(u.text_display, u.unit_id)}</p>`
+                        : `<p class="font-arabic text-2xl text-slate-900 text-right" dir="rtl">${highlightTextBase(u.text_base, u.unit_id)}</p>`
+                    }
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      // Layer 2: Annotation Card (or Unlabeled Notice)
+      if (!ann) {
+        html += `
+          <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 text-xs text-slate-700">
+            <strong>وحدة غير موسومة (Unlabeled / Passage Only):</strong> لا يوجد سجل تحليل بياني مرتبط بهذه الفقرة؛ لا تُعدّ هذه الفقرة مثالاً سلبياً حتى يتم وسمها صراحةً.
+          </section>
+        `;
+      } else {
+        const interps = ann.interpretations || [];
+        const activeInterp = interps.find(it => it.interpretation_rank === state.selectedInterpRank) || interps[0];
+        const loci = activeInterp?.loci || [];
+        const cues = ann.hard_negative_cues || [];
+
+        html += `
+          <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">الطبقة الثانية · التحليل البياني</h2>
+                <span class="font-mono-code text-xs font-semibold text-slate-900">${escapeHtml(ann.annotation_id)}</span>
+                <span class="text-xs font-mono-code text-slate-500">→ ${escapeHtml(ann.passage_id)} / ${escapeHtml(ann.target_unit_id)}</span>
+                ${interps.length > 1 ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-semibold">متعدد التوجيهات (${interps.length})</span>` : ""}
+              </div>
+              ${interps.length > 1 ? `
+                <div class="flex items-center gap-1">
+                  ${interps.map(it => `
+                    <button type="button" data-irank="${escapeHtml(it.interpretation_rank)}" class="interp-tab px-2.5 py-1 rounded-md text-xs font-medium border ${it.interpretation_rank === activeInterp.interpretation_rank ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-200"}">
+                      توجيه #${escapeHtml(it.interpretation_rank)}
+                    </button>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="p-4 space-y-4">
+              ${activeInterp?.interpretation_note_ar ? `
+                <div class="p-3 rounded-lg bg-indigo-50/70 border border-indigo-200 text-indigo-950 font-arabic text-sm" dir="rtl">
+                  ${escapeHtml(activeInterp.interpretation_note_ar)}
+                </div>
+              ` : ""}
+
+              ${activeInterp?.inter_locus_relations?.length ? `
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-semibold text-slate-600">العلاقات بين المواضع:</span>
+                  ${activeInterp.inter_locus_relations.map(rel => `
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 font-mono-code text-[11px]">
+                      ${escapeHtml(rel.source_locus_id)} ──<strong>${ar(rel.relation)}</strong>──▶ ${escapeHtml(rel.target_locus_id)}
+                    </span>
+                  `).join("")}
+                </div>
+              ` : ""}
+
+              ${loci.length === 0 ? `
+                <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 text-xs text-amber-900">
+                  <strong>وحدة سلبية موسومة (0 مواضع بيانية نشطة)</strong> — ${cues.length > 0 ? "تحمل قرائن مصائد سلبية (Hard Negative Cues) مراجَعة أدناه." : "وحدة حقيقية خالصة بدون مواضع بيانية."}
+                </div>
+              ` : loci.map(loc => {
+                const analyses = loc.analyses || [];
+                const selRank = state.selectedAnalysisRanks[loc.locus_id] || 1;
+                const cand = analyses.find(a => a.rank === selRank) || analyses[0];
+                return `
+                  <div class="rounded-xl border border-slate-200 overflow-hidden">
+                    <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono-code text-xs font-bold text-slate-800">${escapeHtml(loc.locus_id)}</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-semibold">${ar(cand?.frame?.frame_type || "")}</span>
+                        <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px]">${ar(loc.context_sufficiency)}</span>
+                        ${analyses.length > 1 ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-semibold">تحليلات بديلة / محل خلاف (${analyses.length})</span>` : ""}
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        ${analyses.length > 1 ? analyses.map(a => `
+                          <button type="button" data-loc="${escapeHtml(loc.locus_id)}" data-arank="${escapeHtml(a.rank)}" class="cand-tab px-2 py-0.5 rounded text-[11px] font-mono-code border ${a.rank === cand.rank ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-200"}">
+                            تحليل #${escapeHtml(a.rank)}
+                          </button>
+                        `).join("") : ""}
+                      </div>
+                    </div>
+                    <div class="p-4 space-y-3">
+                      ${state.viewMode === "full" ? `
+                      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="font-medium text-slate-700">مقاطع الموضع:</span>
+                          ${renderSliceChips(loc.locus_slices)}
+                        </div>
+                        <div class="text-[11px]">
+                          ${ar(cand?.school_basis || "", false)} · ${ar(cand?.novelty_tier || "", false)}
+                        </div>
+                      </div>` : ""}
+                      ${renderFrameDetails(cand?.frame, loc, rec.sidecar)}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+
+              ${cues.length > 0 ? `
+                <div class="rounded-xl border border-amber-200 bg-amber-50/30 p-4 space-y-2.5">
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-900">المصائد والعوائق السلبية (${cues.length})</h3>
+                  ${cues.map(c => {
+                    const lex = c.lexicon_entry_id ? getLexiconMap().get(c.lexicon_entry_id) : null;
+                    return `
+                      <div class="p-3 rounded-lg bg-white border border-amber-200 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-semibold">${ar(c.trap_type)}</span>
+                          ${c.lexicon_entry_id ? `<span class="font-mono-code text-[11px] text-slate-600">${escapeHtml(c.lexicon_entry_id)}</span>` : ""}
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">${renderSliceChips(c.slices, "trap")}</div>
+                        ${c.reason_ar ? `<p class="font-arabic text-sm text-slate-700" dir="rtl">${escapeHtml(c.reason_ar)}</p>` : ""}
+                        ${lex ? `
+                          <div class="mt-1.5 pt-1.5 border-t border-slate-100 text-xs text-slate-600 flex flex-wrap justify-between gap-2">
+                            <span class="font-arabic" dir="rtl"><strong>الأصل الحسي:</strong> ${escapeHtml(lex.literal_origin_ar)} → <strong>المعنى العرفي:</strong> ${escapeHtml(lex.conventional_sense_ar)}</span>
+                            <span class="font-mono-code text-[10px] text-slate-400">${escapeHtml(lex.domain)}</span>
+                          </div>
+                        ` : ""}
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </section>
+        `;
+      }
+
+      panel.innerHTML = html;
+      attachDetailListeners(rec);
+    }
+
+    function attachDetailListeners(rec) {
+      const panel = document.getElementById("detailPanel");
+      panel.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.textMode = btn.dataset.mode;
+          renderDetail();
+        });
+      });
+
+      panel.querySelectorAll(".hl-trigger").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const data = JSON.parse(decodeURIComponent(btn.dataset.hl));
+          state.activeHighlight = data;
+          renderDetail();
+        });
+      });
+
+      panel.querySelectorAll(".interp-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedInterpRank = Number(btn.dataset.irank);
+          renderDetail();
+        });
+      });
+
+      panel.querySelectorAll(".cand-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedAnalysisRanks[btn.dataset.loc] = Number(btn.dataset.arank);
+          renderDetail();
+        });
+      });
+
+      document.getElementById("btnClearHl")?.addEventListener("click", () => {
+        state.activeHighlight = null;
+        renderDetail();
+      });
+
+      panel.querySelectorAll(".decision-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const dec = btn.dataset.decision;
+          const cur = state.reviews[rec.key] || { decision: "NONE", note: "", fieldNotes: [] };
+          cur.decision = cur.decision === dec ? "NONE" : dec;
+          state.reviews[rec.key] = cur;
+          saveReviews();
+          renderSidebar();
+          renderDetail();
+        });
+      });
+
+      document.getElementById("reviewNoteInput")?.addEventListener("input", (e) => {
+        const cur = state.reviews[rec.key] || { decision: "NONE", note: "", fieldNotes: [] };
+        cur.note = e.target.value;
+        state.reviews[rec.key] = cur;
+        saveReviews();
+      });
+
+      document.getElementById("addFieldNoteBtn")?.addEventListener("click", () => {
+        const fp = document.getElementById("fieldNotePathInput").value.trim();
+        const ft = document.getElementById("fieldNoteTextInput").value.trim();
+        if (!fp || !ft) return;
+        const cur = state.reviews[rec.key] || { decision: "NONE", note: "", fieldNotes: [] };
+        if (!Array.isArray(cur.fieldNotes)) cur.fieldNotes = [];
+        cur.fieldNotes.push({ field: fp, note: ft });
+        state.reviews[rec.key] = cur;
+        saveReviews();
+        renderDetail();
+      });
+
+      panel.querySelectorAll(".rm-field-note").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.fnidx);
+          const cur = state.reviews[rec.key];
+          if (cur && Array.isArray(cur.fieldNotes)) {
+            cur.fieldNotes.splice(idx, 1);
+            saveReviews();
+            renderDetail();
+          }
+        });
+      });
+    }
+
+    function renderAll() {
+      renderStats();
+      renderSidebar();
+      renderDetail();
+    }
+
+    function parseJsonlText(text) {
+      return text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map((line, i) => {
+        try {
+          return JSON.parse(line);
+        } catch (err) {
+          throw new Error(`Line ${i + 1}: ${err.message}`);
+        }
+      });
+    }
+
+    function handleFileUpload(file, kind) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const rows = parseJsonlText(reader.result);
+          if (kind === "passages") {
+            loadDataset(rows, state.preset === "custom" ? state.annotations : [], "custom", `ملف محلي: ${file.name}`);
+          } else if (kind === "annotations") {
+            loadDataset(state.passages, rows, "custom", `ملف محلي: ${file.name}`);
+          } else if (kind === "sidecars") {
+            loadDataset(state.passages, state.annotations, "custom", state.origin === "none" ? `أدلة جانبية: ${file.name}` : state.origin, rows, state.quarantined);
+          } else if (kind === "quarantined") {
+            loadDataset(state.passages, state.annotations, "custom", state.origin === "none" ? `محجور: ${file.name}` : state.origin, state.sidecars, rows);
+          }
+        } catch (err) {
+          showPasteError(`Failed to parse ${file.name}: ${err.message}`);
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function showPasteError(msg) {
+      const el = document.getElementById("pasteError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      document.getElementById("pasteModal").classList.remove("hidden");
+      document.getElementById("pasteModal").classList.add("flex");
+    }
+
+    function exportReviewDecisions() {
+      const lines = [];
+      for (const rec of state.records) {
+        const rev = state.reviews[rec.key];
+        if (!rev || (rev.decision === "NONE" && !rev.note && !(rev.fieldNotes && rev.fieldNotes.length))) {
+          continue;
+        }
+        lines.push(JSON.stringify({
+          review_version: "bayan-review-decision/v1",
+          dataset_origin: state.origin,
+          exported_at: new Date().toISOString(),
+          record_key: rec.key,
+          passage_id: rec.passage?.passage_id || null,
+          annotation_id: rec.ann?.annotation_id || null,
+          candidate_id: rec.sidecar?.candidate_id || rec.quarantine?.candidate_id || null,
+          decision: rev.decision || "NONE",
+          general_note: rev.note || "",
+          field_notes: rev.fieldNotes || [],
+          structural_issues_count: rec.issues.length
+        }));
+      }
+      const blob = new Blob([lines.join("\n") + (lines.length ? "\n" : "")], { type: "application/x-ndjson;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `bayan_review_decisions_${new Date().toISOString().slice(0, 10)}.jsonl`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("exportReviewsBtn").addEventListener("click", exportReviewDecisions);
+
+    document.getElementById("presetSelect").addEventListener("change", async (e) => {
+      const val = e.target.value;
+      if (val === "none" || val === "custom") return;
+      if (val === "cli_custom") {
+        const res = await fetch("/api/custom");
+        if (res.ok) {
+          const data = await res.json();
+          loadDataset(data.passages, data.annotations, "cli_custom", data.origin, data.sidecars || [], data.quarantined || []);
+        }
+        return;
+      }
+      const res = await fetch(`/api/store/${encodeURIComponent(val)}`);
+      if (res.ok) {
+        const data = await res.json();
+        loadDataset(data.passages, data.annotations, val, data.origin, [], []);
+      }
+    });
+
+    document.getElementById("passagesFileInput").addEventListener("change", (e) => {
+      if (e.target.files[0]) handleFileUpload(e.target.files[0], "passages");
+    });
+    document.getElementById("annotationsFileInput").addEventListener("change", (e) => {
+      if (e.target.files[0]) handleFileUpload(e.target.files[0], "annotations");
+    });
+    document.getElementById("sidecarsFileInput").addEventListener("change", (e) => {
+      if (e.target.files[0]) handleFileUpload(e.target.files[0], "sidecars");
+    });
+    document.getElementById("quarantinedFileInput").addEventListener("change", (e) => {
+      if (e.target.files[0]) handleFileUpload(e.target.files[0], "quarantined");
+    });
+
+    const dropZone = document.getElementById("dropZone");
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("border-emerald-500", "bg-emerald-50");
+    });
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.classList.remove("border-emerald-500", "bg-emerald-50");
+    });
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("border-emerald-500", "bg-emerald-50");
+      const files = Array.from(e.dataTransfer.files || []);
+      for (const f of files) {
+        const lower = f.name.toLowerCase();
+        if (lower.includes("sidecar")) handleFileUpload(f, "sidecars");
+        else if (lower.includes("quarantin")) handleFileUpload(f, "quarantined");
+        else if (lower.includes("passage")) handleFileUpload(f, "passages");
+        else if (lower.includes("annotation")) handleFileUpload(f, "annotations");
+        else {
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const rows = parseJsonlText(r.result);
+              const first = rows[0] || {};
+              if (first.sidecar_version) loadDataset(state.passages, state.annotations, "custom", state.origin, rows, state.quarantined);
+              else if (first.quarantine_version) loadDataset(state.passages, state.annotations, "custom", state.origin, state.sidecars, rows);
+              else if (first.units) loadDataset(rows, state.annotations, "custom", `ملف محلي: ${f.name}`);
+              else loadDataset(state.passages, rows, "custom", `ملف محلي: ${f.name}`);
+            } catch (_) {}
+          };
+          r.readAsText(f, "utf-8");
+        }
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.filters.search = e.target.value;
+      state.selectedIdx = 0;
+      renderSidebar();
+      renderDetail();
+    });
+    document.getElementById("frameFilter").addEventListener("change", (e) => {
+      state.filters.frame = e.target.value;
+      state.selectedIdx = 0;
+      renderSidebar();
+      renderDetail();
+    });
+    document.getElementById("qaFilter").addEventListener("change", (e) => {
+      state.filters.qa = e.target.value;
+      state.selectedIdx = 0;
+      renderSidebar();
+      renderDetail();
+    });
+
+    // Paste Modal
+    const pasteModal = document.getElementById("pasteModal");
+    const closePaste = () => {
+      pasteModal.classList.add("hidden");
+      pasteModal.classList.remove("flex");
+      document.getElementById("pasteError").classList.add("hidden");
+    };
+    document.getElementById("openPasteBtn").addEventListener("click", () => {
+      pasteModal.classList.remove("hidden");
+      pasteModal.classList.add("flex");
+    });
+    document.getElementById("closePasteModal").addEventListener("click", closePaste);
+    document.getElementById("cancelPasteBtn").addEventListener("click", closePaste);
+    document.getElementById("applyPasteBtn").addEventListener("click", () => {
+      const pText = document.getElementById("pastePassages").value.trim();
+      const aText = document.getElementById("pasteAnnotations").value.trim();
+      const sText = document.getElementById("pasteSidecars").value.trim();
+      const qText = document.getElementById("pasteQuarantined").value.trim();
+      try {
+        const nextP = pText ? parseJsonlText(pText) : state.passages;
+        const nextA = aText ? parseJsonlText(aText) : (pText ? [] : state.annotations);
+        const nextS = sText ? parseJsonlText(sText) : state.sidecars;
+        const nextQ = qText ? parseJsonlText(qText) : state.quarantined;
+        loadDataset(nextP, nextA, "custom", "لصق يدوي (JSONL)", nextS, nextQ);
+        closePaste();
+      } catch (err) {
+        showPasteError(err.message);
+      }
+    });
+
+    // Lexicon Modal
+    const lexModal = document.getElementById("lexiconModal");
+    const renderLexiconList = (query = "") => {
+      const q = query.trim().toLowerCase();
+      const entries = ((ACTIVE_LEXICON && ACTIVE_LEXICON.entries) || []).filter(e => {
+        if (!q) return true;
+        return (e.entry_id + " " + e.lemma_ar + " " + (e.surface_forms_base || []).join(" ") + " " + e.domain).toLowerCase().includes(q);
+      });
+      document.getElementById("lexiconBody").innerHTML = entries.map(e => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-arabic text-lg font-bold text-slate-900" dir="rtl">${escapeHtml(e.lemma_ar)}</span>
+              <span class="font-mono-code text-xs text-slate-500">${escapeHtml(e.entry_id)}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono-code text-[10px] text-slate-600">${escapeHtml(e.domain)}</span>
+          </div>
+          <p class="text-xs text-slate-700 font-arabic" dir="rtl"><strong>الأصل:</strong> ${escapeHtml(e.literal_origin_ar)} · <strong>المعنى العرفي:</strong> ${escapeHtml(e.conventional_sense_ar)}</p>
+          <p class="text-xs text-slate-500 font-arabic" dir="rtl"><strong>مثال:</strong> ${escapeHtml(e.example_base || "")}</p>
+        </div>
+      `).join("");
+    };
+    document.getElementById("openLexiconBtn").addEventListener("click", () => {
+      renderLexiconList("");
+      lexModal.classList.remove("hidden");
+      lexModal.classList.add("flex");
+    });
+    document.getElementById("closeLexiconModal").addEventListener("click", () => {
+      lexModal.classList.add("hidden");
+      lexModal.classList.remove("flex");
+    });
+    document.getElementById("lexSearchInput").addEventListener("input", (e) => renderLexiconList(e.target.value));
+
+    // View Mode Toggle
+    const setViewMode = (mode) => {
+      state.viewMode = mode;
+      const fullBtn = document.getElementById("viewModeFullBtn");
+      const coreBtn = document.getElementById("viewModeCoreBtn");
+      if (mode === "full") {
+        fullBtn.className = "px-2.5 py-1 rounded-md bg-emerald-600 text-white font-medium transition";
+        coreBtn.className = "px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition";
+      } else {
+        coreBtn.className = "px-2.5 py-1 rounded-md bg-emerald-600 text-white font-medium transition";
+        fullBtn.className = "px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition";
+      }
+      renderAll();
+    };
+    document.getElementById("viewModeFullBtn").addEventListener("click", () => setViewMode("full"));
+    document.getElementById("viewModeCoreBtn").addEventListener("click", () => setViewMode("core"));
+
+    async function boot() {
+      document.getElementById("lexCountBadge").textContent = String(((ACTIVE_LEXICON && ACTIVE_LEXICON.entries) || []).length);
+      renderAll();
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const lexRes = await fetch("/api/lexicon");
+          if (lexRes.ok) {
+            ACTIVE_LEXICON = await lexRes.json();
+            document.getElementById("lexCountBadge").textContent = String((ACTIVE_LEXICON.entries || []).length);
+          }
+          const cfgRes = await fetch("/api/config");
+          if (cfgRes.ok) {
+            const cfg = await cfgRes.json();
+            const sel = document.getElementById("presetSelect");
+            if (cfg.has_custom) {
+              const opt = document.createElement("option");
+              opt.value = "cli_custom";
+              opt.textContent = "مخرجات المُصرِّف / ملفات CLI";
+              sel.appendChild(opt);
+            }
+            for (const st of (cfg.stores || [])) {
+              const opt = document.createElement("option");
+              opt.value = st.name;
+              opt.textContent = `مخزون المستودع: ${st.name} (${st.passage_count} فقرة / ${st.annotation_count} تحليل)`;
+              sel.appendChild(opt);
+            }
+            if (cfg.has_custom) {
+              const cRes = await fetch("/api/custom");
+              if (cRes.ok) {
+                const data = await cRes.json();
+                loadDataset(data.passages, data.annotations, "cli_custom", data.origin, data.sidecars || [], data.quarantined || []);
+                return;
+              }
+            }
+            if (cfg.default_store) {
+              const sRes = await fetch(`/api/store/${encodeURIComponent(cfg.default_store)}`);
+              if (sRes.ok) {
+                const data = await sRes.json();
+                loadDataset(data.passages, data.annotations, cfg.default_store, data.origin, [], []);
+              }
+            }
+          }
+        } catch (_) {
+          // Fallback to manual local file mode
+        }
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
