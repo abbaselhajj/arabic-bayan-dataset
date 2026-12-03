@@ -52,7 +52,7 @@ def test_dry_run_on_committed_stores_is_deterministic_and_non_mutating(tmp_path)
     assert summary1["mapped_annotations"] == 104
     assert summary1["distinct_proposed_payload_ids"] == 225
     assert summary1["expected_raw_annotated_overlap_count"] == 25
-    assert summary1["conflicting_old_ids_count"] == 20
+    assert summary1["conflicting_old_ids_count"] == 0
 
     rows = [json.loads(ln) for ln in out1.read_text(encoding="utf-8").splitlines() if ln.strip()]
     assert len(rows) == 250
@@ -72,12 +72,11 @@ def test_dry_run_on_committed_stores_is_deterministic_and_non_mutating(tmp_path)
             assert orig_a["original_target"] == f"{r['original_passage_id']}/{orig_a['target_unit_id']}"
             assert prop_a["proposed_target"] == f"{r['proposed_passage_id']}/{prop_a['target_unit_id']}"
 
-    # Verify colliding old IDs are explicitly flagged and NOT collapsed
+    # Post-migration: zero conflicting old IDs remain
     colliding_rows = [
         r for r in rows if "CONFLICTING_OLD_ID_DIFFERENT_PAYLOAD" in r["collision_and_overlap_flags"]
     ]
-    assert {r["original_passage_id"] for r in colliding_rows} == set(summary1["conflicting_old_ids"])
-    assert len(colliding_rows) == 47  # 7 in 3 stores (wild+b3+raw)=21 + 13 in 2 stores (wild+raw)=26
+    assert colliding_rows == []
 
     # Verify expected raw <-> gold_batch_03 overlap is explicitly flagged
     overlap_rows = [
