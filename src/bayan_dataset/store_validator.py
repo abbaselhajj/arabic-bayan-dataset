@@ -29,6 +29,7 @@ from bayan_dataset.schema import (
     PassageRecord,
     PassageUnit,
     QarinaSpec,
+    RhetoricalLocus,
     UnitAnnotationRecord,
 )
 
@@ -177,11 +178,17 @@ def validate_annotation_against_passage(
             f"target_unit_id '{ann.target_unit_id}' not found in passage '{passage.passage_id}'"
         )
 
+    is_v22_exp = ann.schema_version == "2.2.0-exp"
+
     def verify_slices(obj, allow_external_units: bool = False):
         if isinstance(obj, QarinaSpec):
             ext_ok = obj.clue_nature == "SIYAQIYYA_KHARIJIYYA"
             for s in obj.anchor_slices:
                 verify_single_slice(s, allow_external_units=ext_ok)
+        elif isinstance(obj, RhetoricalLocus):
+            loc_ext_ok = is_v22_exp and obj.context_sufficiency == "CONTEXT_DEPENDENT"
+            for fname in obj.__class__.model_fields:
+                verify_slices(getattr(obj, fname), allow_external_units=loc_ext_ok)
         elif isinstance(obj, BaseSlice):
             verify_single_slice(obj, allow_external_units=allow_external_units)
         elif isinstance(obj, BaseModel):

@@ -99,10 +99,13 @@ class PassageUnit(BaseModel):
         return self
 
 
+SchemaVersion = Literal["2.1.0", "2.2.0-exp"]
+
+
 class PassageRecord(BaseModel):
     """Layer 1 normalized text passage (`passages.jsonl`)."""
 
-    schema_version: Literal["2.1.0"] = "2.1.0"
+    schema_version: SchemaVersion = "2.1.0"
     passage_id: str
     doc_work_id: str
     author_id: Optional[str] = None
@@ -273,8 +276,17 @@ def _not_applicable_arg() -> RhetoricalArgument:
     return RhetoricalArgument(realization="NOT_APPLICABLE")
 
 
+QarinaClueNature = Literal[
+    "LAFZIYYA",
+    "TARKIBIYYA_DAKHILIYYA",
+    "SIYAQIYYA_KHARIJIYYA",
+    "HALIYYA_MAQAMIYYA",
+    "URFIYYA_SHARIYYA",
+]
+
+
 class QarinaSpec(BaseModel):
-    clue_nature: Literal["LAFZIYYA", "TARKIBIYYA_DAKHILIYYA", "SIYAQIYYA_KHARIJIYYA"]
+    clue_nature: QarinaClueNature
     blocks_literal_meaning: bool
     anchor_slices: List[BaseSlice] = Field(default_factory=list)
     explanation_ar: Optional[str] = None
@@ -286,6 +298,11 @@ class QarinaSpec(BaseModel):
             and not self.anchor_slices
         ):
             raise ValueError(f"{self.clue_nature} requires non-empty anchor_slices")
+        if self.clue_nature in ("HALIYYA_MAQAMIYYA", "URFIYYA_SHARIYYA"):
+            if not self.explanation_ar or not self.explanation_ar.strip():
+                raise ValueError(
+                    f"{self.clue_nature} requires non-empty explanation_ar"
+                )
         for a, b in zip(self.anchor_slices, self.anchor_slices[1:]):
             if a.unit_id == b.unit_id and a.end > b.start:
                 raise ValueError(
@@ -604,6 +621,7 @@ class KinayaNisbaTarget(BaseModel):
     explicit_sifa: RhetoricalArgument
     explicit_locus_container: RhetoricalArgument
     mawsuf_anchor: RhetoricalArgument
+    relational_predicate: Optional[RhetoricalArgument] = None
     polarity: Literal["AFFIRM_ATTRIBUTION", "NEGATE_ATTRIBUTION"] = "AFFIRM_ATTRIBUTION"
     proposition_gloss_ar: str
 
@@ -659,9 +677,18 @@ class CandidateAnalysis(BaseModel):
     frame: AnyFrame
 
 
+ContextDependencyKind = Literal[
+    "CROSS_UNIT_COTEXT",
+    "EXTERNAL_OMITTED_COTEXT",
+    "MAQAMI_SITUATIONAL",
+    "SHARI_URFI_EXTRA_TEXTUAL",
+]
+
+
 class RhetoricalLocus(BaseModel):
     locus_id: str
     context_sufficiency: Literal["SELF_CONTAINED", "CONTEXT_DEPENDENT"]
+    context_dependency_kind: Optional[ContextDependencyKind] = None
     single_sentence_fallback: Optional[
         Literal["SAME_AS_PRIMARY", "LITERAL_DEFAULT_INSUFFICIENT_QARINA"]
     ] = None
@@ -809,7 +836,7 @@ class HardNegativeCue(BaseModel):
 class UnitAnnotationRecord(BaseModel):
     """Layer 2 standoff rhetorical annotation (`annotations.jsonl`)."""
 
-    schema_version: Literal["2.1.0"] = "2.1.0"
+    schema_version: SchemaVersion = "2.1.0"
     annotation_id: str
     passage_id: str
     target_unit_id: str
@@ -833,19 +860,89 @@ class UnitAnnotationRecord(BaseModel):
                         "Multi-interpretation records require interpretation_note_ar on each reading"
                     )
 
+        def _collect_non_qarina_slices(obj) -> List[BaseSlice]:
+            if isinstance(obj, QarinaSpec):
+                return []
+            if isinstance(obj, BaseSlice):
+                return [obj]
+            if isinstance(obj, BaseModel):
+                out: List[BaseSlice] = []
+                for fname in obj.__class__.model_fields:
+                    out.extend(_collect_non_qarina_slices(getattr(obj, fname)))
+                return out
+            if isinstance(obj, list):
+                out = []
+                for item in obj:
+                    out.extend(_collect_non_qarina_slices(item))
+                return out
+            return []
+
+        is_v22_exp = self.schema_version == "2.2.0-exp"
+
         for it in self.interpretations:
             for loc in it.loci:
+                if not is_v22_exp and loc.context_dependency_kind is not None:
+                    raise ValueError(
+                        "context_dependency_kind requires schema_version == '2.2.0-exp'"
+                    )
+                if not any(s.unit_id == self.target_unit_id for s in loc.locus_slices):
+                    raise ValueError(
+                        f"Locus '{loc.locus_id}' must include at least one locus_slice in target_unit_id '{self.target_unit_id}'"
+                    )
+                non_q_slices = _collect_non_qarina_slices(loc)
+                has_external_non_q = any(
+                    s.unit_id != self.target_unit_id for s in non_q_slices
+                )
+                if loc.context_sufficiency == "SELF_CONTAINED" and has_external_non_q:
+                    raise ValueError(
+                        f"SELF_CONTAINED locus '{loc.locus_id}' cannot reference slices outside target_unit_id '{self.target_unit_id}'!"
+                    )
+                if not is_v22_exp and has_external_non_q:
+                    raise ValueError(
+                        f"BGRG v2.1-Core locus '{loc.locus_id}' cannot reference non-qarina slices outside target_unit_id '{self.target_unit_id}'"
+                    )
+
                 for cand in loc.analyses:
                     q = getattr(cand.frame, "qarina", None)
+                    if (
+                        not is_v22_exp
+                        and isinstance(cand.frame, KinayaFrame)
+                        and isinstance(cand.frame.target, KinayaNisbaTarget)
+                        and cand.frame.target.relational_predicate is not None
+                    ):
+                        raise ValueError(
+                            "KinayaNisbaTarget.relational_predicate requires schema_version == '2.2.0-exp'"
+                        )
+                    if not is_v22_exp and q is not None and q.clue_nature in (
+                        "HALIYYA_MAQAMIYYA",
+                        "URFIYYA_SHARIYYA",
+                    ):
+                        raise ValueError(
+                            f"qarina.clue_nature='{q.clue_nature}' requires schema_version == '2.2.0-exp'"
+                        )
+
                     if loc.context_sufficiency == "CONTEXT_DEPENDENT":
                         if isinstance(cand.frame, KinayaFrame) and q is None:
-                            raise ValueError(
-                                f"CONTEXT_DEPENDENT locus '{loc.locus_id}' with KinayaFrame requires qarina.clue_nature == 'SIYAQIYYA_KHARIJIYYA'"
+                            if not (is_v22_exp and (loc.context_dependency_kind is not None or has_external_non_q)):
+                                raise ValueError(
+                                    f"CONTEXT_DEPENDENT locus '{loc.locus_id}' with KinayaFrame requires qarina.clue_nature == 'SIYAQIYYA_KHARIJIYYA'"
+                                )
+                        if q is not None:
+                            allowed_ext = (
+                                ("SIYAQIYYA_KHARIJIYYA", "HALIYYA_MAQAMIYYA", "URFIYYA_SHARIYYA")
+                                if is_v22_exp
+                                else ("SIYAQIYYA_KHARIJIYYA",)
                             )
-                        if q is not None and q.clue_nature != "SIYAQIYYA_KHARIJIYYA":
-                            raise ValueError(
-                                f"CONTEXT_DEPENDENT locus '{loc.locus_id}' requires qarina.clue_nature == 'SIYAQIYYA_KHARIJIYYA', got '{q.clue_nature}'"
-                            )
+                            if q.clue_nature not in allowed_ext:
+                                raise ValueError(
+                                    f"CONTEXT_DEPENDENT locus '{loc.locus_id}' requires qarina.clue_nature == 'SIYAQIYYA_KHARIJIYYA', got '{q.clue_nature}'"
+                                )
+                        if isinstance(cand.frame, TashbihFrame) and is_v22_exp:
+                            if not (has_external_non_q or loc.context_dependency_kind is not None):
+                                raise ValueError(
+                                    f"CONTEXT_DEPENDENT TashbihFrame in '{loc.locus_id}' requires external-unit slices or context_dependency_kind"
+                                )
+
                     if q is not None and q.clue_nature == "SIYAQIYYA_KHARIJIYYA":
                         if loc.context_sufficiency != "CONTEXT_DEPENDENT":
                             raise ValueError(
@@ -856,6 +953,11 @@ class UnitAnnotationRecord(BaseModel):
                         ):
                             raise ValueError(
                                 f"SIYAQIYYA_KHARIJIYYA on target_unit '{self.target_unit_id}' must anchor at least one slice in a neighboring passage unit!"
+                            )
+                    if q is not None and q.clue_nature in ("HALIYYA_MAQAMIYYA", "URFIYYA_SHARIYYA"):
+                        if loc.context_sufficiency != "CONTEXT_DEPENDENT":
+                            raise ValueError(
+                                f"{q.clue_nature} requires context_sufficiency == 'CONTEXT_DEPENDENT'"
                             )
                     if loc.context_sufficiency == "SELF_CONTAINED" and q is not None:
                         if any(
