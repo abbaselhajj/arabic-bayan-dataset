@@ -1025,6 +1025,8 @@ def build_experimental_exports(
     per_candidate_meta: Dict[str, Dict[str, Any]],
     test_approved_cids: Set[str],
     out_dir: Path,
+    *,
+    isolate_holdout_from_cv: bool = False,
 ) -> Dict[str, Any]:
     """Generate 5 schema-exact internal research exports + split, CV & distribution reports."""
     exports_dir = out_dir / "exports"
@@ -1451,6 +1453,7 @@ def build_experimental_exports(
         for lg in leakage_info["leakage_groups"]
         if not lg["reserved_from_independent_eval"]
         and "SCHOLARLY_TEXTBOOK_REFERENCE" not in lg["source_origin_classes"]
+        and (not isolate_holdout_from_cv or split_assignments.get(lg["leakage_group_id"]) != "test_provisional")
         and any(c in compiled_cids for c in lg["candidate_ids"])
     ]
     n_folds = 5 if len(eligible_natural_groups) >= 5 else 0
@@ -1478,12 +1481,35 @@ def build_experimental_exports(
                     "candidate_ids": cids_in_fold,
                 }
             )
+    holdout_lgs = {lg_id for lg_id, sp in split_assignments.items() if sp == "test_provisional"}
+    reserved_lgs = {lg["leakage_group_id"] for lg in leakage_info["leakage_groups"] if lg["reserved_from_independent_eval"]}
+    train_lgs = {lg_id for lg_id, sp in split_assignments.items() if sp == "train"}
+    dev_lgs = {lg_id for lg_id, sp in split_assignments.items() if sp == "dev"}
+    cv_all_lgs = {lg_id for f in cv_folds for lg_id in f["leakage_group_ids"]}
     grouped_cv_manifest = {
         "feasible": n_folds == 5,
         "num_folds": n_folds,
         "eligible_leakage_groups": len(eligible_natural_groups),
         "eligible_records": sum(f["record_count"] for f in cv_folds),
-        "exclusion_policy": "Excludes SCHOLARLY_TEXTBOOK_REFERENCE and any leakage group overlapping BAYAN-011D independent evaluation or calibration/historical stores.",
+        "frozen_holdout_isolated": isolate_holdout_from_cv,
+        "frozen_holdout_policy": (
+            "No test_provisional holdout record or reserved independent evaluation leakage group may enter training, tuning, feature fitting, lexicon construction, or CV training."
+            if isolate_holdout_from_cv
+            else "Legacy v0.1 CV view."
+        ),
+        "leakage_group_intersections": {
+            "train_vs_dev": len(train_lgs & dev_lgs),
+            "train_vs_test_provisional": len(train_lgs & holdout_lgs),
+            "dev_vs_test_provisional": len(dev_lgs & holdout_lgs),
+            "cv_vs_test_provisional": len(cv_all_lgs & holdout_lgs),
+            "cv_vs_reserved_independent_eval": len(cv_all_lgs & reserved_lgs),
+            "pairwise_cv_fold_intersections": sum(
+                len(set(cv_folds[i]["leakage_group_ids"]) & set(cv_folds[j]["leakage_group_ids"]))
+                for i in range(len(cv_folds))
+                for j in range(i + 1, len(cv_folds))
+            ),
+        },
+        "exclusion_policy": "Excludes SCHOLARLY_TEXTBOOK_REFERENCE, test_provisional holdout (when isolated), and any leakage group overlapping independent evaluation or calibration/historical stores.",
         "provisional_disclaimer": "Provisional internal research CV folds over AI-reviewed candidates; not an untouched human gold-standard test set.",
         "folds": cv_folds,
     }
@@ -2042,6 +2068,10 @@ def run_incremental_consolidation(
     repo_root: Optional[Path] = None,
     reference_files: Optional[Dict[str, Path]] = None,
     mechanical_repairs: Optional[List[Dict[str, Any]]] = None,
+    replacements: Optional[List[Dict[str, Any]]] = None,
+    new_candidate_records: Optional[List[Tuple[str, List[Dict[str, Any]]]]] = None,
+    isolate_holdout_from_cv: bool = True,
+    extra_snapshot_files: Optional[List[Tuple[str, Path]]] = None,
     build_reviewer_snapshot: bool = True,
 ) -> Dict[str, Any]:
     """Incremental deterministic consolidation over a prior consolidated archive."""
@@ -2054,10 +2084,34 @@ def run_incremental_consolidation(
     consolidated = copy.deepcopy(base_prim)
     revision_ledger = copy.deepcopy(base_rev)
 
+    # Apply adjudicated/replacement records first while preserving old records in revision_ledger
+    if replacements:
+        idx_by_cid = {r["candidate_id"]: i for i, r in enumerate(consolidated)}
+        for rep in replacements:
+            cid = rep["candidate_id"]
+            if cid not in idx_by_cid:
+                raise ConsolidationValidationError(f"Replacement target '{cid}' not found")
+            i = idx_by_cid[cid]
+            old_rec = copy.deepcopy(consolidated[i])
+            new_rec = copy.deepcopy(rep["repaired_record"])
+            consolidated[i] = new_rec
+            revision_ledger.append({
+                "candidate_id": cid,
+                "revision_kind": rep.get("revision_kind", "ADJUDICATED_REPLACEMENT"),
+                "reason": rep.get("reason", "Adjudicated replacement"),
+                "old_record": old_rec,
+                "new_record": new_rec,
+            })
+
     seen_cids: Dict[str, Dict[str, Any]] = {r["candidate_id"]: r for r in consolidated}
     batch_counts: Dict[str, int] = {}
-    for batch_label, batch_path in new_candidate_batches:
-        recs = load_jsonl(batch_path)
+    batches_to_add: List[Tuple[str, List[Dict[str, Any]]]] = [
+        (lbl, load_jsonl(pth)) for lbl, pth in new_candidate_batches
+    ]
+    if new_candidate_records:
+        batches_to_add.extend(new_candidate_records)
+
+    for batch_label, recs in batches_to_add:
         batch_counts[batch_label] = len(recs)
         for rec in recs:
             cid = rec["candidate_id"]
@@ -2112,6 +2166,7 @@ def run_incremental_consolidation(
         comp_info["per_candidate_meta"],
         comp_info["test_approved_cids"],
         out_dir,
+        isolate_holdout_from_cv=isolate_holdout_from_cv,
     )
 
     end_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -2182,6 +2237,8 @@ def run_incremental_consolidation(
             ("exports/task4_explicit_surface_components.jsonl", out_dir / "exports" / "task4_explicit_surface_components.jsonl"),
             ("exports/task5_implicit_conceptual_components.jsonl", out_dir / "exports" / "task5_implicit_conceptual_components.jsonl"),
         ]
+        if extra_snapshot_files:
+            extra_files.extend(extra_snapshot_files)
         reviewer_val = package_reviewer_snapshot(
             consolidated,
             indep_eval,
