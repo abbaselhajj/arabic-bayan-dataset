@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contract_id": "bayan-future-production-quality-gates/v1",
+  "version": "1.0.0",
+  "schema_architecture": "BGRG v2.1-Core (frozen; no unapproved schema redesign)",
+  "tracks": {
+    "Track_A_Retrospective_Enrichment": {
+      "scope": "Existing 1,684 primary candidates (Waves 001-014 + protected evaluation maintenance)",
+      "defer_task_f_allowed": false
+    },
+    "Track_B_Integrated_Source_Grounded_Production": {
+      "scope": "All newly acquired examples beyond the existing 1,684 corpus",
+      "defer_task_f_or_source_research_allowed": false,
+      "must_enter_canonical_only_after_passing_gates": true
+    }
+  },
+  "mandatory_gates": [
+    {
+      "gate_id": "G01_SOURCE_RIGHTS_AND_PROVENANCE",
+      "stage": "Pre-Annotation",
+      "checks": [
+        "license_tier in {COMMERCIAL_CORE, SHAREALIKE_ISOLATED}",
+        "no OpenITI / CC-BY-NC-SA 4.0 contamination in COMMERCIAL_CORE",
+        "doc_work_id, license_spdx, source_provenance verified before annotation"
+      ],
+      "on_fail": "HOLD_OUT_OF_CANONICAL_TRAINING"
+    },
+    {
+      "gate_id": "G02_UNICODE_AND_TEXT_INTEGRITY",
+      "stage": "Pre-Annotation & Compilation",
+      "checks": [
+        "units[].text_display == unicodedata.normalize('NFC', text_display)",
+        "zero invisible formatting/bidi characters (INVISIBLE_FORMAT_CHARS)",
+        "compute_passage_id invariant across revisions"
+      ],
+      "on_fail": "REJECT_OR_QUARANTINE"
+    },
+    {
+      "gate_id": "G03_NOVELTY_AND_SPLIT_LEAKAGE",
+      "stage": "Pre-Annotation & Consolidation",
+      "checks": [
+        "cross-corpus deduplication via project_to_base against v0.7.1 and v0.8.0-rc1+",
+        "EVALUATION_MAINTENANCE_STREAM and dev/test_provisional leakage groups strictly isolated from train",
+        "NATURAL_PREVALENCE_BENCHMARK never artificially balanced"
+      ],
+      "on_fail": "BLOCK_TRAIN_PROMOTION"
+    },
+    {
+      "gate_id": "G04_MANDATORY_EXAMPLE_SOURCE_RESEARCH",
+      "stage": "Annotation",
+      "contract_ref": "example_level_source_research_contract.json",
+      "checks": [
+        "len(sidecar.search_activity) >= 1",
+        "len(sidecar.evidence_provenance) >= 1",
+        "clear separation of SCHOLARLY_EXPLICIT / SOURCE_SUPPORTED_INTERPRETATION / LEXICAL_SUPPORT / ANNOTATOR_INFERRED / NOT_FOUND"
+      ],
+      "on_fail": "RETURN_TO_ANNOTATOR"
+    },
+    {
+      "gate_id": "G05_BGRG_COMPILER_AND_FRAME_INVARIANTS",
+      "stage": "Deterministic Validation",
+      "validator_ref": "bayan_dataset.compiler.compile_candidates",
+      "checks": [
+        "ReviewedCandidateRecord strict Pydantic v2 validation (extra=forbid)",
+        "all SurfaceSelectors resolve unambiguously via project_to_base",
+        "frame invariants (blocks_literal_meaning, Qazwinian disjointness, DAG cycles, pairing_topology)",
+        "field_evidence paths resolve within candidate bounds",
+        "confirmed_literal_negative=True required for zero-locus non-unresolved candidates"
+      ],
+      "on_fail": "QUARANTINE_DO_NOT_PROMOTE"
+    },
+    {
+      "gate_id": "G06_TASK_F_SIDECAR_AND_ALIGNMENT",
+      "stage": "Deterministic Validation",
+      "schema_ref": "interpretation_sidecar_schema.json",
+      "checks": [
+        "Draft 2020-12 JSON Schema valid (0 errors)",
+        "every locus_interpretations[] has exact (locus_id, analysis_id = '<locus_id>_a<rank>') match in candidate",
+        "bayan_family matches frame.frame_type",
+        "explicit_component_explanations and implicit_component_explanations align 1:1 with SURFACE and ELIDED_CONCEPT frame roles",
+        "non-empty general_meaning_ar, contextual_meaning_ar, literal_vs_figurative_reasoning_ar, overall_rhetorical_interpretation_ar"
+      ],
+      "on_fail": "BLOCK_CANONICAL_INTEGRATION"
+    },
+    {
+      "gate_id": "G07_ARABIC_PROSE_AND_TERMINOLOGY_QA",
+      "stage": "Linguistic Quality Gate",
+      "standard_ref": "ARABIC_RHETORICAL_TERMINOLOGY_STANDARD.md",
+      "checks": [
+        "zero English schema enum identifiers inside natural-language Arabic prose fields",
+        "primary explanation articulates family-specific Arabic rhetorical mechanism (Tashbih, Istiara, Majaz Mursal, Majaz Aqli, Kinaya, or Literal/Non-Bayan)",
+        "no automatic word replacement without contextual review"
+      ],
+      "on_fail": "FLAG_FOR_SPECIALIST_REVIEW"
+    },
+    {
+      "gate_id": "G08_RISK_BASED_REVIEW_AND_ADJUDICATION",
+      "stage": "Governance & Release",
+      "rules": {
+        "100_percent_cross_adjudication_triggers": [
+          "figurative_vs_literal_reversal_vs_source_or_blind_stage1",
+          "rare_families_or_subtypes (MAJAZ_AQLI, MAJAZ_MURSAL, KINAYA_NISBA, TAMTHILI, DIMNI, MAQLUB)",
+          "multi_locus_or_nested_composition",
+          "OUT_OF_SCHEMA_or_QUARANTINED",
+          "terminology_or_component_alignment_flag",
+          "disputed_or_conflicting_scholarly_sources"
+        ],
+        "stratified_audit_sample_triggers": {
+          "applies_to": "unambiguous_standard_controls_passing_G01_to_G07",
+          "minimum_audit_rate": 0.2
+        },
+        "source_claim_skepticism": "Never auto-accept a target as figurative solely because a historical or modern source labels it so; verify linguistic mechanism independently."
+      }
+    },
+    {
+      "gate_id": "G09_CUMULATIVE_VERSIONING_AND_ELIGIBILITY",
+      "stage": "Consolidation",
+      "outputs_required": [
+        "complete_cumulative_dataset_archive_zip",
+        "incremental_revision_delta_zip",
+        "full_corpus_enrichment_and_production_registry_jsonl",
+        "canonical_revision_registry_jsonl",
+        "task_specific_eligibility_manifest_jsonl",
+        "archival_preservation_manifest_json",
+        "updated_structured_and_interpretation_exports",
+        "validation_and_checksum_manifests"
+      ],
+      "frozen_previous_snapshots_immutable": true
+    }
+  ]
+}

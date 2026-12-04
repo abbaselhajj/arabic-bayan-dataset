@@ -1072,6 +1072,10 @@ def stage_enrichment_wave(
         ("docs/task_f/ARABIC_RHETORICAL_TERMINOLOGY_STANDARD.md", repo_root / "docs/task_f/ARABIC_RHETORICAL_TERMINOLOGY_STANDARD.md"),
         ("docs/task_f/COMPREHENSIVE_ANNOTATION_PROTOCOL.md", repo_root / "docs/task_f/COMPREHENSIVE_ANNOTATION_PROTOCOL.md"),
         ("docs/task_f/ADJUDICATION_AND_CONVERSION_APPENDIX.md", repo_root / "docs/task_f/ADJUDICATION_AND_CONVERSION_APPENDIX.md"),
+        ("docs/task_f/INTEGRATED_SOURCE_GROUNDED_PRODUCTION_PROTOCOL.md", repo_root / "docs/task_f/INTEGRATED_SOURCE_GROUNDED_PRODUCTION_PROTOCOL.md"),
+        ("docs/task_f/example_level_source_research_contract.json", repo_root / "docs/task_f/example_level_source_research_contract.json"),
+        ("docs/task_f/future_production_quality_gates.json", repo_root / "docs/task_f/future_production_quality_gates.json"),
+        ("docs/task_f/integrated_production_annotation_prompt.md", repo_root / "docs/task_f/integrated_production_annotation_prompt.md"),
     ]
 
     def _build_blind_zip(zip_name: str, pkg_keys: List[str]) -> Tuple[Path, str]:

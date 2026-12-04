@@ -1,14 +1,19 @@
-# COMPREHENSIVE ANNOTATION PROTOCOL (BAYAN-017G)
+# COMPREHENSIVE ANNOTATION PROTOCOL (BAYAN-017G / BAYAN-017H)
 
-## 1. Integrated Source-First Workflow
-Unlike Wave 001 (retrospective enrichment), all future annotation waves integrate structural BGRG v2.1-Core encoding and Task F Arabic interpretation into a single source-grounded workflow:
+## 1. Two-Track Operational Scope
+- **Track A (Existing 1,684 Corpus — Retrospective Enrichment)**: Applies to the existing `v0.7.1` primary corpus (`Waves 001–014`) to recover Task F interpretations, source research, and precision corrections while preserving `v0.7.1` baselines.
+- **Track B (Future Newly Acquired Examples — Integrated Source-Grounded Production)**: Governed by `INTEGRATED_SOURCE_GROUNDED_PRODUCTION_PROTOCOL.md`, `example_level_source_research_contract.json`, `future_production_quality_gates.json`, and `integrated_production_annotation_prompt.md`. Comprehensive enrichment, example-level source research, and Task F interpretation are executed together during initial production—never deferred to a retrospective pass.
+
+## 2. Integrated Source-First Workflow
+All enrichment and future production waves integrate structural BGRG v2.1-Core encoding and Task F Arabic interpretation into a single source-grounded workflow:
 
 1. **Stage 1 — Blinded Independent Linguistic Analysis**:
-   - Annotator receives `text_display`, `text_base`, verified surrounding context, and non-classifying lexical glosses.
-   - Annotator writes `passage_interpretation` (`general_meaning_ar`, `contextual_meaning_ar`, `difficult_vocabulary`, `relevant_grammatical_structure_ar`, `literal_vs_figurative_reasoning_ar`), identifies all figurative loci, encodes BGRG v2.1-Core frames (`bayan-review-candidate/v1`), and generates `locus_interpretations` (`bayan-source-grounded-interpretation/v1`) using the `ARABIC_RHETORICAL_TERMINOLOGY_STANDARD.md`.
-2. **Stage 2 — Source & Reference Verification**:
-   - Only after locking Stage 1 independent analysis, the annotator consults classical rhetorical works (`جواهر البلاغة`، `الإيضاح`، `دلائل الإعجاز`، `أسرار البلاغة`), tafsirs, and dictionaries (`لسان العرب`، `تاج العروس`).
-   - Record `evidence_provenance` honestly (`SCHOLARLY_EXPLICIT`, `SOURCE_SUPPORTED_INTERPRETATION`, `LEXICAL_SUPPORT`, `ANNOTATOR_INFERRED`, `NOT_FOUND`). Never fabricate scholarly support.
+   - Annotator receives `text_display`, `text_base`, verified surrounding context, and non-classifying lexical glosses (rhetorical labels and classification hints withheld).
+   - Annotator writes `passage_interpretation` (`general_meaning_ar`, `contextual_meaning_ar`, `difficult_vocabulary`, `relevant_grammatical_structure_ar`, `literal_vs_figurative_reasoning_ar`), identifies all figurative loci, encodes BGRG v2.1-Core frames (`bayan-review-candidate/v1`), and generates `locus_interpretations` (`bayan-source-grounded-interpretation/v1`) using `ARABIC_RHETORICAL_TERMINOLOGY_STANDARD.md`.
+2. **Stage 2 — Mandatory Example-Level Source & Reference Research**:
+   - Required for **every** target (not only difficult or disputed examples) per `example_level_source_research_contract.json`.
+   - Consult original works/editions, `شروح الدواوين`, classical rhetorical treatises (`جواهر البلاغة`، `الإيضاح`، `دلائل الإعجاز`، `أسرار البلاغة`), tafsirs, grammatical works, reliable modern studies, and dictionaries (`لسان العرب`، `تاج العروس`، `أساس البلاغة`).
+   - Record every search in `search_activity[]` and `evidence_provenance[]` honestly (`SCHOLARLY_EXPLICIT`, `SOURCE_SUPPORTED_INTERPRETATION`, `LEXICAL_SUPPORT`, `ANNOTATOR_INFERRED`, `NOT_FOUND`). Never fabricate scholarly support or accept a figure uncritically solely because a source labels it figurative.
 3. **Stage 3 — Deterministic Validation & Quality Gates**:
    - Run `bayan_dataset.compiler` (`compile_candidates`), `interpretation_sidecar_schema.json` validator, Arabic prose schema-tag leakage detector, family-specific terminology validator, and candidate-sidecar component alignment validator.
 4. **Stage 4 — Cross-Adjudication**:

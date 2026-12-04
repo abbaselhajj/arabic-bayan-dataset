@@ -17,13 +17,17 @@
   - Clear `source_rights_resolution_queue.jsonl` (11 Hindawi editorial clearance verifications + `enr_w001_043` publisher verification + `enr_w001_097` source witness truncation).
   - Address the 6 genuine schema limitations (`enr_w001_005, 052, 071, 077, 087, 095`) under a separate controlled schema RFC (`v2.2`).
 
-## 3. Permanent Source-First & Comprehensive Methodology
-All waves from Wave 002 onward enforce:
+## 3. Permanent Two-Track Governance (Track A vs Track B)
+- **Track A — Existing Corpus Retrospective Enrichment (`Waves 001–014`)**: Temporary recovery and quality-improvement workflow restricted strictly to the existing **1,684** `v0.7.1` primary candidates (`1,394` ordinary + `290` isolated evaluation maintenance).
+- **Track B — Future Examples Integrated Source-Grounded Production**: Governed by `docs/task_f/INTEGRATED_SOURCE_GROUNDED_PRODUCTION_PROTOCOL.md`, `docs/task_f/example_level_source_research_contract.json`, `docs/task_f/future_production_quality_gates.json`, and `docs/task_f/integrated_production_annotation_prompt.md`. Newly acquired examples MUST complete source research, BGRG v2.1-Core encoding, Task F interpretation, and deterministic validation during initial production—never deferred to a retrospective enrichment wave.
+
+All enrichment and future production waves enforce:
 1. **Strict Stage 1 Blinding**: No historical labels, scholarly chapter headings, or prior adjudications in Stage 1 inputs; rhetorical keywords in provenance strings are redacted until Stage 2.
-2. **Integrated BGRG + Task F Output**: Every record delivers both `bayan-review-candidate/v1` and `bayan-source-grounded-interpretation/v1` with `analysis_id = <locus_id>_a<rank>`.
-3. **Mandatory Arabic Terminology Standard**: Zero English schema identifiers inside Arabic prose; family-specific rhetorical mechanisms (`استعار` vs `شبّه`, `أسند` vs `أطلق`, `كنّى` + اللزوم, literal-negative terminology).
-4. **Deterministic Quality Gates**: Automated validation via `bayan_dataset.compiler`, `interpretation_sidecar_schema.json`, terminology & alignment auditors, and cumulative snapshot regression tests.
-5. **Risk-Based Cross-Adjudication**:
+2. **Mandatory Example-Level Source Research**: Every target has documented searches (`search_activity[]`) and separated evidence tiers (`evidence_provenance[]`) per `example_level_source_research_contract.json`.
+3. **Integrated BGRG + Task F Output**: Every record delivers both `bayan-review-candidate/v1` and `bayan-source-grounded-interpretation/v1` with `analysis_id = <locus_id>_a<rank>`.
+4. **Mandatory Arabic Terminology Standard**: Zero English schema identifiers inside Arabic prose; family-specific rhetorical mechanisms (`استعار` vs `شبّه`, `أسند` vs `أطلق`, `كنّى` + اللزوم, literal-negative terminology).
+5. **Deterministic Quality Gates**: Automated validation via `bayan_dataset.compiler`, `interpretation_sidecar_schema.json`, terminology & alignment auditors, and cumulative snapshot regression tests (`future_production_quality_gates.json`).
+6. **Risk-Based Cross-Adjudication**:
    - 100% cross-adjudication on figurative/literal reversals, family/locus/subtype changes, `OUT_OF_SCHEMA`, `QUARANTINED`, and `rhetorical_terminology_audit` failures.
    - Stratified 20% blind audit sampling on unambiguous `STANDARD_CONTROL` agreements to measure confirmation bias without wasteful full-corpus dual reannotation.
 

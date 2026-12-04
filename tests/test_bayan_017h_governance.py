@@ -178,6 +178,10 @@ def test_wave002_staging_independence_and_blinding():
             names = set(zf.namelist())
             assert "docs/task_f/ADJUDICATION_AND_CONVERSION_APPENDIX.md" in names
             assert "docs/task_f/ARABIC_RHETORICAL_TERMINOLOGY_STANDARD.md" in names
+            assert "docs/task_f/INTEGRATED_SOURCE_GROUNDED_PRODUCTION_PROTOCOL.md" in names
+            assert "docs/task_f/example_level_source_research_contract.json" in names
+            assert "docs/task_f/future_production_quality_gates.json" in names
+            assert "docs/task_f/integrated_production_annotation_prompt.md" in names
             assert "src/bayan_dataset/compiler.py" in names
             for pkg in expected_pkgs:
                 assert pkg in names
@@ -200,3 +204,36 @@ def test_wave001_closure_and_human_observation_preserved():
     assert b_by_tid["enr_w001_033"]["assigned_specialist"] == "Neon"
     schema_flagged = sorted(tid for tid, r in b_by_tid.items() if r["overlap_flags"]["genuine_schema_limitation"])
     assert schema_flagged == ["enr_w001_005", "enr_w001_052", "enr_w001_071", "enr_w001_077", "enr_w001_087", "enr_w001_095"]
+
+
+def test_governance_extension_contracts_reconciled_with_schema_and_compiler():
+    from typing import get_args
+    from bayan_dataset.compiler import EvidenceStatus
+
+    task_f = REPO_ROOT / "docs" / "task_f"
+    sidecar_schema = json.loads((task_f / "interpretation_sidecar_schema.json").read_text(encoding="utf-8"))
+    src_contract = json.loads((task_f / "example_level_source_research_contract.json").read_text(encoding="utf-8"))
+    gates = json.loads((task_f / "future_production_quality_gates.json").read_text(encoding="utf-8"))
+
+    # Mandatory example-level source research contract checks
+    assert src_contract["mandatory_scope"]["required_for_every_newly_produced_target"] is True
+    assert src_contract["mandatory_scope"]["restricted_to_disputed_or_difficult_only"] is False
+    assert src_contract["search_execution_rules"]["forbid_fabricating_scholarly_support"] is True
+    assert src_contract["search_execution_rules"]["require_preexisting_published_rhetorical_classification"] is False
+
+    # Evidentiary taxonomy must align 1:1 with interpretation_sidecar_schema.json & compiler.EvidenceStatus
+    sidecar_ev_enums = set(sidecar_schema["properties"]["evidence_provenance"]["items"]["properties"]["evidence_status"]["enum"])
+    tax = src_contract["evidentiary_distinction_taxonomy"]
+    assert set(tax.keys()) == sidecar_ev_enums
+    compiler_ev_enums = set(get_args(EvidenceStatus))
+    for entry in tax.values():
+        assert entry["maps_to_compiler_evidence_status"] in compiler_ev_enums
+
+    # Future production quality gates checks
+    assert gates["tracks"]["Track_B_Integrated_Source_Grounded_Production"]["defer_task_f_or_source_research_allowed"] is False
+    assert gates["tracks"]["Track_B_Integrated_Source_Grounded_Production"]["must_enter_canonical_only_after_passing_gates"] is True
+    gate_ids = [g["gate_id"] for g in gates["mandatory_gates"]]
+    assert len(gate_ids) == 9
+    assert (task_f / "INTEGRATED_SOURCE_GROUNDED_PRODUCTION_PROTOCOL.md").is_file()
+    assert (task_f / "integrated_production_annotation_prompt.md").is_file()
+

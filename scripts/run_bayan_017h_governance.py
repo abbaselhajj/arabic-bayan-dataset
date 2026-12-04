@@ -94,7 +94,7 @@ def main() -> int:
         out_dir=out_dir,
     )
 
-    # Step 5: Copy controlled architectural proposals & corpus-wide roadmap
+    # Step 5: Copy controlled architectural proposals, roadmap, and governance extension deliverables
     shutil.copy2(
         REPO_ROOT / "docs" / "controlled_schema_limitation_proposals.md",
         out_dir / "controlled_schema_limitation_proposals.md",
@@ -103,6 +103,13 @@ def main() -> int:
         REPO_ROOT / "docs" / "corpus_wide_enrichment_roadmap.md",
         out_dir / "corpus_wide_enrichment_roadmap.md",
     )
+    for fn in (
+        "INTEGRATED_SOURCE_GROUNDED_PRODUCTION_PROTOCOL.md",
+        "example_level_source_research_contract.json",
+        "future_production_quality_gates.json",
+        "integrated_production_annotation_prompt.md",
+    ):
+        shutil.copy2(REPO_ROOT / "docs" / "task_f" / fn, out_dir / fn)
 
     # Step 6: Continuation checkpoint & README
     checkpoint = {
@@ -112,6 +119,10 @@ def main() -> int:
             "github_branch_base": "enrichment/bayan-017d (4cc1990c6b7b9e2e7ffd332e32340dbf62fbe2d7)",
             "active_branch": "enrichment/bayan-017h",
             "drive_mirror_note": "Google Drive SYNC_STATUS.txt was at phase2-raw-harvest (1ad08633); authoritative code recovered from GitHub enrichment/bayan-017d.",
+        },
+        "two_track_methodology": {
+            "track_a_existing_corpus": "Retrospective enrichment restricted to existing 1,684 primary candidates (Waves 001-014 + protected eval maintenance).",
+            "track_b_future_production": "Integrated source-grounded production (no deferred retrospective enrichment) governed by INTEGRATED_SOURCE_GROUNDED_PRODUCTION_PROTOCOL.md, example_level_source_research_contract.json, future_production_quality_gates.json, and integrated_production_annotation_prompt.md.",
         },
         "cumulative_snapshot": "BAYAN_internal_enriched_v0.8.0-rc1.zip",
         "wave001_summary": {
@@ -132,12 +143,13 @@ def main() -> int:
     write_json(out_dir / "continuation_checkpoint.json", checkpoint)
 
     (out_dir / "README.md").write_text(
-        "# BAYAN-017H — Corpus-Wide Enrichment Governance, Cumulative Versioning & Wave 002 Staging\n\n"
+        "# BAYAN-017H — Corpus-Wide Enrichment Governance, Cumulative Versioning, Future Production Protocol & Wave 002 Staging\n\n"
         f"- **Cumulative Snapshot**: `BAYAN_internal_enriched_v0.8.0-rc1.zip` (internal diagnostic research checkpoint; {cum_res['cumulative_manifest']['inventory_summary']['total_primary_candidates']} primaries, 100 Wave 001 sidecars, {cum_res['cumulative_manifest']['inventory_summary']['wave001_canonically_integrated']} canonically integrated, {cum_res['cumulative_manifest']['inventory_summary']['wave001_held_or_restricted']} held/restricted)\n"
         f"- **Frozen Baseline**: `BAYAN_internal_research_v0.7.1.zip` preserved unchanged; archival preservation verified (`{cum_res['validation_report']['archival_preservation_complete']}`)\n"
         f"- **Evaluation Isolation**: `{cum_res['validation_report']['evaluation_isolation']['protected_eval_count']}` protected evaluation targets isolated (`0` drift, `0` train leakage)\n"
         f"- **Wave 001 Closure**: `{closure_res['union_blockers_count']}` unique union blockers -> Sol follow-up (`{closure_res['sol_followup_count']}`), Neon follow-up (`{closure_res['neon_followup_count']}`), Rights/Source queue (`{closure_res['rights_queue_count']}`), Schema proposals (`6` exact targets reconciled)\n"
-        f"- **Wave 002 Staged**: `{w2_res['staging_report']['total_targets_staged']}` distinct ordinary targets (`50` Neon, `50` Sol; `0` self-assignments; `0` eval contamination)\n",
+        f"- **Wave 002 Staged**: `{w2_res['staging_report']['total_targets_staged']}` distinct ordinary targets (`50` Neon, `50` Sol; `0` self-assignments; `0` eval contamination)\n"
+        "- **Permanent Two-Track Governance Extension**: Added `INTEGRATED_SOURCE_GROUNDED_PRODUCTION_PROTOCOL.md`, `example_level_source_research_contract.json`, `future_production_quality_gates.json`, and `integrated_production_annotation_prompt.md`.\n",
         encoding="utf-8",
     )
 

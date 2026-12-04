@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contract_id": "bayan-example-source-research-contract/v1",
+  "version": "1.0.0",
+  "applies_to": [
+    "Track_A_Retrospective_Enrichment",
+    "Track_B_Future_Integrated_Production"
+  ],
+  "mandatory_scope": {
+    "required_for_every_newly_produced_target": true,
+    "restricted_to_disputed_or_difficult_only": false,
+    "rationale": "Every newly acquired example must have a documented source-research attempt covering original witness, context, lexical meaning, and (where available) commentary or rhetorical treatment."
+  },
+  "required_source_categories": [
+    "ORIGINAL_WORK_AND_EDITION",
+    "LITERARY_COMMENTARY_AND_SHURUH_AL_DAWAWIN",
+    "CLASSICAL_RHETORICAL_TREATISE",
+    "CLASSICAL_ARABIC_LEXICON",
+    "ARABIC_GRAMMATICAL_REFERENCE",
+    "TAFSIR_AND_QURANIC_LINGUISTICS",
+    "RELIABLE_MODERN_SCHOLARLY_STUDY"
+  ],
+  "search_execution_rules": {
+    "search_exact_expression": true,
+    "search_textual_variants_when_applicable": true,
+    "reuse_verified_local_source_cache_permitted": true,
+    "preserve_example_specific_evidence_required": true,
+    "record_unsuccessful_searches_honestly": true,
+    "forbid_fabricating_scholarly_support": true,
+    "require_preexisting_published_rhetorical_classification": false
+  },
+  "required_sidecar_fields": {
+    "search_activity": {
+      "schema_ref": "interpretation_sidecar_schema.json#/properties/search_activity",
+      "minimum_entries_per_target": 1,
+      "allowed_outcomes": ["FOUND", "NOT_FOUND", "PARTIAL", "UNAVAILABLE"],
+      "required_item_fields": ["query", "source_checked", "outcome"]
+    },
+    "evidence_provenance": {
+      "schema_ref": "interpretation_sidecar_schema.json#/properties/evidence_provenance",
+      "minimum_entries_per_target": 1,
+      "required_item_fields": [
+        "evidence_scope",
+        "evidence_status",
+        "verification_outcome",
+        "rights_limitations"
+      ]
+    }
+  },
+  "evidentiary_distinction_taxonomy": {
+    "SCHOLARLY_EXPLICIT": {
+      "meaning": "Primary rhetorical treatise, tafsir, or commentary explicitly identifies the figure, locus, or component analysis.",
+      "maps_to_compiler_evidence_status": "SOURCE_EXPLICIT"
+    },
+    "SOURCE_SUPPORTED_INTERPRETATION": {
+      "meaning": "Verified commentary, historical context, or literary study supports the contextual meaning or interpretive reading without naming the exact BGRG label.",
+      "maps_to_compiler_evidence_status": "SOURCE_EXPLICIT"
+    },
+    "LEXICAL_SUPPORT": {
+      "meaning": "Classical Arabic dictionary (e.g., Lisan al-Arab, Taj al-Arus, Asas al-Balagha) or grammar reference verifies lexical sense or syntactic structure.",
+      "maps_to_compiler_evidence_status": "SOURCE_EXPLICIT"
+    },
+    "ANNOTATOR_INFERRED": {
+      "meaning": "Linguistic or structural component decision inferred by the qualified annotator from verified text and grammar where no explicit scholarly source states it.",
+      "maps_to_compiler_evidence_status": "ANNOTATOR_INFERRED"
+    },
+    "DISPUTED": {
+      "meaning": "Competing scholarly commentaries or textual variants yield multiple defensible interpretations or unresolved conflict.",
+      "maps_to_compiler_evidence_status": "DISPUTED"
+    },
+    "NOT_FOUND": {
+      "meaning": "Documented search was performed and no external scholarly treatment was found; must never be disguised as SCHOLARLY_EXPLICIT.",
+      "maps_to_compiler_evidence_status": "UNSPECIFIED"
+    },
+    "UNVERIFIED": {
+      "meaning": "Source copy or publisher edition could not be accessed or verified; blocks commercial clearance.",
+      "maps_to_compiler_evidence_status": "DISPUTED"
+    },
+    "NOT_APPLICABLE": {
+      "meaning": "Component or evidence category does not apply to this record (e.g., figurative component on a confirmed literal negative).",
+      "maps_to_compiler_evidence_status": "SOURCE_EXPLICIT"
+    }
+  },
+  "blinding_integration_rule": {
+    "stage_1_withheld": [
+      "scholarly_rhetorical_classifications",
+      "chapter_headings_naming_bayan_families",
+      "prior_bayan_labels_or_adjudications"
+    ],
+    "stage_1_permitted": [
+      "exact_text_display_and_base",
+      "verified_surrounding_cotext",
+      "non_classifying_lexical_definitions"
+    ],
+    "stage_2_unlocked": [
+      "classical_rhetorical_commentaries",
+      "supplementary_example_level_source_research_with_classification_terms"
+    ]
+  }
+}
