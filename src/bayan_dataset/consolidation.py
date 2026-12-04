@@ -536,11 +536,21 @@ class _UnionFind:
                 self.parent[ra] = rb
 
 
+def _extract_arabic_lines_from_md(path: Path) -> List[str]:
+    lines: List[str] = []
+    for ln in path.read_text(encoding="utf-8").splitlines():
+        s = re.sub(r"^[\-\*\d\.\>\s#`\|]+", "", ln.strip()).strip()
+        if len(re.findall(r"[\u0600-\u06FF]", s)) >= 12:
+            lines.append(s)
+    return lines
+
+
 def analyze_duplicates_and_leakage(
     primary_candidates: List[Dict[str, Any]],
     independent_eval_candidates: List[Dict[str, Any]],
     *,
     repo_root: Optional[Path] = None,
+    reference_files: Optional[Dict[str, Path]] = None,
 ) -> Dict[str, Any]:
     """Deterministic duplicate, overlap, and leakage-group analysis."""
     uf = _UnionFind([c["candidate_id"] for c in primary_candidates])
@@ -597,6 +607,8 @@ def analyze_duplicates_and_leakage(
                 indep_by_norm_unit[un].append(cid)
 
     hist_by_norm: Dict[str, List[str]] = defaultdict(list)
+    checked_reference_sources: List[str] = []
+    inaccessible_reference_sources: List[str] = []
     if repo_root is not None:
         store_dirs = [
             repo_root / "data" / "samples",
@@ -608,6 +620,7 @@ def analyze_duplicates_and_leakage(
         for sd in store_dirs:
             pp = sd / "passages.jsonl"
             if pp.is_file():
+                checked_reference_sources.append(f"repo:{sd.name}")
                 for obj in load_jsonl(pp):
                     for u in obj.get("units", []):
                         tb = u.get("text_base") or ""
@@ -616,6 +629,7 @@ def analyze_duplicates_and_leakage(
         raw_p = repo_root / "data" / "raw_pool" / "passages_raw.jsonl"
         raw_pool_by_norm: Dict[str, List[str]] = defaultdict(list)
         if raw_p.is_file():
+            checked_reference_sources.append("repo:raw_pool")
             for obj in load_jsonl(raw_p):
                 for u in obj.get("units", []):
                     tb = u.get("text_base") or u.get("text_display") or ""
@@ -625,6 +639,22 @@ def analyze_duplicates_and_leakage(
                         )
     else:
         raw_pool_by_norm = defaultdict(list)
+
+    for label, ref_path in sorted((reference_files or {}).items()):
+        if not ref_path or not ref_path.is_file():
+            inaccessible_reference_sources.append(label)
+            continue
+        checked_reference_sources.append(label)
+        if ref_path.suffix == ".jsonl":
+            for obj in load_jsonl(ref_path):
+                rid = obj.get("passage_id") or obj.get("candidate_id") or label
+                for u in obj.get("units", []):
+                    tb = u.get("text_base") or u.get("text_display") or ""
+                    if tb:
+                        hist_by_norm[norm_ar(tb)].append(f"{label}:{rid}")
+        else:
+            for idx, line in enumerate(_extract_arabic_lines_from_md(ref_path), start=1):
+                hist_by_norm[norm_ar(line)].append(f"{label}:line_{idx}")
 
     dup_groups: List[Dict[str, Any]] = []
     disposition_ledger: List[Dict[str, Any]] = []
@@ -810,12 +840,20 @@ def analyze_duplicates_and_leakage(
             }
         )
 
+    exact_dup_group_sizes = {
+        cid: len(by_norm_target.get(meta[cid]["norm_target"], [cid]))
+        for cid in cids_sorted
+    }
+
     return {
         "duplicate_groups": dup_groups,
         "disposition_ledger": disposition_ledger,
         "leakage_groups": leakage_groups,
         "cid_to_leakage_group": cid_to_leakage_group,
         "reserved_cids": reserved_cids,
+        "exact_dup_group_sizes": exact_dup_group_sizes,
+        "checked_reference_sources": sorted(set(checked_reference_sources)),
+        "inaccessible_reference_sources": sorted(set(inaccessible_reference_sources)),
         "meta": meta,
     }
 
@@ -863,6 +901,37 @@ def _assign_leakage_aware_splits(
     return assignments
 
 
+def _compute_tashbih_completeness(frame: Dict[str, Any]) -> str:
+    scope = frame.get("scope")
+    if scope in ("TAMTHILI", "DIMNI"):
+        return str(scope)
+    pairings = frame.get("pairings", [])
+    has_adat = ((frame.get("shared_adat") or {}).get("realization") == "SURFACE") or any(
+        (p.get("pair_adat") or {}).get("realization") == "SURFACE" for p in pairings
+    )
+    has_wajh = ((frame.get("shared_wajh") or {}).get("realization") == "SURFACE") or any(
+        (p.get("pair_wajh") or {}).get("realization") == "SURFACE" for p in pairings
+    )
+    if has_adat and has_wajh:
+        return "MURSAL_MUFASSAL"
+    if has_adat and not has_wajh:
+        return "MURSAL_MUJMAL"
+    if not has_adat and has_wajh:
+        return "MUAKKAD_MUFASSAL"
+    return "BALIGH"
+
+
+def _compute_istiara_extension_class(frame: Dict[str, Any]) -> str:
+    kinds = {e.get("kind") for e in frame.get("extensions", []) if e.get("kind")}
+    if not kinds:
+        return "MUTLAQA"
+    if kinds == {"TARSHIH"}:
+        return "MURASHSHAHA"
+    if kinds == {"TAJRID"}:
+        return "MUJARRADA"
+    return "MUTLAQA_BI_TARSHIH_WA_TAJRID"
+
+
 def _extract_subtype_dimensions(frame: Dict[str, Any]) -> Dict[str, Any]:
     ft = frame.get("frame_type")
     if ft == "TASHBIH":
@@ -870,53 +939,84 @@ def _extract_subtype_dimensions(frame: Dict[str, Any]) -> Dict[str, Any]:
             "scope": frame.get("scope"),
             "pairing_topology": frame.get("pairing_topology"),
             "adat_pos": frame.get("adat_pos"),
+            "computed_completeness": _compute_tashbih_completeness(frame),
+            "baligh_syntaxes": [
+                {"pair_id": p.get("pair_id"), "baligh_syntax": p.get("baligh_syntax")}
+                for p in frame.get("pairings", [])
+                if p.get("baligh_syntax") is not None
+            ],
         }
     if ft == "ISTIARA":
         return {
             "mention_mode": frame.get("mention_mode"),
             "locus_morphology": frame.get("locus_morphology"),
+            "computed_extension_class": _compute_istiara_extension_class(frame),
         }
     if ft == "MAJAZ_MURSAL":
-        return {"alaqa": frame.get("alaqa")}
+        mhm = frame.get("mana_haqiqi_murad") or {}
+        return {
+            "alaqa": frame.get("alaqa"),
+            "mana_haqiqi_murad_gloss_ar": mhm.get("concept_gloss_ar"),
+            "mana_haqiqi_murad_category": mhm.get("category"),
+        }
     if ft == "MAJAZ_AQLI":
         return {"isnad_alaqa": frame.get("isnad_alaqa")}
     if ft == "KINAYA":
+        tgt = frame.get("target") or {}
+        tk = tgt.get("target_kind")
+        gloss = (
+            tgt.get("implied_sifa_gloss_ar")
+            or tgt.get("implied_mawsuf_gloss_ar")
+            or tgt.get("proposition_gloss_ar")
+        )
+        cat = tgt.get("implied_sifa_category") or tgt.get("implied_mawsuf_category")
         return {
-            "target_kind": (frame.get("target") or {}).get("target_kind"),
+            "target_kind": tk,
             "inference_tier": frame.get("inference_tier"),
+            "implied_gloss_ar": gloss,
+            "implied_category": cat,
+            "polarity": tgt.get("polarity"),
         }
     return {}
 
 
-def _iter_frame_arguments(frame: Dict[str, Any]) -> Iterable[Tuple[str, Dict[str, Any]]]:
+def _iter_frame_arguments(
+    frame: Dict[str, Any]
+) -> Iterable[Tuple[str, Optional[str], Dict[str, Any]]]:
+    """Yield (role_name, pair_id_or_none, argument_dict) from a compiled frame."""
     ft = frame.get("frame_type")
     if ft == "TASHBIH":
         for k in ("shared_adat", "shared_wajh"):
             if isinstance(frame.get(k), dict):
-                yield k, frame[k]
+                yield k, None, frame[k]
         for pr in frame.get("pairings", []):
+            pid = pr.get("pair_id")
             for pk in ("mushabbah", "mushabbah_bihi", "pair_adat", "pair_wajh"):
                 if isinstance(pr.get(pk), dict):
-                    yield pk, pr[pk]
+                    yield pk, pid, pr[pk]
     elif ft == "ISTIARA":
         for k in ("lafz_mustaar", "mustaar_lahu", "mustaar_minhu", "lazima_takhyiliyya", "jami"):
             if isinstance(frame.get(k), dict):
-                yield k, frame[k]
+                yield k, None, frame[k]
     elif ft == "MAJAZ_MURSAL":
         for k in ("lafz_majazi", "mana_haqiqi_murad"):
             if isinstance(frame.get(k), dict):
-                yield k, frame[k]
+                yield k, None, frame[k]
     elif ft == "MAJAZ_AQLI":
         for k in ("musnad", "musnad_ilayhi_zahir", "musnad_ilayhi_haqiqi"):
             if isinstance(frame.get(k), dict):
-                yield k, frame[k]
+                yield k, None, frame[k]
     elif ft == "KINAYA":
         if isinstance(frame.get("makni_bihi_surface"), dict):
-            yield "makni_bihi_surface", frame["makni_bihi_surface"]
+            yield "makni_bihi_surface", None, frame["makni_bihi_surface"]
         tgt = frame.get("target") or {}
         for k in ("mawsuf_bearer", "explicit_sifa", "explicit_locus_container", "mawsuf_anchor"):
             if isinstance(tgt.get(k), dict):
-                yield f"target.{k}", tgt[k]
+                yield f"target.{k}", None, tgt[k]
+
+
+def _extract_locus_unit_ids(loc: Dict[str, Any]) -> List[str]:
+    return sorted({sl["unit_id"] for sl in loc.get("locus_slices", []) if sl.get("unit_id")})
 
 
 def build_experimental_exports(
@@ -926,7 +1026,7 @@ def build_experimental_exports(
     test_approved_cids: Set[str],
     out_dir: Path,
 ) -> Dict[str, Any]:
-    """Generate 5 deterministic internal research exports + split & distribution reports."""
+    """Generate 5 schema-exact internal research exports + split, CV & distribution reports."""
     exports_dir = out_dir / "exports"
     exports_dir.mkdir(parents=True, exist_ok=True)
 
@@ -934,7 +1034,6 @@ def build_experimental_exports(
         p.passage_id: p.model_dump(mode="json", exclude_none=True)
         for p in compiled["passages"]
     }
-    sidecar_by_cid = {s["candidate_id"]: s for s in compiled["sidecars"]}
     sidecar_by_aid = {
         (s.get("compiled_annotation_id") or s.get("annotation_id")): s
         for s in compiled["sidecars"]
@@ -944,6 +1043,7 @@ def build_experimental_exports(
     split_assignments = _assign_leakage_aware_splits(leakage_info["leakage_groups"])
     cid_to_lg = leakage_info["cid_to_leakage_group"]
     reserved_cids = leakage_info["reserved_cids"]
+    exact_dup_sizes = leakage_info.get("exact_dup_group_sizes", {})
     cand_meta = leakage_info["meta"]
 
     task1_rows: List[Dict[str, Any]] = []
@@ -958,6 +1058,15 @@ def build_experimental_exports(
     split_counts: Counter = Counter()
     label_counts: Counter = Counter()
 
+    per_split_dist: Dict[str, Dict[str, Counter]] = defaultdict(
+        lambda: {
+            "labels": Counter(),
+            "families": Counter(),
+            "text_registers": Counter(),
+            "source_origin_classes": Counter(),
+        }
+    )
+
     for ann in compiled["annotations"]:
         ad = ann.model_dump(mode="json", exclude_none=True)
         pid = ad["passage_id"]
@@ -971,17 +1080,17 @@ def build_experimental_exports(
         origin_cls = cand_meta.get(cid, {}).get("source_origin_class", "NATURALLY_OCCURRING_TEXT")
         passage = passages_by_pid.get(pid, {})
         target_uid = ad["target_unit_id"]
+        units_list = passage.get("units", [])
         target_unit = next(
-            (u for u in passage.get("units", []) if u.get("unit_id") == target_uid),
+            (u for u in units_list if u.get("unit_id") == target_uid),
             {},
         )
         reg = passage.get("text_register", "UNKNOWN")
+        dup_sz = max(1, int(exact_dup_sizes.get(cid, 1)))
+        rep_weight = round(1.0 / dup_sz, 6)
 
         uncertain_evidence = [
-            {
-                "field_path": fe.get("field_path"),
-                "status": fe.get("status"),
-            }
+            {"field_path": fe.get("field_path"), "status": fe.get("status")}
             for fe in orig_cand.get("field_evidence", [])
             if fe.get("status") in ("DISPUTED", "UNSPECIFIED", "ANNOTATOR_INFERRED")
         ]
@@ -1001,6 +1110,10 @@ def build_experimental_exports(
         origin_counts[origin_cls] += 1
         split_counts[split_name] += 1
 
+        per_split_dist[split_name]["labels"][label] += 1
+        per_split_dist[split_name]["text_registers"][reg] += 1
+        per_split_dist[split_name]["source_origin_classes"][origin_cls] += 1
+
         base_header = {
             "candidate_id": cid,
             "annotation_id": aid,
@@ -1008,10 +1121,12 @@ def build_experimental_exports(
             "target_unit_id": target_uid,
             "text_display": target_unit.get("text_display", ""),
             "text_base": target_unit.get("text_base", ""),
+            "units": units_list,
             "text_register": reg,
             "source_origin_class": origin_cls,
             "leakage_group_id": lg_id,
             "proposed_split": split_name,
+            "representative_weight": rep_weight,
             "uncertainty_metadata": uncertainty_meta,
         }
 
@@ -1024,108 +1139,209 @@ def build_experimental_exports(
             }
         )
 
-        # Collect families, loci, explicit components, implicit concepts
-        families: Set[str] = set()
-        subtype_dims: List[Dict[str, Any]] = []
-        loci_items: List[Dict[str, Any]] = []
-        explicit_items: List[Dict[str, Any]] = []
-        implicit_items: List[Dict[str, Any]] = []
+        # Build deterministic primary-analysis training view (interpretation_rank==1, analysis.rank==1)
+        # AND preserve all alternatives separately.
+        interps = ad.get("interpretations", [])
+        primary_families: Set[str] = set()
+        all_families: Set[str] = set()
+        primary_subtype_dims: List[Dict[str, Any]] = []
+        primary_loci: List[Dict[str, Any]] = []
+        primary_explicit: List[Dict[str, Any]] = []
+        primary_implicit: List[Dict[str, Any]] = []
+        all_loci: List[Dict[str, Any]] = []
+        all_explicit: List[Dict[str, Any]] = []
+        all_implicit: List[Dict[str, Any]] = []
 
-        for interp in ad.get("interpretations", []):
-            iid = interp.get("interpretation_id")
+        for interp in interps:
+            irank = interp.get("interpretation_rank", 1)
+            stable_interp_id = f"{aid}:i{irank}"
+            is_primary_interp = irank == 1
             for loc in interp.get("loci", []):
                 lid = loc.get("locus_id")
+                loc_unit_ids = _extract_locus_unit_ids(loc)
                 analyses_out: List[Dict[str, Any]] = []
                 for an in loc.get("analyses", []):
+                    arank = an.get("rank", 1)
+                    stable_an_id = f"{stable_interp_id}:{lid}:a{arank}"
+                    is_primary_an = is_primary_interp and arank == 1
                     fr = an.get("frame", {})
                     ft = fr.get("frame_type")
                     if ft:
-                        families.add(ft)
+                        all_families.add(ft)
                         family_counts[ft] += 1
+                        if is_primary_an:
+                            primary_families.add(ft)
+                            per_split_dist[split_name]["families"][ft] += 1
                     sdims = _extract_subtype_dimensions(fr)
-                    if sdims:
-                        subtype_dims.append({"frame_type": ft, **sdims})
+                    if sdims and is_primary_an:
+                        primary_subtype_dims.append(
+                            {
+                                "interpretation_rank": irank,
+                                "analysis_rank": arank,
+                                "locus_id": lid,
+                                "frame_type": ft,
+                                **sdims,
+                            }
+                        )
                     analyses_out.append(
                         {
-                            "analysis_id": an.get("analysis_id"),
-                            "rank": an.get("rank"),
+                            "analysis_id": stable_an_id,
+                            "rank": arank,
+                            "school_basis": an.get("school_basis"),
+                            "novelty_tier": an.get("novelty_tier"),
                             "frame_type": ft,
                             "subtype_dimensions": sdims,
                         }
                     )
 
-                    for role_name, arg in _iter_frame_arguments(fr):
+                    for role_name, pair_id, arg in _iter_frame_arguments(fr):
                         real = arg.get("realization")
-                        has_surface = bool(
-                            arg.get("head_span")
-                            or arg.get("extent_spans")
-                            or arg.get("coref_clitic_spans")
-                            or arg.get("governor_span")
-                        )
-                        if real == "SURFACE" or (real == "COVERT_PRONOUN" and has_surface):
-                            explicit_items.append(
-                                {
-                                    "interpretation_id": iid,
-                                    "locus_id": lid,
-                                    "analysis_id": an.get("analysis_id"),
-                                    "frame_type": ft,
-                                    "role": role_name,
-                                    "realization": real,
-                                    "head_span": arg.get("head_span"),
-                                    "extent_spans": arg.get("extent_spans", []),
-                                    "coref_clitic_spans": arg.get("coref_clitic_spans", []),
-                                    "governor_span": arg.get("governor_span"),
-                                }
-                            )
-                        elif real in ("ELIDED_CONCEPT", "COVERT_PRONOUN"):
-                            implicit_items.append(
-                                {
-                                    "interpretation_id": iid,
-                                    "locus_id": lid,
-                                    "analysis_id": an.get("analysis_id"),
-                                    "frame_type": ft,
-                                    "role": role_name,
-                                    "realization": real,
-                                    "category": arg.get("category"),
-                                    "concept_gloss_ar": arg.get("concept_gloss_ar"),
-                                    "nested_locus_id": arg.get("nested_locus_id"),
-                                }
-                            )
+                        if real == "NOT_APPLICABLE":
+                            continue
+                        if real == "SURFACE":
+                            item = {
+                                "interpretation_rank": irank,
+                                "interpretation_id": stable_interp_id,
+                                "locus_id": lid,
+                                "analysis_rank": arank,
+                                "analysis_id": stable_an_id,
+                                "frame_type": ft,
+                                "role": role_name,
+                                "pair_id": pair_id,
+                                "realization": real,
+                                "head_slice": arg.get("head_slice"),
+                                "extent_slices": arg.get("extent_slices", []),
+                                "coref_clitic_slices": arg.get("coref_clitic_slices", []),
+                            }
+                            all_explicit.append(item)
+                            if is_primary_an:
+                                primary_explicit.append(item)
+                        elif real == "COVERT_PRONOUN":
+                            item = {
+                                "interpretation_rank": irank,
+                                "interpretation_id": stable_interp_id,
+                                "locus_id": lid,
+                                "analysis_rank": arank,
+                                "analysis_id": stable_an_id,
+                                "frame_type": ft,
+                                "role": role_name,
+                                "pair_id": pair_id,
+                                "realization": real,
+                                "governor_slice": arg.get("governor_slice"),
+                                "coref_clitic_slices": arg.get("coref_clitic_slices", []),
+                                "category": arg.get("category"),
+                                "concept_gloss_ar": arg.get("concept_gloss_ar"),
+                            }
+                            all_explicit.append(item)
+                            if is_primary_an:
+                                primary_explicit.append(item)
+                        elif real == "ELIDED_CONCEPT":
+                            item = {
+                                "interpretation_rank": irank,
+                                "interpretation_id": stable_interp_id,
+                                "locus_id": lid,
+                                "analysis_rank": arank,
+                                "analysis_id": stable_an_id,
+                                "frame_type": ft,
+                                "role": role_name,
+                                "pair_id": pair_id,
+                                "realization": real,
+                                "category": arg.get("category"),
+                                "concept_gloss_ar": arg.get("concept_gloss_ar"),
+                                "nested_locus_id": arg.get("nested_locus_id"),
+                            }
+                            all_implicit.append(item)
+                            if is_primary_an:
+                                primary_implicit.append(item)
 
                     # Qarina anchors as explicit surface evidence when present
                     qar = fr.get("qarina")
-                    if isinstance(qar, dict) and qar.get("anchor_spans"):
-                        explicit_items.append(
-                            {
-                                "interpretation_id": iid,
-                                "locus_id": lid,
-                                "analysis_id": an.get("analysis_id"),
-                                "frame_type": ft,
-                                "role": "qarina_anchor",
-                                "realization": "SURFACE_SPAN",
-                                "extent_spans": qar.get("anchor_spans", []),
-                                "clue_nature": qar.get("clue_nature"),
-                            }
-                        )
+                    if isinstance(qar, dict) and qar.get("anchor_slices"):
+                        q_item = {
+                            "interpretation_rank": irank,
+                            "interpretation_id": stable_interp_id,
+                            "locus_id": lid,
+                            "analysis_rank": arank,
+                            "analysis_id": stable_an_id,
+                            "frame_type": ft,
+                            "role": "qarina_anchor",
+                            "pair_id": None,
+                            "realization": "SURFACE",
+                            "extent_slices": qar.get("anchor_slices", []),
+                            "clue_nature": qar.get("clue_nature"),
+                            "blocks_literal_meaning": qar.get("blocks_literal_meaning"),
+                            "explanation_ar": qar.get("explanation_ar"),
+                        }
+                        all_explicit.append(q_item)
+                        if is_primary_an:
+                            primary_explicit.append(q_item)
 
-                loci_items.append(
-                    {
-                        "interpretation_id": iid,
-                        "locus_id": lid,
-                        "unit_id": loc.get("unit_id"),
-                        "locus_spans": loc.get("locus_spans", []),
-                        "context_sufficiency": loc.get("context_sufficiency"),
-                        "analyses": analyses_out,
-                    }
-                )
+                    # Istiara extensions (TARSHIH / TAJRID) as explicit surface components
+                    for ext in fr.get("extensions", []):
+                        if ext.get("slices"):
+                            ext_item = {
+                                "interpretation_rank": irank,
+                                "interpretation_id": stable_interp_id,
+                                "locus_id": lid,
+                                "analysis_rank": arank,
+                                "analysis_id": stable_an_id,
+                                "frame_type": ft,
+                                "role": f"extension_{str(ext.get('kind', '')).lower()}",
+                                "pair_id": None,
+                                "realization": "SURFACE",
+                                "extension_kind": ext.get("kind"),
+                                "extent_slices": ext.get("slices", []),
+                                "gloss_ar": ext.get("gloss_ar"),
+                            }
+                            all_explicit.append(ext_item)
+                            if is_primary_an:
+                                primary_explicit.append(ext_item)
+
+                loc_entry = {
+                    "interpretation_rank": irank,
+                    "interpretation_id": stable_interp_id,
+                    "locus_id": lid,
+                    "unit_ids": loc_unit_ids,
+                    "locus_slices": loc.get("locus_slices", []),
+                    "context_sufficiency": loc.get("context_sufficiency"),
+                    "single_sentence_fallback": loc.get("single_sentence_fallback"),
+                    "analyses": analyses_out,
+                }
+                all_loci.append(loc_entry)
+                if is_primary_interp:
+                    primary_loci.append(
+                        {
+                            **loc_entry,
+                            "analyses": [a for a in analyses_out if a["rank"] == 1],
+                        }
+                    )
+
+        alt_interps = [it for it in interps if it.get("interpretation_rank", 1) > 1]
+        alt_analyses_in_primary = [
+            {
+                "locus_id": loc.get("locus_id"),
+                "alternative_analyses": [
+                    a for a in loc.get("analyses", []) if a.get("rank", 1) > 1
+                ],
+            }
+            for it in interps
+            if it.get("interpretation_rank", 1) == 1
+            for loc in it.get("loci", [])
+            if any(a.get("rank", 1) > 1 for a in loc.get("analyses", []))
+        ]
 
         # Task 2: Multi-label rhetorical family classification
         task2_rows.append(
             {
                 **base_header,
-                "families": sorted(families),
-                "subtype_dimensions": subtype_dims,
-                "alternative_interpretations": ad.get("interpretations", []),
+                "primary_view": {
+                    "families": sorted(primary_families),
+                    "subtype_dimensions": primary_subtype_dims,
+                },
+                "all_families": sorted(all_families),
+                "alternative_interpretations": alt_interps,
+                "alternative_analyses": alt_analyses_in_primary,
+                "full_interpretations": interps,
             }
         )
 
@@ -1133,8 +1349,11 @@ def build_experimental_exports(
         task3_rows.append(
             {
                 **base_header,
-                "loci": loci_items,
-                "alternative_interpretations": ad.get("interpretations", []),
+                "primary_view": {"loci": primary_loci},
+                "all_loci": all_loci,
+                "alternative_interpretations": alt_interps,
+                "alternative_analyses": alt_analyses_in_primary,
+                "full_interpretations": interps,
             }
         )
 
@@ -1142,8 +1361,11 @@ def build_experimental_exports(
         task4_rows.append(
             {
                 **base_header,
-                "explicit_components": explicit_items,
-                "alternative_interpretations": ad.get("interpretations", []),
+                "primary_view": {"explicit_components": primary_explicit},
+                "all_explicit_components": all_explicit,
+                "alternative_interpretations": alt_interps,
+                "alternative_analyses": alt_analyses_in_primary,
+                "full_interpretations": interps,
             }
         )
 
@@ -1151,8 +1373,11 @@ def build_experimental_exports(
         task5_rows.append(
             {
                 **base_header,
-                "implicit_components": implicit_items,
-                "alternative_interpretations": ad.get("interpretations", []),
+                "primary_view": {"implicit_components": primary_implicit},
+                "all_implicit_components": all_implicit,
+                "alternative_interpretations": alt_interps,
+                "alternative_analyses": alt_analyses_in_primary,
+                "full_interpretations": interps,
             }
         )
 
@@ -1162,16 +1387,31 @@ def build_experimental_exports(
     write_jsonl(exports_dir / "task4_explicit_surface_components.jsonl", task4_rows)
     write_jsonl(exports_dir / "task5_implicit_conceptual_components.jsonl", task5_rows)
 
+    fidelity_report = validate_export_fidelity(
+        compiled=compiled,
+        task1_rows=task1_rows,
+        task3_rows=task3_rows,
+        task4_rows=task4_rows,
+        task5_rows=task5_rows,
+    )
+    (out_dir / "export_fidelity_validation_report.json").write_text(
+        json.dumps(fidelity_report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
     split_manifest = {
         "policy": {
             "grouping": "Connected components over doc_work_id, split_cluster_id, exact/prefix/containment/near-duplicate text, shared contextual units, and overlapping passage spans.",
             "scholarly_vs_natural": "SCHOLARLY_TEXTBOOK_REFERENCE (CANONICAL_SHAWAAHID_TRAIN_ONLY) isolated to train; NATURALLY_OCCURRING_TEXT eligible for train/dev/test_provisional unless reserved.",
             "benchmark_and_eval_reservation": "Records overlapping BAYAN-011D independent evaluation or historical/calibration stores are reserved from test_provisional and any future independent evaluation view.",
+            "duplicate_weighting": "Archival inventory preserves all duplicates and conflicting interpretations; training rows include representative_weight = 1 / exact_normalized_target_group_size to prevent duplicate overweighting.",
             "gold_standard_disclaimer": "Existing AI-reviewed annotations are provisional research candidates and do NOT constitute an untouched human gold-standard test set.",
         },
         "total_compiled_records": len(task1_rows),
         "split_counts": dict(split_counts),
         "leakage_groups_total": len(leakage_info["leakage_groups"]),
+        "checked_reference_sources": leakage_info.get("checked_reference_sources", []),
+        "inaccessible_reference_sources": leakage_info.get("inaccessible_reference_sources", []),
         "leakage_group_assignments": [
             {
                 **lg,
@@ -1182,6 +1422,73 @@ def build_experimental_exports(
     }
     (out_dir / "proposed_split_manifest.json").write_text(
         json.dumps(split_manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    per_split_report = {
+        "total_compiled_records": len(task1_rows),
+        "provisional_disclaimer": "All existing AI-reviewed evaluation splits are provisional internal research views, NOT an untouched human gold-standard test set.",
+        "splits": {
+            sp: {
+                "total": sum(d["labels"].values()),
+                "labels": dict(d["labels"]),
+                "primary_families": dict(d["families"]),
+                "text_registers": dict(d["text_registers"]),
+                "source_origin_classes": dict(d["source_origin_classes"]),
+            }
+            for sp, d in sorted(per_split_dist.items())
+        },
+    }
+    (out_dir / "per_split_distribution_report.json").write_text(
+        json.dumps(per_split_report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    # Grouped 5-fold CV manifest over eligible unreserved natural-text leakage groups
+    compiled_cids = {r["candidate_id"] for r in task1_rows}
+    eligible_natural_groups = [
+        lg
+        for lg in leakage_info["leakage_groups"]
+        if not lg["reserved_from_independent_eval"]
+        and "SCHOLARLY_TEXTBOOK_REFERENCE" not in lg["source_origin_classes"]
+        and any(c in compiled_cids for c in lg["candidate_ids"])
+    ]
+    n_folds = 5 if len(eligible_natural_groups) >= 5 else 0
+    cv_folds: List[Dict[str, Any]] = []
+    if n_folds == 5:
+        sorted_el = sorted(
+            eligible_natural_groups,
+            key=lambda g: (-g["member_count"], g["leakage_group_id"]),
+        )
+        fold_buckets: List[List[Dict[str, Any]]] = [[] for _ in range(5)]
+        fold_sizes = [0] * 5
+        for g in sorted_el:
+            min_f = min(range(5), key=lambda i: (fold_sizes[i], i))
+            fold_buckets[min_f].append(g)
+            fold_sizes[min_f] += sum(1 for c in g["candidate_ids"] if c in compiled_cids)
+        for fi, grp_list in enumerate(fold_buckets):
+            cids_in_fold = [
+                c for g in grp_list for c in g["candidate_ids"] if c in compiled_cids
+            ]
+            cv_folds.append(
+                {
+                    "fold": fi,
+                    "leakage_group_ids": [g["leakage_group_id"] for g in grp_list],
+                    "record_count": len(cids_in_fold),
+                    "candidate_ids": cids_in_fold,
+                }
+            )
+    grouped_cv_manifest = {
+        "feasible": n_folds == 5,
+        "num_folds": n_folds,
+        "eligible_leakage_groups": len(eligible_natural_groups),
+        "eligible_records": sum(f["record_count"] for f in cv_folds),
+        "exclusion_policy": "Excludes SCHOLARLY_TEXTBOOK_REFERENCE and any leakage group overlapping BAYAN-011D independent evaluation or calibration/historical stores.",
+        "provisional_disclaimer": "Provisional internal research CV folds over AI-reviewed candidates; not an untouched human gold-standard test set.",
+        "folds": cv_folds,
+    }
+    (out_dir / "grouped_cv_manifest.json").write_text(
+        json.dumps(grouped_cv_manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
@@ -1204,7 +1511,145 @@ def build_experimental_exports(
         json.dumps(dist_report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    return {"split_manifest": split_manifest, "distribution_report": dist_report}
+    return {
+        "split_manifest": split_manifest,
+        "distribution_report": dist_report,
+        "per_split_report": per_split_report,
+        "grouped_cv_manifest": grouped_cv_manifest,
+        "fidelity_report": fidelity_report,
+    }
+
+
+def validate_export_fidelity(
+    *,
+    compiled: Dict[str, Any],
+    task1_rows: List[Dict[str, Any]],
+    task3_rows: List[Dict[str, Any]],
+    task4_rows: List[Dict[str, Any]],
+    task5_rows: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Verify 100% span, offset, substring, role, and component-count fidelity."""
+    passages_by_pid = {
+        p.passage_id: p.model_dump(mode="json", exclude_none=True)
+        for p in compiled["passages"]
+    }
+    source_counts: Counter = Counter()
+    source_loci_total = 0
+    for ann in compiled["annotations"]:
+        ad = ann.model_dump(mode="json", exclude_none=True)
+        for it in ad.get("interpretations", []):
+            for loc in it.get("loci", []):
+                source_loci_total += 1
+                for an in loc.get("analyses", []):
+                    fr = an.get("frame", {})
+                    ft = fr.get("frame_type")
+                    for role_name, _pair_id, arg in _iter_frame_arguments(fr):
+                        real = arg.get("realization")
+                        if real != "NOT_APPLICABLE":
+                            source_counts[(ft, role_name, real)] += 1
+                    qar = fr.get("qarina")
+                    if isinstance(qar, dict) and qar.get("anchor_slices"):
+                        source_counts[(ft, "qarina_anchor", "SURFACE")] += 1
+                    for ext in fr.get("extensions", []):
+                        if ext.get("slices"):
+                            source_counts[(ft, f"extension_{str(ext.get('kind', '')).lower()}", "SURFACE")] += 1
+
+    exported_counts: Counter = Counter()
+    exported_loci_total = 0
+    total_slices_checked = 0
+    slice_errors: List[str] = []
+    empty_positive_loci = 0
+    empty_surface_anchors = 0
+    fabricated_implicit_spans = 0
+
+    def _check_slice(sl: Any, units_by_id: Dict[str, Dict[str, Any]], ctx: str) -> None:
+        nonlocal total_slices_checked
+        if not isinstance(sl, dict):
+            slice_errors.append(f"{ctx}: slice is not dict")
+            return
+        total_slices_checked += 1
+        uid = sl.get("unit_id")
+        if uid not in units_by_id:
+            slice_errors.append(f"{ctx}: unknown unit_id '{uid}'")
+            return
+        tb = units_by_id[uid].get("text_base", "")
+        st, en = sl.get("start", -1), sl.get("end", -1)
+        if not (0 <= st < en <= len(tb)):
+            slice_errors.append(f"{ctx}: invalid bounds [{st}, {en}] for len={len(tb)}")
+            return
+        if tb[st:en] != sl.get("text"):
+            slice_errors.append(f"{ctx}: text mismatch '{sl.get('text')}' != '{tb[st:en]}'")
+
+    t1_by_aid = {r["annotation_id"]: r for r in task1_rows}
+    for r3 in task3_rows:
+        aid = r3["annotation_id"]
+        units_by_id = {u["unit_id"]: u for u in passages_by_pid[r3["passage_id"]]["units"]}
+        if t1_by_aid[aid]["label"] == "FIGURATIVE" and not r3["all_loci"]:
+            empty_positive_loci += 1
+        for loc in r3["all_loci"]:
+            exported_loci_total += 1
+            for sl in loc.get("locus_slices", []):
+                _check_slice(sl, units_by_id, f"task3:{aid}:{loc['locus_id']}")
+
+    for r4 in task4_rows:
+        aid = r4["annotation_id"]
+        units_by_id = {u["unit_id"]: u for u in passages_by_pid[r4["passage_id"]]["units"]}
+        for comp in r4["all_explicit_components"]:
+            exported_counts[(comp["frame_type"], comp["role"], comp["realization"])] += 1
+            if comp["realization"] == "SURFACE":
+                if not comp.get("extent_slices"):
+                    empty_surface_anchors += 1
+                if comp.get("head_slice"):
+                    _check_slice(comp["head_slice"], units_by_id, f"task4:{aid}:{comp['role']}:head")
+                for sl in comp.get("extent_slices", []):
+                    _check_slice(sl, units_by_id, f"task4:{aid}:{comp['role']}:extent")
+            elif comp["realization"] == "COVERT_PRONOUN":
+                if comp.get("governor_slice"):
+                    _check_slice(comp["governor_slice"], units_by_id, f"task4:{aid}:{comp['role']}:gov")
+            for sl in comp.get("coref_clitic_slices", []):
+                _check_slice(sl, units_by_id, f"task4:{aid}:{comp['role']}:clitic")
+
+    for r5 in task5_rows:
+        for comp in r5["all_implicit_components"]:
+            exported_counts[(comp["frame_type"], comp["role"], comp["realization"])] += 1
+            if any(k in comp for k in ("head_slice", "extent_slices", "coref_clitic_slices", "governor_slice")):
+                fabricated_implicit_spans += 1
+
+    count_mismatches = [
+        {
+            "key": list(k),
+            "source_count": source_counts[k],
+            "exported_count": exported_counts[k],
+        }
+        for k in sorted(set(source_counts) | set(exported_counts))
+        if source_counts[k] != exported_counts[k]
+    ]
+
+    is_valid = (
+        not slice_errors
+        and not count_mismatches
+        and source_loci_total == exported_loci_total
+        and empty_positive_loci == 0
+        and empty_surface_anchors == 0
+        and fabricated_implicit_spans == 0
+    )
+    return {
+        "is_valid": is_valid,
+        "total_slices_checked": total_slices_checked,
+        "slice_errors_count": len(slice_errors),
+        "slice_errors_sample": slice_errors[:10],
+        "source_loci_total": source_loci_total,
+        "exported_loci_total": exported_loci_total,
+        "source_components_total": sum(source_counts.values()),
+        "exported_components_total": sum(exported_counts.values()),
+        "component_count_mismatches": count_mismatches,
+        "empty_positive_loci_count": empty_positive_loci,
+        "empty_surface_anchors_count": empty_surface_anchors,
+        "fabricated_implicit_spans_count": fabricated_implicit_spans,
+        "by_family_role_realization": {
+            f"{k[0]}|{k[1]}|{k[2]}": v for k, v in sorted(exported_counts.items())
+        },
+    }
 
 
 def package_reviewer_snapshot(
@@ -1215,8 +1660,10 @@ def package_reviewer_snapshot(
     lexicon_path: Path,
     snap_dir: Path,
     zip_path: Path,
+    *,
+    extra_files_to_include: Optional[List[Tuple[str, Path]]] = None,
 ) -> Dict[str, Any]:
-    """Refresh existing reviewer package with consolidated annotations, sidecars, and quarantine."""
+    """Package final internal research dataset + refreshed reviewer bundle."""
     if snap_dir.exists():
         shutil.rmtree(snap_dir)
     snap_dir.mkdir(parents=True, exist_ok=True)
@@ -1237,7 +1684,7 @@ def package_reviewer_snapshot(
     )
     write_jsonl(s_path, compiled["sidecars"])
     write_jsonl(q_path, compiled["quarantined"])
-    write_jsonl(snap_dir / "original_candidates.jsonl", consolidated_candidates)
+    write_jsonl(snap_dir / "consolidated_primary_candidates.jsonl", consolidated_candidates)
     write_jsonl(
         snap_dir / "independent_evaluation_candidates.jsonl",
         independent_eval_candidates,
@@ -1272,8 +1719,49 @@ def package_reviewer_snapshot(
         encoding="utf-8",
     )
 
+    for rel_name, src_path in extra_files_to_include or []:
+        dest = snap_dir / rel_name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_path, dest)
+
+    (snap_dir / "DATASET_CARD.md").write_text(
+        "# BAYAN Internal Research Dataset v0.1 (BAYAN-012C-FINAL)\n\n"
+        "> **RESTRICTED INTERNAL RESEARCH ARTIFACT ONLY** — Not cleared for commercial release "
+        "and not an untouched human gold-standard test set.\n\n"
+        f"- Primary candidates: {len(consolidated_candidates)}\n"
+        f"- Compiled passages: {len(compiled['passages'])}\n"
+        f"- Compiled annotations: {len(compiled['annotations'])}\n"
+        f"- Quarantined records: {len(compiled['quarantined'])}\n"
+        f"- Separate independent evaluation candidates: {len(independent_eval_candidates)}\n",
+        encoding="utf-8",
+    )
+
+    (snap_dir / "README.md").write_text(
+        "# BAYAN Internal Research Dataset v0.1\n\n"
+        "## Offline Windows Inspection Instructions\n\n"
+        "1. Extract `BAYAN_internal_research_v0.1.zip` to a local folder on Windows.\n"
+        "2. Double-click `bayan_bgrg_reviewer.html` to open it in Edge, Chrome, or Firefox.\n"
+        "3. Click **Upload / Load Custom Files** (or drag-and-drop) and select:\n"
+        "   - `passages.jsonl`\n"
+        "   - `annotations.jsonl`\n"
+        "   - `evidence_sidecars.jsonl`\n"
+        "   - `quarantined.jsonl`\n"
+        "4. Inspect figurative families, explicit/implicit components, alternative interpretations, "
+        "literal negatives, and quarantined records with original review statuses preserved.\n",
+        encoding="utf-8",
+    )
+
+    file_hashes: Dict[str, Dict[str, Any]] = {}
+    for fp in sorted(snap_dir.rglob("*")):
+        if fp.is_file():
+            rel = str(fp.relative_to(snap_dir))
+            file_hashes[rel] = {
+                "bytes": fp.stat().st_size,
+                "sha256": sha256_file(fp),
+            }
     manifest = {
-        "status": "CONSOLIDATED_INTERNAL_RESEARCH_SNAPSHOT",
+        "dataset_version": "BAYAN_internal_research_v0.1",
+        "status": "INTERNAL_RESEARCH_ONLY_NOT_COMMERCIALLY_CLEARED",
         "primary_candidates_count": len(consolidated_candidates),
         "independent_evaluation_candidates": len(independent_eval_candidates),
         "compiled_passages": len(compiled["passages"]),
@@ -1283,23 +1771,18 @@ def package_reviewer_snapshot(
         "licensing_only_cleared_for_internal_test_count": len(
             comp_info["licensing_only_cleared_cids"]
         ),
+        "files": file_hashes,
     }
-    (snap_dir / "snapshot_manifest.json").write_text(
+    (snap_dir / "dataset_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-
-    (snap_dir / "README.md").write_text(
-        "# BAYAN Consolidated Internal Snapshot\n\n"
-        "Refreshed snapshot for `bayan_bgrg_reviewer.html`. Load `passages.jsonl`, "
-        "`annotations.jsonl`, `evidence_sidecars.jsonl`, and `quarantined.jsonl`.\n",
         encoding="utf-8",
     )
 
     zip_path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for fp in sorted(snap_dir.iterdir()):
-            zf.write(fp, arcname=f"{snap_dir.name}/{fp.name}")
+        for fp in sorted(snap_dir.rglob("*")):
+            if fp.is_file():
+                zf.write(fp, arcname=f"{snap_dir.name}/{fp.relative_to(snap_dir)}")
 
     return val_report
 
@@ -1313,6 +1796,7 @@ def run_consolidation(
     reviewer_html_path: Path,
     bayan_012g_path: Optional[Path] = None,
     repo_root: Optional[Path] = None,
+    reference_files: Optional[Dict[str, Path]] = None,
     strict_012a_count: bool = True,
     max_012g_count: int = 100,
     build_reviewer_snapshot: bool = True,
@@ -1341,6 +1825,7 @@ def run_consolidation(
         merge_res.consolidated_candidates,
         indep_eval,
         repo_root=repo_root,
+        reference_files=reference_files,
     )
 
     # Write ledgers & reports
@@ -1367,34 +1852,28 @@ def run_consolidation(
         out_dir,
     )
 
-    reviewer_val: Optional[Dict[str, Any]] = None
-    if build_reviewer_snapshot:
-        reviewer_val = package_reviewer_snapshot(
-            merge_res.consolidated_candidates,
-            indep_eval,
-            comp_info,
-            reviewer_html_path,
-            lexicon_path,
-            out_dir / "BAYAN_consolidated_snapshot",
-            out_dir / "BAYAN_consolidated_snapshot.zip",
-        )
-
     end_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     buckets = comp_info["buckets"]
-    validation_report = {
-        "task": "BAYAN-012C-R1",
+    validation_report: Dict[str, Any] = {
+        "task": "BAYAN-012C-FINAL",
         "start_utc": start_utc,
         "end_utc": end_utc,
         "inputs": {
             "snapshot_path": str(snapshot_path),
+            "snapshot_sha256": sha256_file(snapshot_path) if snapshot_path.is_file() else None,
             "bayan_012a_path": str(bayan_012a_path),
+            "bayan_012a_sha256": sha256_file(bayan_012a_path),
             "bayan_012g_path": str(bayan_012g_path) if bayan_012g_path else None,
+            "bayan_012g_sha256": sha256_file(bayan_012g_path) if bayan_012g_path else None,
         },
         "inventory_counts": {
             "original_primary_inventory": len(orig_candidates),
             "consolidated_primary_inventory": len(merge_res.consolidated_candidates),
             "replaced_by_012a": len(merge_res.replaced_012a_ids),
             "replaced_by_012g": len(merge_res.replaced_012g_ids),
+            "unchanged_primary": len(orig_candidates)
+            - len(merge_res.replaced_012a_ids)
+            - len(merge_res.replaced_012g_ids),
             "revision_ledger_entries": len(merge_res.revision_ledger),
             "independent_evaluation_preserved": len(indep_eval),
         },
@@ -1426,8 +1905,10 @@ def run_consolidation(
             ),
             "leakage_groups_count": len(leakage_info["leakage_groups"]),
             "reserved_from_independent_eval_count": len(leakage_info["reserved_cids"]),
+            "checked_reference_sources": leakage_info.get("checked_reference_sources", []),
+            "inaccessible_reference_sources": leakage_info.get("inaccessible_reference_sources", []),
         },
-        "reviewer_snapshot_validation": reviewer_val,
+        "export_fidelity": export_res["fidelity_report"],
         "policy_notes": [
             "Temporary test approval is isolated from original review_status values.",
             "Commercial-release compiler acceptance does not constitute affirmative legal clearance.",
@@ -1435,12 +1916,51 @@ def run_consolidation(
             "Existing AI-reviewed annotations do not constitute an untouched gold-standard test set.",
         ],
     }
-    (out_dir / "consolidation_validation_report.json").write_text(
+    val_rep_path = out_dir / "consolidation_validation_report.json"
+    val_rep_path.write_text(
         json.dumps(validation_report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+
+    reviewer_val: Optional[Dict[str, Any]] = None
+    if build_reviewer_snapshot:
+        extra_files: List[Tuple[str, Path]] = [
+            ("revision_ledger.jsonl", out_dir / "revision_ledger.jsonl"),
+            ("duplicate_groups.jsonl", out_dir / "duplicate_groups.jsonl"),
+            ("duplicate_disposition_ledger.jsonl", out_dir / "duplicate_disposition_ledger.jsonl"),
+            ("proposed_split_manifest.json", out_dir / "proposed_split_manifest.json"),
+            ("grouped_cv_manifest.json", out_dir / "grouped_cv_manifest.json"),
+            ("per_split_distribution_report.json", out_dir / "per_split_distribution_report.json"),
+            ("class_register_distribution_report.json", out_dir / "class_register_distribution_report.json"),
+            ("export_fidelity_validation_report.json", out_dir / "export_fidelity_validation_report.json"),
+            ("consolidation_validation_report.json", val_rep_path),
+            ("exports/task1_figurative_vs_literal.jsonl", out_dir / "exports" / "task1_figurative_vs_literal.jsonl"),
+            ("exports/task2_rhetorical_family_multilabel.jsonl", out_dir / "exports" / "task2_rhetorical_family_multilabel.jsonl"),
+            ("exports/task3_typed_locus_extraction.jsonl", out_dir / "exports" / "task3_typed_locus_extraction.jsonl"),
+            ("exports/task4_explicit_surface_components.jsonl", out_dir / "exports" / "task4_explicit_surface_components.jsonl"),
+            ("exports/task5_implicit_conceptual_components.jsonl", out_dir / "exports" / "task5_implicit_conceptual_components.jsonl"),
+        ]
+        reviewer_val = package_reviewer_snapshot(
+            merge_res.consolidated_candidates,
+            indep_eval,
+            comp_info,
+            reviewer_html_path,
+            lexicon_path,
+            out_dir / "BAYAN_internal_research_v0.1",
+            out_dir / "BAYAN_internal_research_v0.1.zip",
+            extra_files_to_include=extra_files,
+        )
+        validation_report["reviewer_snapshot_validation"] = reviewer_val
+        val_rep_path.write_text(
+            json.dumps(validation_report, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
     return {
         "validation_report": validation_report,
         "split_manifest": export_res["split_manifest"],
         "distribution_report": export_res["distribution_report"],
+        "per_split_report": export_res["per_split_report"],
+        "grouped_cv_manifest": export_res["grouped_cv_manifest"],
+        "fidelity_report": export_res["fidelity_report"],
     }

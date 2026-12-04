@@ -61,6 +61,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Path to existing bayan_bgrg_reviewer.html",
     )
     parser.add_argument(
+        "--reference-file",
+        action="append",
+        default=[],
+        help="Optional calibration/benchmark reference as label=path (repeatable)",
+    )
+    parser.add_argument(
         "--no-reviewer-snapshot",
         action="store_true",
         help="Skip packaging the refreshed reviewer snapshot zip",
@@ -70,6 +76,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    ref_files: dict[str, Path] = {}
+    for item in args.reference_file:
+        if "=" in item:
+            k, v = item.split("=", 1)
+            ref_files[k.strip()] = Path(v.strip())
     result = run_consolidation(
         snapshot_path=args.snapshot,
         bayan_012a_path=args.bayan_012a,
@@ -78,6 +89,7 @@ def main(argv: list[str] | None = None) -> int:
         lexicon_path=args.lexicon,
         reviewer_html_path=args.reviewer_html,
         repo_root=REPO_ROOT,
+        reference_files=ref_files or None,
         build_reviewer_snapshot=not args.no_reviewer_snapshot,
     )
     vr = result["validation_report"]
@@ -85,10 +97,13 @@ def main(argv: list[str] | None = None) -> int:
         "inventory_counts": vr["inventory_counts"],
         "compiler_eligibility": vr["compiler_eligibility"],
         "deduplication_and_leakage": vr["deduplication_and_leakage"],
+        "export_fidelity_valid": result["fidelity_report"]["is_valid"],
+        "exported_components_total": result["fidelity_report"]["exported_components_total"],
         "proposed_split_counts": result["split_manifest"]["split_counts"],
+        "grouped_cv_feasible": result["grouped_cv_manifest"]["feasible"],
         "reviewer_snapshot_valid": (
             vr["reviewer_snapshot_validation"]["store_validation_valid"]
-            if vr["reviewer_snapshot_validation"]
+            if vr.get("reviewer_snapshot_validation")
             else None
         ),
     }
