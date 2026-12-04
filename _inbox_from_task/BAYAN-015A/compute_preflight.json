@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-04T16:13:20.440638+00:00",
+  "python_version": "3.12.16 (main, Nov 17 2026, 23:02:19) [GCC 13.3.0]",
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "cpu_count": 2,
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+  "ram_gb": 7.77,
+  "disk_free_gb": 83.01,
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "accelerate": "1.16.0",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pydantic": "2.14.3",
+    "nbformat": "5.11.1",
+    "pytest": "9.2.0"
+  },
+  "cuda_available": false,
+  "gpu_count": 0,
+  "gpu_name": null,
+  "gpu_memory_gb": null,
+  "suitable_gpu_for_transformer_training": false,
+  "huggingface_connectivity": {
+    "reachable": true,
+    "status_code": 200,
+    "model_id": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+    "sha": "9be352797bdf28a9ae21e2ae582aaaca7abdb22d"
+  },
+  "selected_pretrained_encoder": {
+    "model_id": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+    "license": "apache-2.0",
+    "architecture": "bert-base (12 layers, 768 hidden, 12 heads, ~109M params)",
+    "vocab_size": 30000,
+    "max_position_embeddings": 512,
+    "pretraining_domain": "Mixture of Classical Arabic (CA), Modern Standard Arabic (MSA), and Dialectal Arabic (DA) — 167GB / 17.3B words",
+    "rationale": "BAYAN spans classical poetry, classical prose, Qur'anic Arabic, and modern expository Arabic. CAMeLBERT-Mix is explicitly pretrained on CA+MSA+DA, carries an explicit Apache-2.0 license, requires no external morphological segmenter (preserving base-grapheme Arabic orthography), and fits comfortably on a standard 16GB Colab T4 GPU."
+  }
+}

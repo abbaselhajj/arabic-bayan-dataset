@@ -1,0 +1,801 @@
+{
+  "by_split": {
+    "train": {
+      "count": 1150,
+      "preferred_binary_counts": {
+        "FIGURATIVE": 658,
+        "LITERAL_NEGATIVE": 492
+      },
+      "alternative_binary_counts": {
+        "FIGURATIVE": 660,
+        "LITERAL_NEGATIVE": 490
+      },
+      "preferred_family_target_counts": {
+        "TASHBIH": 190,
+        "ISTIARA": 327,
+        "MAJAZ_MURSAL": 49,
+        "KINAYA": 126,
+        "MAJAZ_AQLI": 53
+      },
+      "alternative_family_target_counts": {
+        "TASHBIH": 194,
+        "ISTIARA": 339,
+        "MAJAZ_MURSAL": 56,
+        "KINAYA": 137,
+        "MAJAZ_AQLI": 66
+      },
+      "multilabel_gt1_family_count": 83,
+      "multi_interpretation_count": 31,
+      "preferred_vs_alternative_conflicts": [
+        {
+          "candidate_id": "BAYAN-010C-005",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-010C-024",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "MAJAZ_MURSAL"
+          ],
+          "alternative_families": [
+            "MAJAZ_AQLI",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-010C-039",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "MAJAZ_MURSAL"
+          ],
+          "alternative_families": [
+            "MAJAZ_AQLI",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-010C-041",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "MAJAZ_AQLI"
+          ],
+          "alternative_families": [
+            "MAJAZ_AQLI",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-010C-083",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-010C-084",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-010C-087",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI"
+          ]
+        },
+        {
+          "candidate_id": "cand_b010d_psg_raw_cls_079_u1",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "TASHBIH"
+          ],
+          "alternative_families": [
+            "KINAYA",
+            "TASHBIH"
+          ]
+        },
+        {
+          "candidate_id": "cand_b10b_w2_025",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "TASHBIH"
+          ]
+        },
+        {
+          "candidate_id": "cand_b04_cls_055",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "MAJAZ_AQLI",
+            "MAJAZ_MURSAL"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "cand_b04_cls_026",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "cand_w001_p01_022",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI"
+          ]
+        },
+        {
+          "candidate_id": "cand_w001_p02_026",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-011C-P04-08",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA",
+            "KINAYA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA",
+            "TASHBIH"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-011C-P04-26",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "TASHBIH"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "TASHBIH"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014B-P01-01",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "KINAYA"
+          ],
+          "alternative_families": [
+            "KINAYA",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014B-P01-11",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "MAJAZ_MURSAL"
+          ],
+          "alternative_families": [
+            "KINAYA",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014B-P02-02",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014B-P02-11",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "MAJAZ_MURSAL"
+          ],
+          "alternative_families": [
+            "MAJAZ_MURSAL",
+            "TASHBIH"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014B-P04-06",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014B-P04-09",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014C-P05-01",
+          "preferred_binary": "LITERAL_NEGATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [],
+          "alternative_families": [
+            "ISTIARA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014C-P05-02",
+          "preferred_binary": "LITERAL_NEGATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [],
+          "alternative_families": [
+            "TASHBIH"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014C-P05-09",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014C-P05-16",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA",
+            "MAJAZ_MURSAL"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014C-P07-11",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014C-P07-13",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "KINAYA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014C-P08-08",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "KINAYA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014E-06-006",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014E-06-009",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014E-06-015",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "KINAYA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014F-01-08",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014F-02-09",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014F-02-18",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "TASHBIH"
+          ],
+          "alternative_families": [
+            "MAJAZ_MURSAL",
+            "TASHBIH"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014J-01-11",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014J-04-13",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014K-05-006",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "MAJAZ_MURSAL"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014K-05-011",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "KINAYA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014K-07-016",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014K-08-013",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "MAJAZ_AQLI"
+          ],
+          "alternative_families": [
+            "MAJAZ_AQLI",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014N-01-04",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "TASHBIH"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "TASHBIH"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014N-02-01",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "KINAYA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014N-02-03",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014N-02-11",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "ISTIARA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014N-03-10",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "MAJAZ_AQLI",
+            "MAJAZ_MURSAL"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "MAJAZ_AQLI",
+            "MAJAZ_MURSAL"
+          ]
+        },
+        {
+          "candidate_id": "BAYAN-014O-06-07",
+          "preferred_binary": "FIGURATIVE",
+          "alternative_binary": "FIGURATIVE",
+          "preferred_families": [
+            "KINAYA"
+          ],
+          "alternative_families": [
+            "ISTIARA",
+            "KINAYA"
+          ]
+        }
+      ],
+      "context_status_counts": {
+        "FALLBACK_SINGLE_UNIT": 329,
+        "VERIFIED_CONTEXT": 816,
+        "FALLBACK_UNVERIFIED_POST_FILTER_ADJACENCY": 5
+      },
+      "verified_context_count": 816,
+      "target_only_fallback_count": 334,
+      "register_counts": {
+        "CLASSICAL_POETRY": 454,
+        "CLASSICAL_PROSE": 363,
+        "MSA_JOURNALISTIC": 15,
+        "MSA_EXPOSITORY": 282,
+        "MSA_LITERARY": 2,
+        "QURAN_IMLAI_STANDARD": 34
+      },
+      "source_origin_counts": {
+        "SCHOLARLY_TEXTBOOK_REFERENCE": 166,
+        "NATURALLY_OCCURRING_TEXT": 984
+      }
+    },
+    "dev": {
+      "count": 74,
+      "preferred_binary_counts": {
+        "LITERAL_NEGATIVE": 58,
+        "FIGURATIVE": 16
+      },
+      "alternative_binary_counts": {
+        "LITERAL_NEGATIVE": 58,
+        "FIGURATIVE": 16
+      },
+      "preferred_family_target_counts": {
+        "TASHBIH": 1,
+        "ISTIARA": 15,
+        "MAJAZ_MURSAL": 0,
+        "KINAYA": 1,
+        "MAJAZ_AQLI": 2
+      },
+      "alternative_family_target_counts": {
+        "TASHBIH": 1,
+        "ISTIARA": 15,
+        "MAJAZ_MURSAL": 0,
+        "KINAYA": 1,
+        "MAJAZ_AQLI": 2
+      },
+      "multilabel_gt1_family_count": 3,
+      "multi_interpretation_count": 1,
+      "preferred_vs_alternative_conflicts": [],
+      "context_status_counts": {
+        "VERIFIED_CONTEXT": 70,
+        "FALLBACK_SINGLE_UNIT": 4
+      },
+      "verified_context_count": 70,
+      "target_only_fallback_count": 4,
+      "register_counts": {
+        "MSA_EXPOSITORY": 61,
+        "CLASSICAL_POETRY": 13
+      },
+      "source_origin_counts": {
+        "NATURALLY_OCCURRING_TEXT": 74
+      }
+    }
+  },
+  "total_eligible": 1224,
+  "tokenizer_analysis": {
+    "tokenizer_name": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+    "vocab_size": 30000,
+    "by_input_mode": {
+      "target_only": {
+        "count": 1224,
+        "mean_tokens": 21.86,
+        "median_tokens": 18.0,
+        "p95_tokens": 51.0,
+        "max_tokens": 75,
+        "mean_subword_fertility": 1.801,
+        "truncation_rate_128": 0.0,
+        "truncation_rate_256": 0.0,
+        "truncation_rate_512": 0.0,
+        "by_register": {
+          "CLASSICAL_POETRY": {
+            "count": 467,
+            "mean_tokens": 17.55,
+            "p95_tokens": 21.0,
+            "max_tokens": 25,
+            "mean_subword_fertility": 1.834,
+            "truncation_rate_128": 0.0,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          },
+          "CLASSICAL_PROSE": {
+            "count": 363,
+            "mean_tokens": 16.2,
+            "p95_tokens": 26.9,
+            "max_tokens": 71,
+            "mean_subword_fertility": 1.956,
+            "truncation_rate_128": 0.0,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          },
+          "MSA_EXPOSITORY": {
+            "count": 343,
+            "mean_tokens": 35.19,
+            "p95_tokens": 61.9,
+            "max_tokens": 75,
+            "mean_subword_fertility": 1.575,
+            "truncation_rate_128": 0.0,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          },
+          "MSA_JOURNALISTIC": {
+            "count": 15,
+            "mean_tokens": 14.53,
+            "p95_tokens": 20.0,
+            "max_tokens": 20,
+            "mean_subword_fertility": 1.813,
+            "truncation_rate_128": 0.0,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          },
+          "MSA_LITERARY": {
+            "count": 2,
+            "mean_tokens": 14.5,
+            "p95_tokens": 17.65,
+            "max_tokens": 18,
+            "mean_subword_fertility": 1.536,
+            "truncation_rate_128": 0.0,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          },
+          "QURAN_IMLAI_STANDARD": {
+            "count": 34,
+            "mean_tokens": 10.5,
+            "p95_tokens": 18.35,
+            "max_tokens": 20,
+            "mean_subword_fertility": 1.971,
+            "truncation_rate_128": 0.0,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          }
+        }
+      },
+      "context_aware": {
+        "count": 1224,
+        "mean_tokens": 74.04,
+        "median_tokens": 75.0,
+        "p95_tokens": 149.0,
+        "max_tokens": 223,
+        "mean_subword_fertility": 2.415,
+        "truncation_rate_128": 0.0972,
+        "truncation_rate_256": 0.0,
+        "truncation_rate_512": 0.0,
+        "by_register": {
+          "CLASSICAL_POETRY": {
+            "count": 467,
+            "mean_tokens": 68.13,
+            "p95_tokens": 91.0,
+            "max_tokens": 96,
+            "mean_subword_fertility": 2.465,
+            "truncation_rate_128": 0.0,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          },
+          "CLASSICAL_PROSE": {
+            "count": 363,
+            "mean_tokens": 51.71,
+            "p95_tokens": 81.0,
+            "max_tokens": 119,
+            "mean_subword_fertility": 2.753,
+            "truncation_rate_128": 0.0,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          },
+          "MSA_EXPOSITORY": {
+            "count": 343,
+            "mean_tokens": 112.62,
+            "p95_tokens": 179.8,
+            "max_tokens": 223,
+            "mean_subword_fertility": 1.902,
+            "truncation_rate_128": 0.3469,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          },
+          "MSA_JOURNALISTIC": {
+            "count": 15,
+            "mean_tokens": 37.27,
+            "p95_tokens": 73.0,
+            "max_tokens": 73,
+            "mean_subword_fertility": 2.556,
+            "truncation_rate_128": 0.0,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          },
+          "MSA_LITERARY": {
+            "count": 2,
+            "mean_tokens": 27.5,
+            "p95_tokens": 30.65,
+            "max_tokens": 31,
+            "mean_subword_fertility": 2.44,
+            "truncation_rate_128": 0.0,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          },
+          "QURAN_IMLAI_STANDARD": {
+            "count": 34,
+            "mean_tokens": 23.5,
+            "p95_tokens": 31.35,
+            "max_tokens": 33,
+            "mean_subword_fertility": 3.222,
+            "truncation_rate_128": 0.0,
+            "truncation_rate_256": 0.0,
+            "truncation_rate_512": 0.0
+          }
+        }
+      }
+    }
+  }
+}

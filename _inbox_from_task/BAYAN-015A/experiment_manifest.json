@@ -1,0 +1,62 @@
+{
+  "assignment": "BAYAN-015A",
+  "generated_at": "2026-12-04T16:13:30.927444+00:00",
+  "dataset_version": "BAYAN_internal_research_v0.5",
+  "dataset_zip_sha256": "b75901558c1a4ac71d7a5f2bebc1d213840168e536f178157456ae3233a111d1",
+  "repo_commit_sha": "b9be15f99735d1fa5f1bfc878268e08314f266e1",
+  "selected_model": {
+    "model_id": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+    "license": "apache-2.0",
+    "architecture": "bert-base (12 layers, 768 hidden, 12 heads, ~109M params)",
+    "vocab_size": 30000,
+    "max_position_embeddings": 512,
+    "pretraining_domain": "Mixture of Classical Arabic (CA), Modern Standard Arabic (MSA), and Dialectal Arabic (DA) — 167GB / 17.3B words",
+    "rationale": "BAYAN spans classical poetry, classical prose, Qur'anic Arabic, and modern expository Arabic. CAMeLBERT-Mix is explicitly pretrained on CA+MSA+DA, carries an explicit Apache-2.0 license, requires no external morphological segmenter (preserving base-grapheme Arabic orthography), and fits comfortably on a standard 16GB Colab T4 GPU."
+  },
+  "huggingface_connectivity": {
+    "reachable": true,
+    "status_code": 200,
+    "model_id": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+    "sha": "9be352797bdf28a9ae21e2ae582aaaca7abdb22d"
+  },
+  "splits": {
+    "train": 1150,
+    "dev": 74,
+    "test_provisional": 109
+  },
+  "supervision_convention": "preferred_interpretation_primary_view (713 FIGURATIVE / 620 LITERAL_NEGATIVE overall); alternative-aware view preserved separately",
+  "preprocessing": "Non-destructive whitespace normalization on text_base; verified context wrapped in [PREV]/[TARGET]/[NEXT] with target-only fallback for single-unit or UNVERIFIED_POST_FILTER_ADJACENCY",
+  "random_seed": 42,
+  "software_versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "accelerate": "1.16.0",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pydantic": "2.14.3",
+    "nbformat": "5.11.1",
+    "pytest": "9.2.0"
+  },
+  "hardware_environment": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "cpu_count": 2,
+    "ram_gb": 7.77,
+    "cuda_available": false,
+    "gpu_name": null
+  },
+  "experiment_statuses": {
+    "traditional_baselines": "EXECUTED",
+    "A1_binary_target_only": "PREPARED_NOT_EXECUTED",
+    "A2_binary_context_aware": "PREPARED_NOT_EXECUTED",
+    "B1_multilabel_target_only": "PREPARED_NOT_EXECUTED",
+    "B2_multilabel_context_aware": "OPTIONAL_NOT_RUN"
+  },
+  "plots": [
+    "plots/task_a_baselines.png",
+    "plots/task_a_confusion_matrix.png",
+    "plots/task_b_per_family_f1.png",
+    "plots/token_length_distribution.png"
+  ]
+}

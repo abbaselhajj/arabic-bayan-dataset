@@ -1,0 +1,44 @@
+{
+  "status": "PASSED",
+  "total_compiled_records": 1333,
+  "split_counts": {
+    "train": 1150,
+    "dev": 74,
+    "test_provisional": 109
+  },
+  "leakage_group_counts": {
+    "train": 161,
+    "dev": 38,
+    "test_provisional": 25
+  },
+  "leakage_group_intersections": {
+    "train_vs_dev": 0,
+    "train_vs_test_provisional": 0,
+    "dev_vs_test_provisional": 0
+  },
+  "frozen_holdout_registry_count": 87,
+  "frozen_holdout_in_train_or_dev": 0,
+  "reserved_eval_targets_count": 0,
+  "reserved_eval_in_train_or_dev": 0,
+  "scholarly_in_dev_count": 0,
+  "dataset_verification": {
+    "dataset_version": "BAYAN_internal_research_v0.5",
+    "zip_check": {
+      "checked": true,
+      "path": "/home/antigravity/bayan_v05_data/BAYAN_internal_research_v0.5.zip",
+      "expected_sha256": "b75901558c1a4ac71d7a5f2bebc1d213840168e536f178157456ae3233a111d1",
+      "actual_sha256": "b75901558c1a4ac71d7a5f2bebc1d213840168e536f178157456ae3233a111d1",
+      "match": true
+    },
+    "manifest_files_verified": 40,
+    "counts": {
+      "primary_candidates_count": 1418,
+      "compiled_annotations": 1333,
+      "quarantined_count": 85,
+      "train": 1150,
+      "dev": 74,
+      "test_provisional": 109,
+      "primary_loci_count": 941
+    }
+  }
+}

@@ -1,0 +1,3840 @@
+{
+  "dataset_version": "BAYAN_internal_research_v0.5",
+  "supervision_convention": "preferred_interpretation_primary_view",
+  "eval_split": "dev",
+  "eval_count": 74,
+  "traditional_baselines": {
+    "task_a": {
+      "majority_class__target_only": {
+        "model_name": "majority_class",
+        "input_mode": "target_only",
+        "runtime_sec": 0.1182,
+        "metrics": {
+          "n_eval": 74,
+          "accuracy": 0.216216,
+          "balanced_accuracy": 0.5,
+          "macro_f1": 0.177778,
+          "per_class": {
+            "LITERAL_NEGATIVE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 58
+            },
+            "FIGURATIVE": {
+              "precision": 0.216216,
+              "recall": 1.0,
+              "f1": 0.355556,
+              "support": 16
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LITERAL_NEGATIVE",
+              "FIGURATIVE"
+            ],
+            "matrix": [
+              [
+                0,
+                58
+              ],
+              [
+                0,
+                16
+              ]
+            ],
+            "tn": 0,
+            "fp": 58,
+            "fn": 0,
+            "tp": 16
+          },
+          "low_support_warning": false
+        },
+        "stratified": {
+          "by_register": {
+            "CLASSICAL_POETRY": {
+              "support": 13,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 13,
+                "accuracy": 0.769231,
+                "balanced_accuracy": 0.5,
+                "macro_f1": 0.434783,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 3
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.769231,
+                    "recall": 1.0,
+                    "f1": 0.869565,
+                    "support": 10
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      0,
+                      10
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 3,
+                  "fn": 0,
+                  "tp": 10
+                },
+                "low_support_warning": false
+              }
+            },
+            "MSA_EXPOSITORY": {
+              "support": 61,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 61,
+                "accuracy": 0.098361,
+                "balanced_accuracy": 0.5,
+                "macro_f1": 0.089552,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 55
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.098361,
+                    "recall": 1.0,
+                    "f1": 0.179104,
+                    "support": 6
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      55
+                    ],
+                    [
+                      0,
+                      6
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 55,
+                  "fn": 0,
+                  "tp": 6
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_source_origin": {
+            "NATURALLY_OCCURRING_TEXT": {
+              "support": 74,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 74,
+                "accuracy": 0.216216,
+                "balanced_accuracy": 0.5,
+                "macro_f1": 0.177778,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 58
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.216216,
+                    "recall": 1.0,
+                    "f1": 0.355556,
+                    "support": 16
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      58
+                    ],
+                    [
+                      0,
+                      16
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 58,
+                  "fn": 0,
+                  "tp": 16
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_target_multiplicity": {
+            "LITERAL_NEGATIVE": {
+              "support": 58,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 58,
+                "accuracy": 0.0,
+                "balanced_accuracy": 0.0,
+                "macro_f1": 0.0,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 58
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      58
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 58,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "low_support_warning": false
+              }
+            },
+            "MULTILABEL_GT1": {
+              "support": 3,
+              "low_support_warning": true,
+              "task_a": {
+                "n_eval": 3,
+                "accuracy": 1.0,
+                "balanced_accuracy": 1.0,
+                "macro_f1": 0.5,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  },
+                  "FIGURATIVE": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 3
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 0,
+                  "fn": 0,
+                  "tp": 3
+                },
+                "low_support_warning": true
+              }
+            },
+            "SINGLE_FAMILY": {
+              "support": 13,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 13,
+                "accuracy": 1.0,
+                "balanced_accuracy": 1.0,
+                "macro_f1": 0.5,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  },
+                  "FIGURATIVE": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 13
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      13
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 0,
+                  "fn": 0,
+                  "tp": 13
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_context_availability": {
+            "TARGET_ONLY_FALLBACK": {
+              "support": 4,
+              "low_support_warning": true,
+              "task_a": {
+                "n_eval": 4,
+                "accuracy": 0.5,
+                "balanced_accuracy": 0.5,
+                "macro_f1": 0.333333,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 2
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "f1": 0.666667,
+                    "support": 2
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 2,
+                  "fn": 0,
+                  "tp": 2
+                },
+                "low_support_warning": true
+              }
+            },
+            "VERIFIED_CONTEXT": {
+              "support": 70,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 70,
+                "accuracy": 0.2,
+                "balanced_accuracy": 0.5,
+                "macro_f1": 0.166667,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 56
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.2,
+                    "recall": 1.0,
+                    "f1": 0.333333,
+                    "support": 14
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      56
+                    ],
+                    [
+                      0,
+                      14
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 56,
+                  "fn": 0,
+                  "tp": 14
+                },
+                "low_support_warning": false
+              }
+            }
+          }
+        }
+      },
+      "word_tfidf_logreg__target_only": {
+        "model_name": "word_tfidf_logreg",
+        "input_mode": "target_only",
+        "runtime_sec": 0.1832,
+        "metrics": {
+          "n_eval": 74,
+          "accuracy": 0.756757,
+          "balanced_accuracy": 0.641164,
+          "macro_f1": 0.641164,
+          "per_class": {
+            "LITERAL_NEGATIVE": {
+              "precision": 0.844828,
+              "recall": 0.844828,
+              "f1": 0.844828,
+              "support": 58
+            },
+            "FIGURATIVE": {
+              "precision": 0.4375,
+              "recall": 0.4375,
+              "f1": 0.4375,
+              "support": 16
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LITERAL_NEGATIVE",
+              "FIGURATIVE"
+            ],
+            "matrix": [
+              [
+                49,
+                9
+              ],
+              [
+                9,
+                7
+              ]
+            ],
+            "tn": 49,
+            "fp": 9,
+            "fn": 9,
+            "tp": 7
+          },
+          "low_support_warning": false
+        },
+        "stratified": {
+          "by_register": {
+            "CLASSICAL_POETRY": {
+              "support": 13,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 13,
+                "accuracy": 0.615385,
+                "balanced_accuracy": 0.516667,
+                "macro_f1": 0.511278,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.25,
+                    "recall": 0.333333,
+                    "f1": 0.285714,
+                    "support": 3
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.777778,
+                    "recall": 0.7,
+                    "f1": 0.736842,
+                    "support": 10
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      3,
+                      7
+                    ]
+                  ],
+                  "tn": 1,
+                  "fp": 2,
+                  "fn": 3,
+                  "tp": 7
+                },
+                "low_support_warning": false
+              }
+            },
+            "MSA_EXPOSITORY": {
+              "support": 61,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 61,
+                "accuracy": 0.786885,
+                "balanced_accuracy": 0.436364,
+                "macro_f1": 0.440367,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.888889,
+                    "recall": 0.872727,
+                    "f1": 0.880734,
+                    "support": 55
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 6
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      48,
+                      7
+                    ],
+                    [
+                      6,
+                      0
+                    ]
+                  ],
+                  "tn": 48,
+                  "fp": 7,
+                  "fn": 6,
+                  "tp": 0
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_source_origin": {
+            "NATURALLY_OCCURRING_TEXT": {
+              "support": 74,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 74,
+                "accuracy": 0.756757,
+                "balanced_accuracy": 0.641164,
+                "macro_f1": 0.641164,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.844828,
+                    "recall": 0.844828,
+                    "f1": 0.844828,
+                    "support": 58
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.4375,
+                    "recall": 0.4375,
+                    "f1": 0.4375,
+                    "support": 16
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      49,
+                      9
+                    ],
+                    [
+                      9,
+                      7
+                    ]
+                  ],
+                  "tn": 49,
+                  "fp": 9,
+                  "fn": 9,
+                  "tp": 7
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_target_multiplicity": {
+            "LITERAL_NEGATIVE": {
+              "support": 58,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 58,
+                "accuracy": 0.844828,
+                "balanced_accuracy": 0.844828,
+                "macro_f1": 0.457944,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 1.0,
+                    "recall": 0.844828,
+                    "f1": 0.915888,
+                    "support": 58
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      49,
+                      9
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "tn": 49,
+                  "fp": 9,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "low_support_warning": false
+              }
+            },
+            "MULTILABEL_GT1": {
+              "support": 3,
+              "low_support_warning": true,
+              "task_a": {
+                "n_eval": 3,
+                "accuracy": 0.666667,
+                "balanced_accuracy": 0.666667,
+                "macro_f1": 0.4,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  },
+                  "FIGURATIVE": {
+                    "precision": 1.0,
+                    "recall": 0.666667,
+                    "f1": 0.8,
+                    "support": 3
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "tp": 2
+                },
+                "low_support_warning": true
+              }
+            },
+            "SINGLE_FAMILY": {
+              "support": 13,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 13,
+                "accuracy": 0.384615,
+                "balanced_accuracy": 0.384615,
+                "macro_f1": 0.277778,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  },
+                  "FIGURATIVE": {
+                    "precision": 1.0,
+                    "recall": 0.384615,
+                    "f1": 0.555556,
+                    "support": 13
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8,
+                      5
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 0,
+                  "fn": 8,
+                  "tp": 5
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_context_availability": {
+            "TARGET_ONLY_FALLBACK": {
+              "support": 4,
+              "low_support_warning": true,
+              "task_a": {
+                "n_eval": 4,
+                "accuracy": 0.5,
+                "balanced_accuracy": 0.5,
+                "macro_f1": 0.333333,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "f1": 0.666667,
+                    "support": 2
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 2
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "tn": 2,
+                  "fp": 0,
+                  "fn": 2,
+                  "tp": 0
+                },
+                "low_support_warning": true
+              }
+            },
+            "VERIFIED_CONTEXT": {
+              "support": 70,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 70,
+                "accuracy": 0.771429,
+                "balanced_accuracy": 0.669643,
+                "macro_f1": 0.660606,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.87037,
+                    "recall": 0.839286,
+                    "f1": 0.854545,
+                    "support": 56
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.4375,
+                    "recall": 0.5,
+                    "f1": 0.466667,
+                    "support": 14
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      47,
+                      9
+                    ],
+                    [
+                      7,
+                      7
+                    ]
+                  ],
+                  "tn": 47,
+                  "fp": 9,
+                  "fn": 7,
+                  "tp": 7
+                },
+                "low_support_warning": false
+              }
+            }
+          }
+        }
+      },
+      "char_tfidf_logreg__target_only": {
+        "model_name": "char_tfidf_logreg",
+        "input_mode": "target_only",
+        "runtime_sec": 0.6265,
+        "metrics": {
+          "n_eval": 74,
+          "accuracy": 0.837838,
+          "balanced_accuracy": 0.738147,
+          "macro_f1": 0.749153,
+          "per_class": {
+            "LITERAL_NEGATIVE": {
+              "precision": 0.883333,
+              "recall": 0.913793,
+              "f1": 0.898305,
+              "support": 58
+            },
+            "FIGURATIVE": {
+              "precision": 0.642857,
+              "recall": 0.5625,
+              "f1": 0.6,
+              "support": 16
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LITERAL_NEGATIVE",
+              "FIGURATIVE"
+            ],
+            "matrix": [
+              [
+                53,
+                5
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "tn": 53,
+            "fp": 5,
+            "fn": 7,
+            "tp": 9
+          },
+          "low_support_warning": false
+        },
+        "stratified": {
+          "by_register": {
+            "CLASSICAL_POETRY": {
+              "support": 13,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 13,
+                "accuracy": 0.692308,
+                "balanced_accuracy": 0.45,
+                "macro_f1": 0.409091,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 3
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.75,
+                    "recall": 0.9,
+                    "f1": 0.818182,
+                    "support": 10
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      1,
+                      9
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 3,
+                  "fn": 1,
+                  "tp": 9
+                },
+                "low_support_warning": false
+              }
+            },
+            "MSA_EXPOSITORY": {
+              "support": 61,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 61,
+                "accuracy": 0.868852,
+                "balanced_accuracy": 0.481818,
+                "macro_f1": 0.464912,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.898305,
+                    "recall": 0.963636,
+                    "f1": 0.929825,
+                    "support": 55
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 6
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      53,
+                      2
+                    ],
+                    [
+                      6,
+                      0
+                    ]
+                  ],
+                  "tn": 53,
+                  "fp": 2,
+                  "fn": 6,
+                  "tp": 0
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_source_origin": {
+            "NATURALLY_OCCURRING_TEXT": {
+              "support": 74,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 74,
+                "accuracy": 0.837838,
+                "balanced_accuracy": 0.738147,
+                "macro_f1": 0.749153,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.883333,
+                    "recall": 0.913793,
+                    "f1": 0.898305,
+                    "support": 58
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.642857,
+                    "recall": 0.5625,
+                    "f1": 0.6,
+                    "support": 16
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      53,
+                      5
+                    ],
+                    [
+                      7,
+                      9
+                    ]
+                  ],
+                  "tn": 53,
+                  "fp": 5,
+                  "fn": 7,
+                  "tp": 9
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_target_multiplicity": {
+            "LITERAL_NEGATIVE": {
+              "support": 58,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 58,
+                "accuracy": 0.913793,
+                "balanced_accuracy": 0.913793,
+                "macro_f1": 0.477477,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 1.0,
+                    "recall": 0.913793,
+                    "f1": 0.954955,
+                    "support": 58
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      53,
+                      5
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "tn": 53,
+                  "fp": 5,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "low_support_warning": false
+              }
+            },
+            "MULTILABEL_GT1": {
+              "support": 3,
+              "low_support_warning": true,
+              "task_a": {
+                "n_eval": 3,
+                "accuracy": 0.666667,
+                "balanced_accuracy": 0.666667,
+                "macro_f1": 0.4,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  },
+                  "FIGURATIVE": {
+                    "precision": 1.0,
+                    "recall": 0.666667,
+                    "f1": 0.8,
+                    "support": 3
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "tp": 2
+                },
+                "low_support_warning": true
+              }
+            },
+            "SINGLE_FAMILY": {
+              "support": 13,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 13,
+                "accuracy": 0.538462,
+                "balanced_accuracy": 0.538462,
+                "macro_f1": 0.35,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  },
+                  "FIGURATIVE": {
+                    "precision": 1.0,
+                    "recall": 0.538462,
+                    "f1": 0.7,
+                    "support": 13
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      7
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 0,
+                  "fn": 6,
+                  "tp": 7
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_context_availability": {
+            "TARGET_ONLY_FALLBACK": {
+              "support": 4,
+              "low_support_warning": true,
+              "task_a": {
+                "n_eval": 4,
+                "accuracy": 0.5,
+                "balanced_accuracy": 0.5,
+                "macro_f1": 0.333333,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "f1": 0.666667,
+                    "support": 2
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 2
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "tn": 2,
+                  "fp": 0,
+                  "fn": 2,
+                  "tp": 0
+                },
+                "low_support_warning": true
+              }
+            },
+            "VERIFIED_CONTEXT": {
+              "support": 70,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 70,
+                "accuracy": 0.857143,
+                "balanced_accuracy": 0.776786,
+                "macro_f1": 0.776786,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.910714,
+                    "recall": 0.910714,
+                    "f1": 0.910714,
+                    "support": 56
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.642857,
+                    "recall": 0.642857,
+                    "f1": 0.642857,
+                    "support": 14
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      51,
+                      5
+                    ],
+                    [
+                      5,
+                      9
+                    ]
+                  ],
+                  "tn": 51,
+                  "fp": 5,
+                  "fn": 5,
+                  "tp": 9
+                },
+                "low_support_warning": false
+              }
+            }
+          }
+        }
+      },
+      "combined_tfidf_logreg__target_only": {
+        "model_name": "combined_tfidf_logreg",
+        "input_mode": "target_only",
+        "runtime_sec": 0.5699,
+        "metrics": {
+          "n_eval": 74,
+          "accuracy": 0.824324,
+          "balanced_accuracy": 0.706897,
+          "macro_f1": 0.72124,
+          "per_class": {
+            "LITERAL_NEGATIVE": {
+              "precision": 0.868852,
+              "recall": 0.913793,
+              "f1": 0.890756,
+              "support": 58
+            },
+            "FIGURATIVE": {
+              "precision": 0.615385,
+              "recall": 0.5,
+              "f1": 0.551724,
+              "support": 16
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LITERAL_NEGATIVE",
+              "FIGURATIVE"
+            ],
+            "matrix": [
+              [
+                53,
+                5
+              ],
+              [
+                8,
+                8
+              ]
+            ],
+            "tn": 53,
+            "fp": 5,
+            "fn": 8,
+            "tp": 8
+          },
+          "low_support_warning": false
+        },
+        "stratified": {
+          "by_register": {
+            "CLASSICAL_POETRY": {
+              "support": 13,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 13,
+                "accuracy": 0.692308,
+                "balanced_accuracy": 0.566667,
+                "macro_f1": 0.566667,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.333333,
+                    "recall": 0.333333,
+                    "f1": 0.333333,
+                    "support": 3
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.8,
+                    "recall": 0.8,
+                    "f1": 0.8,
+                    "support": 10
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  "tn": 1,
+                  "fp": 2,
+                  "fn": 2,
+                  "tp": 8
+                },
+                "low_support_warning": false
+              }
+            },
+            "MSA_EXPOSITORY": {
+              "support": 61,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 61,
+                "accuracy": 0.852459,
+                "balanced_accuracy": 0.472727,
+                "macro_f1": 0.460177,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.896552,
+                    "recall": 0.945455,
+                    "f1": 0.920354,
+                    "support": 55
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 6
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      52,
+                      3
+                    ],
+                    [
+                      6,
+                      0
+                    ]
+                  ],
+                  "tn": 52,
+                  "fp": 3,
+                  "fn": 6,
+                  "tp": 0
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_source_origin": {
+            "NATURALLY_OCCURRING_TEXT": {
+              "support": 74,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 74,
+                "accuracy": 0.824324,
+                "balanced_accuracy": 0.706897,
+                "macro_f1": 0.72124,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.868852,
+                    "recall": 0.913793,
+                    "f1": 0.890756,
+                    "support": 58
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.615385,
+                    "recall": 0.5,
+                    "f1": 0.551724,
+                    "support": 16
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      53,
+                      5
+                    ],
+                    [
+                      8,
+                      8
+                    ]
+                  ],
+                  "tn": 53,
+                  "fp": 5,
+                  "fn": 8,
+                  "tp": 8
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_target_multiplicity": {
+            "LITERAL_NEGATIVE": {
+              "support": 58,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 58,
+                "accuracy": 0.913793,
+                "balanced_accuracy": 0.913793,
+                "macro_f1": 0.477477,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 1.0,
+                    "recall": 0.913793,
+                    "f1": 0.954955,
+                    "support": 58
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      53,
+                      5
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "tn": 53,
+                  "fp": 5,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "low_support_warning": false
+              }
+            },
+            "MULTILABEL_GT1": {
+              "support": 3,
+              "low_support_warning": true,
+              "task_a": {
+                "n_eval": 3,
+                "accuracy": 0.666667,
+                "balanced_accuracy": 0.666667,
+                "macro_f1": 0.4,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  },
+                  "FIGURATIVE": {
+                    "precision": 1.0,
+                    "recall": 0.666667,
+                    "f1": 0.8,
+                    "support": 3
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "tp": 2
+                },
+                "low_support_warning": true
+              }
+            },
+            "SINGLE_FAMILY": {
+              "support": 13,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 13,
+                "accuracy": 0.461538,
+                "balanced_accuracy": 0.461538,
+                "macro_f1": 0.315789,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  },
+                  "FIGURATIVE": {
+                    "precision": 1.0,
+                    "recall": 0.461538,
+                    "f1": 0.631579,
+                    "support": 13
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      7,
+                      6
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 0,
+                  "fn": 7,
+                  "tp": 6
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_context_availability": {
+            "TARGET_ONLY_FALLBACK": {
+              "support": 4,
+              "low_support_warning": true,
+              "task_a": {
+                "n_eval": 4,
+                "accuracy": 0.5,
+                "balanced_accuracy": 0.5,
+                "macro_f1": 0.333333,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "f1": 0.666667,
+                    "support": 2
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 2
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "tn": 2,
+                  "fp": 0,
+                  "fn": 2,
+                  "tp": 0
+                },
+                "low_support_warning": true
+              }
+            },
+            "VERIFIED_CONTEXT": {
+              "support": 70,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 70,
+                "accuracy": 0.842857,
+                "balanced_accuracy": 0.741071,
+                "macro_f1": 0.747624,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.894737,
+                    "recall": 0.910714,
+                    "f1": 0.902655,
+                    "support": 56
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.615385,
+                    "recall": 0.571429,
+                    "f1": 0.592593,
+                    "support": 14
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      51,
+                      5
+                    ],
+                    [
+                      6,
+                      8
+                    ]
+                  ],
+                  "tn": 51,
+                  "fp": 5,
+                  "fn": 6,
+                  "tp": 8
+                },
+                "low_support_warning": false
+              }
+            }
+          }
+        }
+      },
+      "combined_tfidf_logreg__context_aware": {
+        "model_name": "combined_tfidf_logreg",
+        "input_mode": "context_aware",
+        "runtime_sec": 1.2424,
+        "metrics": {
+          "n_eval": 74,
+          "accuracy": 0.851351,
+          "balanced_accuracy": 0.701509,
+          "macro_f1": 0.735285,
+          "per_class": {
+            "LITERAL_NEGATIVE": {
+              "precision": 0.861538,
+              "recall": 0.965517,
+              "f1": 0.910569,
+              "support": 58
+            },
+            "FIGURATIVE": {
+              "precision": 0.777778,
+              "recall": 0.4375,
+              "f1": 0.56,
+              "support": 16
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LITERAL_NEGATIVE",
+              "FIGURATIVE"
+            ],
+            "matrix": [
+              [
+                56,
+                2
+              ],
+              [
+                9,
+                7
+              ]
+            ],
+            "tn": 56,
+            "fp": 2,
+            "fn": 9,
+            "tp": 7
+          },
+          "low_support_warning": false
+        },
+        "stratified": {
+          "by_register": {
+            "CLASSICAL_POETRY": {
+              "support": 13,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 13,
+                "accuracy": 0.615385,
+                "balanced_accuracy": 0.516667,
+                "macro_f1": 0.511278,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.25,
+                    "recall": 0.333333,
+                    "f1": 0.285714,
+                    "support": 3
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.777778,
+                    "recall": 0.7,
+                    "f1": 0.736842,
+                    "support": 10
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      3,
+                      7
+                    ]
+                  ],
+                  "tn": 1,
+                  "fp": 2,
+                  "fn": 3,
+                  "tp": 7
+                },
+                "low_support_warning": false
+              }
+            },
+            "MSA_EXPOSITORY": {
+              "support": 61,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 61,
+                "accuracy": 0.901639,
+                "balanced_accuracy": 0.5,
+                "macro_f1": 0.474138,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.901639,
+                    "recall": 1.0,
+                    "f1": 0.948276,
+                    "support": 55
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 6
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      55,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ]
+                  ],
+                  "tn": 55,
+                  "fp": 0,
+                  "fn": 6,
+                  "tp": 0
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_source_origin": {
+            "NATURALLY_OCCURRING_TEXT": {
+              "support": 74,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 74,
+                "accuracy": 0.851351,
+                "balanced_accuracy": 0.701509,
+                "macro_f1": 0.735285,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.861538,
+                    "recall": 0.965517,
+                    "f1": 0.910569,
+                    "support": 58
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.777778,
+                    "recall": 0.4375,
+                    "f1": 0.56,
+                    "support": 16
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      56,
+                      2
+                    ],
+                    [
+                      9,
+                      7
+                    ]
+                  ],
+                  "tn": 56,
+                  "fp": 2,
+                  "fn": 9,
+                  "tp": 7
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_target_multiplicity": {
+            "LITERAL_NEGATIVE": {
+              "support": 58,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 58,
+                "accuracy": 0.965517,
+                "balanced_accuracy": 0.965517,
+                "macro_f1": 0.491228,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 1.0,
+                    "recall": 0.965517,
+                    "f1": 0.982456,
+                    "support": 58
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      56,
+                      2
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "tn": 56,
+                  "fp": 2,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "low_support_warning": false
+              }
+            },
+            "MULTILABEL_GT1": {
+              "support": 3,
+              "low_support_warning": true,
+              "task_a": {
+                "n_eval": 3,
+                "accuracy": 0.0,
+                "balanced_accuracy": 0.0,
+                "macro_f1": 0.0,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 3
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 0,
+                  "fn": 3,
+                  "tp": 0
+                },
+                "low_support_warning": true
+              }
+            },
+            "SINGLE_FAMILY": {
+              "support": 13,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 13,
+                "accuracy": 0.538462,
+                "balanced_accuracy": 0.538462,
+                "macro_f1": 0.35,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 0
+                  },
+                  "FIGURATIVE": {
+                    "precision": 1.0,
+                    "recall": 0.538462,
+                    "f1": 0.7,
+                    "support": 13
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      7
+                    ]
+                  ],
+                  "tn": 0,
+                  "fp": 0,
+                  "fn": 6,
+                  "tp": 7
+                },
+                "low_support_warning": false
+              }
+            }
+          },
+          "by_context_availability": {
+            "TARGET_ONLY_FALLBACK": {
+              "support": 4,
+              "low_support_warning": true,
+              "task_a": {
+                "n_eval": 4,
+                "accuracy": 0.5,
+                "balanced_accuracy": 0.5,
+                "macro_f1": 0.333333,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "f1": 0.666667,
+                    "support": 2
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 2
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "tn": 2,
+                  "fp": 0,
+                  "fn": 2,
+                  "tp": 0
+                },
+                "low_support_warning": true
+              }
+            },
+            "VERIFIED_CONTEXT": {
+              "support": 70,
+              "low_support_warning": false,
+              "task_a": {
+                "n_eval": 70,
+                "accuracy": 0.871429,
+                "balanced_accuracy": 0.732143,
+                "macro_f1": 0.765886,
+                "per_class": {
+                  "LITERAL_NEGATIVE": {
+                    "precision": 0.885246,
+                    "recall": 0.964286,
+                    "f1": 0.923077,
+                    "support": 56
+                  },
+                  "FIGURATIVE": {
+                    "precision": 0.777778,
+                    "recall": 0.5,
+                    "f1": 0.608696,
+                    "support": 14
+                  }
+                },
+                "confusion_matrix": {
+                  "labels": [
+                    "LITERAL_NEGATIVE",
+                    "FIGURATIVE"
+                  ],
+                  "matrix": [
+                    [
+                      54,
+                      2
+                    ],
+                    [
+                      7,
+                      7
+                    ]
+                  ],
+                  "tn": 54,
+                  "fp": 2,
+                  "fn": 7,
+                  "tp": 7
+                },
+                "low_support_warning": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "task_b": {
+      "ovr_combined_tfidf_logreg__target_only": {
+        "model_name": "ovr_combined_tfidf_logreg",
+        "input_mode": "target_only",
+        "runtime_sec": 1.2749,
+        "fixed_threshold_0_5": {
+          "threshold": 0.5,
+          "metrics": {
+            "n_eval": 74,
+            "micro_f1": 0.25641,
+            "macro_f1_all_5_families": 0.139394,
+            "macro_f1_supported_families": 0.174242,
+            "supported_families": [
+              "TASHBIH",
+              "ISTIARA",
+              "KINAYA",
+              "MAJAZ_AQLI"
+            ],
+            "unsupported_families": [
+              "MAJAZ_MURSAL"
+            ],
+            "exact_set_match": 0.716216,
+            "exact_set_matches_count": 53,
+            "common_families_macro_f1": 0.121212,
+            "rare_families_macro_f1": 0.333333,
+            "per_family": {
+              "TASHBIH": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1,
+                "pred_positive_count": 3,
+                "tp": 0,
+                "fp": 3,
+                "fn": 1,
+                "tn": 70,
+                "status": "LOW_SUPPORT_LT5"
+              },
+              "ISTIARA": {
+                "precision": 0.571429,
+                "recall": 0.266667,
+                "f1": 0.363636,
+                "support": 15,
+                "pred_positive_count": 7,
+                "tp": 4,
+                "fp": 3,
+                "fn": 11,
+                "tn": 56,
+                "status": "EVALUATED"
+              },
+              "MAJAZ_MURSAL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0,
+                "pred_positive_count": 3,
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "tn": 71,
+                "status": "ABSENT_IN_EVAL"
+              },
+              "KINAYA": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1,
+                "pred_positive_count": 3,
+                "tp": 0,
+                "fp": 3,
+                "fn": 1,
+                "tn": 70,
+                "status": "LOW_SUPPORT_LT5"
+              },
+              "MAJAZ_AQLI": {
+                "precision": 0.25,
+                "recall": 0.5,
+                "f1": 0.333333,
+                "support": 2,
+                "pred_positive_count": 4,
+                "tp": 1,
+                "fp": 3,
+                "fn": 1,
+                "tn": 69,
+                "status": "LOW_SUPPORT_LT5"
+              }
+            }
+          },
+          "stratified": {
+            "by_register": {
+              "CLASSICAL_POETRY": {
+                "support": 13,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 13,
+                  "micro_f1": 0.25,
+                  "macro_f1_all_5_families": 0.092308,
+                  "macro_f1_supported_families": 0.153846,
+                  "supported_families": [
+                    "TASHBIH",
+                    "ISTIARA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "MAJAZ_MURSAL",
+                    "KINAYA"
+                  ],
+                  "exact_set_match": 0.230769,
+                  "exact_set_matches_count": 3,
+                  "common_families_macro_f1": 0.230769,
+                  "rare_families_macro_f1": 0.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 1,
+                      "tn": 9,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "ISTIARA": {
+                      "precision": 1.0,
+                      "recall": 0.3,
+                      "f1": 0.461538,
+                      "support": 10,
+                      "pred_positive_count": 3,
+                      "tp": 3,
+                      "fp": 0,
+                      "fn": 7,
+                      "tn": 3,
+                      "status": "EVALUATED"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 0,
+                      "tn": 10,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 0,
+                      "tn": 10,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 12,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              },
+              "MSA_EXPOSITORY": {
+                "support": 61,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 61,
+                  "micro_f1": 0.266667,
+                  "macro_f1_all_5_families": 0.124444,
+                  "macro_f1_supported_families": 0.207407,
+                  "supported_families": [
+                    "ISTIARA",
+                    "KINAYA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "TASHBIH",
+                    "MAJAZ_MURSAL"
+                  ],
+                  "exact_set_match": 0.819672,
+                  "exact_set_matches_count": 50,
+                  "common_families_macro_f1": 0.111111,
+                  "rare_families_macro_f1": 0.4,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 61,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.25,
+                      "recall": 0.2,
+                      "f1": 0.222222,
+                      "support": 5,
+                      "pred_positive_count": 4,
+                      "tp": 1,
+                      "fp": 3,
+                      "fn": 4,
+                      "tn": 53,
+                      "status": "EVALUATED"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 61,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 60,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.25,
+                      "recall": 1.0,
+                      "f1": 0.4,
+                      "support": 1,
+                      "pred_positive_count": 4,
+                      "tp": 1,
+                      "fp": 3,
+                      "fn": 0,
+                      "tn": 57,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              }
+            },
+            "by_source_origin": {
+              "NATURALLY_OCCURRING_TEXT": {
+                "support": 74,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 74,
+                  "micro_f1": 0.25641,
+                  "macro_f1_all_5_families": 0.139394,
+                  "macro_f1_supported_families": 0.174242,
+                  "supported_families": [
+                    "TASHBIH",
+                    "ISTIARA",
+                    "KINAYA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "MAJAZ_MURSAL"
+                  ],
+                  "exact_set_match": 0.716216,
+                  "exact_set_matches_count": 53,
+                  "common_families_macro_f1": 0.121212,
+                  "rare_families_macro_f1": 0.333333,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 1,
+                      "tn": 70,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.571429,
+                      "recall": 0.266667,
+                      "f1": 0.363636,
+                      "support": 15,
+                      "pred_positive_count": 7,
+                      "tp": 4,
+                      "fp": 3,
+                      "fn": 11,
+                      "tn": 56,
+                      "status": "EVALUATED"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 0,
+                      "tn": 71,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 1,
+                      "tn": 70,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.25,
+                      "recall": 0.5,
+                      "f1": 0.333333,
+                      "support": 2,
+                      "pred_positive_count": 4,
+                      "tp": 1,
+                      "fp": 3,
+                      "fn": 1,
+                      "tn": 69,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              }
+            },
+            "by_target_multiplicity": {
+              "LITERAL_NEGATIVE": {
+                "support": 58,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 58,
+                  "micro_f1": 0.0,
+                  "macro_f1_all_5_families": 0.0,
+                  "macro_f1_supported_families": 0.0,
+                  "supported_families": [],
+                  "unsupported_families": [
+                    "TASHBIH",
+                    "ISTIARA",
+                    "MAJAZ_MURSAL",
+                    "KINAYA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "exact_set_match": 0.862069,
+                  "exact_set_matches_count": 50,
+                  "common_families_macro_f1": null,
+                  "rare_families_macro_f1": null,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 58,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 0,
+                      "tn": 55,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 1,
+                      "tp": 0,
+                      "fp": 1,
+                      "fn": 0,
+                      "tn": 57,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 2,
+                      "tp": 0,
+                      "fp": 2,
+                      "fn": 0,
+                      "tn": 56,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 0,
+                      "tn": 55,
+                      "status": "ABSENT_IN_EVAL"
+                    }
+                  }
+                }
+              },
+              "MULTILABEL_GT1": {
+                "support": 3,
+                "low_support_warning": true,
+                "task_b": {
+                  "n_eval": 3,
+                  "micro_f1": 0.25,
+                  "macro_f1_all_5_families": 0.1,
+                  "macro_f1_supported_families": 0.125,
+                  "supported_families": [
+                    "TASHBIH",
+                    "ISTIARA",
+                    "KINAYA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "MAJAZ_MURSAL"
+                  ],
+                  "exact_set_match": 0.0,
+                  "exact_set_matches_count": 0,
+                  "common_families_macro_f1": 0.166667,
+                  "rare_families_macro_f1": 0.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 2,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "ISTIARA": {
+                      "precision": 1.0,
+                      "recall": 0.333333,
+                      "f1": 0.5,
+                      "support": 3,
+                      "pred_positive_count": 1,
+                      "tp": 1,
+                      "fp": 0,
+                      "fn": 2,
+                      "tn": 0,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 1,
+                      "tp": 0,
+                      "fp": 1,
+                      "fn": 0,
+                      "tn": 2,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 2,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 2,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              },
+              "SINGLE_FAMILY": {
+                "support": 13,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 13,
+                  "micro_f1": 0.363636,
+                  "macro_f1_all_5_families": 0.28,
+                  "macro_f1_supported_families": 0.7,
+                  "supported_families": [
+                    "ISTIARA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "TASHBIH",
+                    "MAJAZ_MURSAL",
+                    "KINAYA"
+                  ],
+                  "exact_set_match": 0.230769,
+                  "exact_set_matches_count": 3,
+                  "common_families_macro_f1": 0.4,
+                  "rare_families_macro_f1": 1.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 0,
+                      "tn": 10,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "ISTIARA": {
+                      "precision": 1.0,
+                      "recall": 0.25,
+                      "f1": 0.4,
+                      "support": 12,
+                      "pred_positive_count": 3,
+                      "tp": 3,
+                      "fp": 0,
+                      "fn": 9,
+                      "tn": 1,
+                      "status": "EVALUATED"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 1,
+                      "tp": 0,
+                      "fp": 1,
+                      "fn": 0,
+                      "tn": 12,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 1,
+                      "tp": 0,
+                      "fp": 1,
+                      "fn": 0,
+                      "tn": 12,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 1.0,
+                      "recall": 1.0,
+                      "f1": 1.0,
+                      "support": 1,
+                      "pred_positive_count": 1,
+                      "tp": 1,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 12,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              }
+            },
+            "by_context_availability": {
+              "TARGET_ONLY_FALLBACK": {
+                "support": 4,
+                "low_support_warning": true,
+                "task_b": {
+                  "n_eval": 4,
+                  "micro_f1": 0.666667,
+                  "macro_f1_all_5_families": 0.2,
+                  "macro_f1_supported_families": 0.5,
+                  "supported_families": [
+                    "ISTIARA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "TASHBIH",
+                    "MAJAZ_MURSAL",
+                    "KINAYA"
+                  ],
+                  "exact_set_match": 0.75,
+                  "exact_set_matches_count": 3,
+                  "common_families_macro_f1": 0.0,
+                  "rare_families_macro_f1": 1.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 4,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 3,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 4,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 4,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 1.0,
+                      "recall": 1.0,
+                      "f1": 1.0,
+                      "support": 1,
+                      "pred_positive_count": 1,
+                      "tp": 1,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 3,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              },
+              "VERIFIED_CONTEXT": {
+                "support": 70,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 70,
+                  "micro_f1": 0.222222,
+                  "macro_f1_all_5_families": 0.07619,
+                  "macro_f1_supported_families": 0.095238,
+                  "supported_families": [
+                    "TASHBIH",
+                    "ISTIARA",
+                    "KINAYA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "MAJAZ_MURSAL"
+                  ],
+                  "exact_set_match": 0.714286,
+                  "exact_set_matches_count": 50,
+                  "common_families_macro_f1": 0.126984,
+                  "rare_families_macro_f1": 0.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 1,
+                      "tn": 66,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.571429,
+                      "recall": 0.285714,
+                      "f1": 0.380952,
+                      "support": 14,
+                      "pred_positive_count": 7,
+                      "tp": 4,
+                      "fp": 3,
+                      "fn": 10,
+                      "tn": 53,
+                      "status": "EVALUATED"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 0,
+                      "tn": 67,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 1,
+                      "tn": 66,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 1,
+                      "tn": 66,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "dev_calibrated_global_threshold": {
+          "threshold": 0.45,
+          "note": "Bounded dev-only global threshold calibration; not an independent test estimate.",
+          "metrics": {
+            "n_eval": 74,
+            "micro_f1": 0.375,
+            "macro_f1_all_5_families": 0.189744,
+            "macro_f1_supported_families": 0.237179,
+            "supported_families": [
+              "TASHBIH",
+              "ISTIARA",
+              "KINAYA",
+              "MAJAZ_AQLI"
+            ],
+            "unsupported_families": [
+              "MAJAZ_MURSAL"
+            ],
+            "exact_set_match": 0.675676,
+            "exact_set_matches_count": 50,
+            "common_families_macro_f1": 0.205128,
+            "rare_families_macro_f1": 0.333333,
+            "per_family": {
+              "TASHBIH": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1,
+                "pred_positive_count": 6,
+                "tp": 0,
+                "fp": 6,
+                "fn": 1,
+                "tn": 67,
+                "status": "LOW_SUPPORT_LT5"
+              },
+              "ISTIARA": {
+                "precision": 0.727273,
+                "recall": 0.533333,
+                "f1": 0.615385,
+                "support": 15,
+                "pred_positive_count": 11,
+                "tp": 8,
+                "fp": 3,
+                "fn": 7,
+                "tn": 56,
+                "status": "EVALUATED"
+              },
+              "MAJAZ_MURSAL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0,
+                "pred_positive_count": 3,
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "tn": 71,
+                "status": "ABSENT_IN_EVAL"
+              },
+              "KINAYA": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1,
+                "pred_positive_count": 5,
+                "tp": 0,
+                "fp": 5,
+                "fn": 1,
+                "tn": 68,
+                "status": "LOW_SUPPORT_LT5"
+              },
+              "MAJAZ_AQLI": {
+                "precision": 0.25,
+                "recall": 0.5,
+                "f1": 0.333333,
+                "support": 2,
+                "pred_positive_count": 4,
+                "tp": 1,
+                "fp": 3,
+                "fn": 1,
+                "tn": 69,
+                "status": "LOW_SUPPORT_LT5"
+              }
+            }
+          }
+        }
+      },
+      "ovr_combined_tfidf_logreg__context_aware": {
+        "model_name": "ovr_combined_tfidf_logreg",
+        "input_mode": "context_aware",
+        "runtime_sec": 2.3754,
+        "fixed_threshold_0_5": {
+          "threshold": 0.5,
+          "metrics": {
+            "n_eval": 74,
+            "micro_f1": 0.30303,
+            "macro_f1_all_5_families": 0.086957,
+            "macro_f1_supported_families": 0.108696,
+            "supported_families": [
+              "TASHBIH",
+              "ISTIARA",
+              "KINAYA",
+              "MAJAZ_AQLI"
+            ],
+            "unsupported_families": [
+              "MAJAZ_MURSAL"
+            ],
+            "exact_set_match": 0.77027,
+            "exact_set_matches_count": 57,
+            "common_families_macro_f1": 0.144928,
+            "rare_families_macro_f1": 0.0,
+            "per_family": {
+              "TASHBIH": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1,
+                "pred_positive_count": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "tn": 73,
+                "status": "LOW_SUPPORT_LT5"
+              },
+              "ISTIARA": {
+                "precision": 0.625,
+                "recall": 0.333333,
+                "f1": 0.434783,
+                "support": 15,
+                "pred_positive_count": 8,
+                "tp": 5,
+                "fp": 3,
+                "fn": 10,
+                "tn": 56,
+                "status": "EVALUATED"
+              },
+              "MAJAZ_MURSAL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0,
+                "pred_positive_count": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 74,
+                "status": "ABSENT_IN_EVAL"
+              },
+              "KINAYA": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1,
+                "pred_positive_count": 6,
+                "tp": 0,
+                "fp": 6,
+                "fn": 1,
+                "tn": 67,
+                "status": "LOW_SUPPORT_LT5"
+              },
+              "MAJAZ_AQLI": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 2,
+                "pred_positive_count": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "tn": 72,
+                "status": "LOW_SUPPORT_LT5"
+              }
+            }
+          },
+          "stratified": {
+            "by_register": {
+              "CLASSICAL_POETRY": {
+                "support": 13,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 13,
+                  "micro_f1": 0.384615,
+                  "macro_f1_all_5_families": 0.111111,
+                  "macro_f1_supported_families": 0.185185,
+                  "supported_families": [
+                    "TASHBIH",
+                    "ISTIARA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "MAJAZ_MURSAL",
+                    "KINAYA"
+                  ],
+                  "exact_set_match": 0.153846,
+                  "exact_set_matches_count": 2,
+                  "common_families_macro_f1": 0.277778,
+                  "rare_families_macro_f1": 0.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 12,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.625,
+                      "recall": 0.5,
+                      "f1": 0.555556,
+                      "support": 10,
+                      "pred_positive_count": 8,
+                      "tp": 5,
+                      "fp": 3,
+                      "fn": 5,
+                      "tn": 0,
+                      "status": "EVALUATED"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 13,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 6,
+                      "tp": 0,
+                      "fp": 6,
+                      "fn": 0,
+                      "tn": 7,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 12,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              },
+              "MSA_EXPOSITORY": {
+                "support": 61,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 61,
+                  "micro_f1": 0.0,
+                  "macro_f1_all_5_families": 0.0,
+                  "macro_f1_supported_families": 0.0,
+                  "supported_families": [
+                    "ISTIARA",
+                    "KINAYA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "TASHBIH",
+                    "MAJAZ_MURSAL"
+                  ],
+                  "exact_set_match": 0.901639,
+                  "exact_set_matches_count": 55,
+                  "common_families_macro_f1": 0.0,
+                  "rare_families_macro_f1": 0.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 61,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 5,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 5,
+                      "tn": 56,
+                      "status": "EVALUATED"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 61,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 60,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 60,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              }
+            },
+            "by_source_origin": {
+              "NATURALLY_OCCURRING_TEXT": {
+                "support": 74,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 74,
+                  "micro_f1": 0.30303,
+                  "macro_f1_all_5_families": 0.086957,
+                  "macro_f1_supported_families": 0.108696,
+                  "supported_families": [
+                    "TASHBIH",
+                    "ISTIARA",
+                    "KINAYA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "MAJAZ_MURSAL"
+                  ],
+                  "exact_set_match": 0.77027,
+                  "exact_set_matches_count": 57,
+                  "common_families_macro_f1": 0.144928,
+                  "rare_families_macro_f1": 0.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 73,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.625,
+                      "recall": 0.333333,
+                      "f1": 0.434783,
+                      "support": 15,
+                      "pred_positive_count": 8,
+                      "tp": 5,
+                      "fp": 3,
+                      "fn": 10,
+                      "tn": 56,
+                      "status": "EVALUATED"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 74,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 6,
+                      "tp": 0,
+                      "fp": 6,
+                      "fn": 1,
+                      "tn": 67,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 2,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 2,
+                      "tn": 72,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              }
+            },
+            "by_target_multiplicity": {
+              "LITERAL_NEGATIVE": {
+                "support": 58,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 58,
+                  "micro_f1": 0.0,
+                  "macro_f1_all_5_families": 0.0,
+                  "macro_f1_supported_families": 0.0,
+                  "supported_families": [],
+                  "unsupported_families": [
+                    "TASHBIH",
+                    "ISTIARA",
+                    "MAJAZ_MURSAL",
+                    "KINAYA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "exact_set_match": 0.948276,
+                  "exact_set_matches_count": 55,
+                  "common_families_macro_f1": null,
+                  "rare_families_macro_f1": null,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 58,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 0,
+                      "tn": 55,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 58,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 0,
+                      "tn": 55,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 58,
+                      "status": "ABSENT_IN_EVAL"
+                    }
+                  }
+                }
+              },
+              "MULTILABEL_GT1": {
+                "support": 3,
+                "low_support_warning": true,
+                "task_b": {
+                  "n_eval": 3,
+                  "micro_f1": 0.0,
+                  "macro_f1_all_5_families": 0.0,
+                  "macro_f1_supported_families": 0.0,
+                  "supported_families": [
+                    "TASHBIH",
+                    "ISTIARA",
+                    "KINAYA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "MAJAZ_MURSAL"
+                  ],
+                  "exact_set_match": 0.0,
+                  "exact_set_matches_count": 0,
+                  "common_families_macro_f1": 0.0,
+                  "rare_families_macro_f1": 0.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 2,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 3,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 3,
+                      "tn": 0,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 3,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 2,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 2,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              },
+              "SINGLE_FAMILY": {
+                "support": 13,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 13,
+                  "micro_f1": 0.47619,
+                  "macro_f1_all_5_families": 0.117647,
+                  "macro_f1_supported_families": 0.294118,
+                  "supported_families": [
+                    "ISTIARA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "TASHBIH",
+                    "MAJAZ_MURSAL",
+                    "KINAYA"
+                  ],
+                  "exact_set_match": 0.153846,
+                  "exact_set_matches_count": 2,
+                  "common_families_macro_f1": 0.588235,
+                  "rare_families_macro_f1": 0.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 13,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "ISTIARA": {
+                      "precision": 1.0,
+                      "recall": 0.416667,
+                      "f1": 0.588235,
+                      "support": 12,
+                      "pred_positive_count": 5,
+                      "tp": 5,
+                      "fp": 0,
+                      "fn": 7,
+                      "tn": 1,
+                      "status": "EVALUATED"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 13,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 3,
+                      "tp": 0,
+                      "fp": 3,
+                      "fn": 0,
+                      "tn": 10,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 12,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              }
+            },
+            "by_context_availability": {
+              "TARGET_ONLY_FALLBACK": {
+                "support": 4,
+                "low_support_warning": true,
+                "task_b": {
+                  "n_eval": 4,
+                  "micro_f1": 0.0,
+                  "macro_f1_all_5_families": 0.0,
+                  "macro_f1_supported_families": 0.0,
+                  "supported_families": [
+                    "ISTIARA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "TASHBIH",
+                    "MAJAZ_MURSAL",
+                    "KINAYA"
+                  ],
+                  "exact_set_match": 0.5,
+                  "exact_set_matches_count": 2,
+                  "common_families_macro_f1": 0.0,
+                  "rare_families_macro_f1": 0.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 4,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 3,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 4,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 4,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 3,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              },
+              "VERIFIED_CONTEXT": {
+                "support": 70,
+                "low_support_warning": false,
+                "task_b": {
+                  "n_eval": 70,
+                  "micro_f1": 0.322581,
+                  "macro_f1_all_5_families": 0.090909,
+                  "macro_f1_supported_families": 0.113636,
+                  "supported_families": [
+                    "TASHBIH",
+                    "ISTIARA",
+                    "KINAYA",
+                    "MAJAZ_AQLI"
+                  ],
+                  "unsupported_families": [
+                    "MAJAZ_MURSAL"
+                  ],
+                  "exact_set_match": 0.785714,
+                  "exact_set_matches_count": 55,
+                  "common_families_macro_f1": 0.151515,
+                  "rare_families_macro_f1": 0.0,
+                  "per_family": {
+                    "TASHBIH": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 69,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "ISTIARA": {
+                      "precision": 0.625,
+                      "recall": 0.357143,
+                      "f1": 0.454545,
+                      "support": 14,
+                      "pred_positive_count": 8,
+                      "tp": 5,
+                      "fp": 3,
+                      "fn": 9,
+                      "tn": 53,
+                      "status": "EVALUATED"
+                    },
+                    "MAJAZ_MURSAL": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 0,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 0,
+                      "tn": 70,
+                      "status": "ABSENT_IN_EVAL"
+                    },
+                    "KINAYA": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 6,
+                      "tp": 0,
+                      "fp": 6,
+                      "fn": 1,
+                      "tn": 63,
+                      "status": "LOW_SUPPORT_LT5"
+                    },
+                    "MAJAZ_AQLI": {
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "support": 1,
+                      "pred_positive_count": 0,
+                      "tp": 0,
+                      "fp": 0,
+                      "fn": 1,
+                      "tn": 69,
+                      "status": "LOW_SUPPORT_LT5"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "dev_calibrated_global_threshold": {
+          "threshold": 0.45,
+          "note": "Bounded dev-only global threshold calibration; not an independent test estimate.",
+          "metrics": {
+            "n_eval": 74,
+            "micro_f1": 0.444444,
+            "macro_f1_all_5_families": 0.245333,
+            "macro_f1_supported_families": 0.306667,
+            "supported_families": [
+              "TASHBIH",
+              "ISTIARA",
+              "KINAYA",
+              "MAJAZ_AQLI"
+            ],
+            "unsupported_families": [
+              "MAJAZ_MURSAL"
+            ],
+            "exact_set_match": 0.810811,
+            "exact_set_matches_count": 60,
+            "common_families_macro_f1": 0.186667,
+            "rare_families_macro_f1": 0.666667,
+            "per_family": {
+              "TASHBIH": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1,
+                "pred_positive_count": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "tn": 73,
+                "status": "LOW_SUPPORT_LT5"
+              },
+              "ISTIARA": {
+                "precision": 0.7,
+                "recall": 0.466667,
+                "f1": 0.56,
+                "support": 15,
+                "pred_positive_count": 10,
+                "tp": 7,
+                "fp": 3,
+                "fn": 8,
+                "tn": 56,
+                "status": "EVALUATED"
+              },
+              "MAJAZ_MURSAL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0,
+                "pred_positive_count": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 74,
+                "status": "ABSENT_IN_EVAL"
+              },
+              "KINAYA": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1,
+                "pred_positive_count": 6,
+                "tp": 0,
+                "fp": 6,
+                "fn": 1,
+                "tn": 67,
+                "status": "LOW_SUPPORT_LT5"
+              },
+              "MAJAZ_AQLI": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.666667,
+                "support": 2,
+                "pred_positive_count": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "tn": 72,
+                "status": "LOW_SUPPORT_LT5"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "transformer_experiments": {
+    "A1_binary_target_only": {
+      "status": "PREPARED_NOT_EXECUTED",
+      "reason": "No suitable GPU available in local environment (CPU-only 2-core VM).",
+      "metrics": null
+    },
+    "A2_binary_context_aware": {
+      "status": "PREPARED_NOT_EXECUTED",
+      "reason": "No suitable GPU available in local environment (CPU-only 2-core VM).",
+      "metrics": null
+    },
+    "B1_multilabel_target_only": {
+      "status": "PREPARED_NOT_EXECUTED",
+      "reason": "No suitable GPU available in local environment (CPU-only 2-core VM).",
+      "metrics": null
+    },
+    "B2_multilabel_context_aware": {
+      "status": "OPTIONAL_NOT_RUN",
+      "reason": "No suitable GPU available in local environment (CPU-only 2-core VM).",
+      "metrics": null
+    }
+  }
+}

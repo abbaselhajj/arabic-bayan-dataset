@@ -1,0 +1,287 @@
+{
+  "families": [
+    "TASHBIH",
+    "ISTIARA",
+    "MAJAZ_MURSAL",
+    "KINAYA",
+    "MAJAZ_AQLI"
+  ],
+  "train_support": {
+    "TASHBIH": 190,
+    "ISTIARA": 327,
+    "MAJAZ_MURSAL": 49,
+    "KINAYA": 126,
+    "MAJAZ_AQLI": 53
+  },
+  "dev_support": {
+    "TASHBIH": 1,
+    "ISTIARA": 15,
+    "MAJAZ_MURSAL": 0,
+    "KINAYA": 1,
+    "MAJAZ_AQLI": 2
+  },
+  "traditional_baselines": {
+    "ovr_combined_tfidf_logreg__target_only": {
+      "fixed_0_5": {
+        "TASHBIH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1,
+          "pred_positive_count": 3,
+          "tp": 0,
+          "fp": 3,
+          "fn": 1,
+          "tn": 70,
+          "status": "LOW_SUPPORT_LT5"
+        },
+        "ISTIARA": {
+          "precision": 0.571429,
+          "recall": 0.266667,
+          "f1": 0.363636,
+          "support": 15,
+          "pred_positive_count": 7,
+          "tp": 4,
+          "fp": 3,
+          "fn": 11,
+          "tn": 56,
+          "status": "EVALUATED"
+        },
+        "MAJAZ_MURSAL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0,
+          "pred_positive_count": 3,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "tn": 71,
+          "status": "ABSENT_IN_EVAL"
+        },
+        "KINAYA": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1,
+          "pred_positive_count": 3,
+          "tp": 0,
+          "fp": 3,
+          "fn": 1,
+          "tn": 70,
+          "status": "LOW_SUPPORT_LT5"
+        },
+        "MAJAZ_AQLI": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.333333,
+          "support": 2,
+          "pred_positive_count": 4,
+          "tp": 1,
+          "fp": 3,
+          "fn": 1,
+          "tn": 69,
+          "status": "LOW_SUPPORT_LT5"
+        }
+      },
+      "dev_calibrated": {
+        "TASHBIH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1,
+          "pred_positive_count": 6,
+          "tp": 0,
+          "fp": 6,
+          "fn": 1,
+          "tn": 67,
+          "status": "LOW_SUPPORT_LT5"
+        },
+        "ISTIARA": {
+          "precision": 0.727273,
+          "recall": 0.533333,
+          "f1": 0.615385,
+          "support": 15,
+          "pred_positive_count": 11,
+          "tp": 8,
+          "fp": 3,
+          "fn": 7,
+          "tn": 56,
+          "status": "EVALUATED"
+        },
+        "MAJAZ_MURSAL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0,
+          "pred_positive_count": 3,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "tn": 71,
+          "status": "ABSENT_IN_EVAL"
+        },
+        "KINAYA": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1,
+          "pred_positive_count": 5,
+          "tp": 0,
+          "fp": 5,
+          "fn": 1,
+          "tn": 68,
+          "status": "LOW_SUPPORT_LT5"
+        },
+        "MAJAZ_AQLI": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.333333,
+          "support": 2,
+          "pred_positive_count": 4,
+          "tp": 1,
+          "fp": 3,
+          "fn": 1,
+          "tn": 69,
+          "status": "LOW_SUPPORT_LT5"
+        }
+      }
+    },
+    "ovr_combined_tfidf_logreg__context_aware": {
+      "fixed_0_5": {
+        "TASHBIH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1,
+          "pred_positive_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 73,
+          "status": "LOW_SUPPORT_LT5"
+        },
+        "ISTIARA": {
+          "precision": 0.625,
+          "recall": 0.333333,
+          "f1": 0.434783,
+          "support": 15,
+          "pred_positive_count": 8,
+          "tp": 5,
+          "fp": 3,
+          "fn": 10,
+          "tn": 56,
+          "status": "EVALUATED"
+        },
+        "MAJAZ_MURSAL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0,
+          "pred_positive_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 74,
+          "status": "ABSENT_IN_EVAL"
+        },
+        "KINAYA": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1,
+          "pred_positive_count": 6,
+          "tp": 0,
+          "fp": 6,
+          "fn": 1,
+          "tn": 67,
+          "status": "LOW_SUPPORT_LT5"
+        },
+        "MAJAZ_AQLI": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2,
+          "pred_positive_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "tn": 72,
+          "status": "LOW_SUPPORT_LT5"
+        }
+      },
+      "dev_calibrated": {
+        "TASHBIH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1,
+          "pred_positive_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 73,
+          "status": "LOW_SUPPORT_LT5"
+        },
+        "ISTIARA": {
+          "precision": 0.7,
+          "recall": 0.466667,
+          "f1": 0.56,
+          "support": 15,
+          "pred_positive_count": 10,
+          "tp": 7,
+          "fp": 3,
+          "fn": 8,
+          "tn": 56,
+          "status": "EVALUATED"
+        },
+        "MAJAZ_MURSAL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0,
+          "pred_positive_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 74,
+          "status": "ABSENT_IN_EVAL"
+        },
+        "KINAYA": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1,
+          "pred_positive_count": 6,
+          "tp": 0,
+          "fp": 6,
+          "fn": 1,
+          "tn": 67,
+          "status": "LOW_SUPPORT_LT5"
+        },
+        "MAJAZ_AQLI": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667,
+          "support": 2,
+          "pred_positive_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "tn": 72,
+          "status": "LOW_SUPPORT_LT5"
+        }
+      }
+    }
+  },
+  "transformer_experiments": {
+    "B1_multilabel_target_only": {
+      "status": "PREPARED_NOT_EXECUTED",
+      "per_family": null
+    },
+    "B2_multilabel_context_aware": {
+      "status": "OPTIONAL_NOT_RUN",
+      "per_family": null
+    }
+  }
+}

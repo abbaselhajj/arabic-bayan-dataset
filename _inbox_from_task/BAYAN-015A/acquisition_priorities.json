@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-04T16:13:30.922267+00:00",
+  "basis": "Frozen v0.5 train/dev target counts and executed traditional baseline dev metrics.",
+  "family_priorities": [
+    {
+      "family": "TASHBIH",
+      "priority": "HIGH",
+      "train_target_count": 190,
+      "dev_target_count": 1,
+      "baseline_dev_f1": 0.0,
+      "recommendation": "Low target support (train=190, dev=1); insufficient dev support for reliable threshold calibration."
+    },
+    {
+      "family": "ISTIARA",
+      "priority": "MEDIUM",
+      "train_target_count": 327,
+      "dev_target_count": 15,
+      "baseline_dev_f1": 0.363636,
+      "recommendation": "Moderate/good train support (train=327, dev=15, baseline dev F1=0.364); more natural-text diversity needed."
+    },
+    {
+      "family": "MAJAZ_MURSAL",
+      "priority": "HIGH",
+      "train_target_count": 49,
+      "dev_target_count": 0,
+      "baseline_dev_f1": 0.0,
+      "recommendation": "Low target support (train=49, dev=0); insufficient dev support for reliable threshold calibration."
+    },
+    {
+      "family": "KINAYA",
+      "priority": "HIGH",
+      "train_target_count": 126,
+      "dev_target_count": 1,
+      "baseline_dev_f1": 0.0,
+      "recommendation": "Low target support (train=126, dev=1); insufficient dev support for reliable threshold calibration."
+    },
+    {
+      "family": "MAJAZ_AQLI",
+      "priority": "HIGH",
+      "train_target_count": 53,
+      "dev_target_count": 2,
+      "baseline_dev_f1": 0.333333,
+      "recommendation": "Low target support (train=53, dev=2); insufficient dev support for reliable threshold calibration."
+    }
+  ],
+  "structural_priorities": [
+    {
+      "area": "Dev-set figurative & rare-family coverage",
+      "priority": "HIGH",
+      "finding": "Dev has only 74 records (16 FIGURATIVE, 58 LITERAL_NEGATIVE), limiting statistical power for rare families and register strata."
+    },
+    {
+      "area": "Natural-text vs scholarly-reference balance",
+      "priority": "HIGH",
+      "finding": "Train contains many scholarly shawaahid whereas dev is 100% NATURALLY_OCCURRING_TEXT; acquiring more natural figurative examples improves domain alignment."
+    },
+    {
+      "area": "Context-adjacency verification",
+      "priority": "LOW",
+      "finding": "5 candidates in v0.5 carry UNVERIFIED_POST_FILTER_ADJACENCY and fall back to target-only."
+    }
+  ]
+}

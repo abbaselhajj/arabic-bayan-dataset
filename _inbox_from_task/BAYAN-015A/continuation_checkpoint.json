@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-12-04T16:13:20.955346+00:00",
+  "steps": {
+    "compute_preflight": {
+      "status": "COMPLETED",
+      "timestamp": "2026-12-04T16:13:20.955370+00:00",
+      "details": {
+        "gpu": false
+      }
+    },
+    "dataset_verification": {
+      "status": "COMPLETED",
+      "timestamp": "2026-12-04T16:13:22.045388+00:00",
+      "details": {
+        "primary_candidates_count": 1418,
+        "compiled_annotations": 1333,
+        "quarantined_count": 85,
+        "train": 1150,
+        "dev": 74,
+        "test_provisional": 109,
+        "primary_loci_count": 941
+      }
+    },
+    "split_integrity": {
+      "status": "COMPLETED",
+      "timestamp": "2026-12-04T16:13:22.446177+00:00",
+      "details": {
+        "status": "PASSED"
+      }
+    },
+    "data_preparation_and_tokenizer": {
+      "status": "COMPLETED",
+      "timestamp": "2026-12-04T16:13:23.578044+00:00",
+      "details": {}
+    },
+    "traditional_baselines": {
+      "status": "COMPLETED",
+      "timestamp": "2026-12-04T16:13:29.983173+00:00",
+      "details": {}
+    },
+    "reports_and_manifest": {
+      "status": "COMPLETED",
+      "timestamp": "2026-12-04T16:13:30.927955+00:00",
+      "details": {}
+    }
+  },
+  "updated_at": "2026-12-04T16:13:30.927944+00:00"
+}

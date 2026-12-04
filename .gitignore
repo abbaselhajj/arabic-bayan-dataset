@@ -222,6 +222,12 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# BAYAN-015A restricted corpus predictions & model weights
+_inbox_from_task/BAYAN-015A/development_predictions.jsonl
+_inbox_from_task/BAYAN-015A/error_analysis.md
+_inbox_from_task/BAYAN-015A/checkpoints/
+
+
 # Google Drive one-way sync local cache
 .drive_sync_cache.json
 
