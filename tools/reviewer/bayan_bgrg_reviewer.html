@@ -701,6 +701,8 @@
       LAFZIYYA: "قرينة لفظية",
       TARKIBIYYA_DAKHILIYYA: "قرينة حالية/تركيبية داخلية",
       SIYAQIYYA_KHARIJIYYA: "قرينة سياقية خارجية",
+      HALIYYA_MAQAMIYYA: "قرينة حالية / مقامية",
+      URFIYYA_SHARIYYA: "قرينة عرفية / شرعية",
       // Relations & Traps
       COORDINATED_PARALLEL: "توازي عطفي",
       EXTENDS_MUMTADDA: "امتداد صورة (ممتدة)",
@@ -833,6 +835,7 @@
             }
           };
 
+          const isV22Exp = ann.schema_version === "2.2.0-exp";
           const walkSlices = (obj, inQarinaExt = false) => {
             if (!obj || typeof obj !== "object") return;
             if (Array.isArray(obj)) {
@@ -842,6 +845,11 @@
             if ("clue_nature" in obj && Array.isArray(obj.anchor_slices)) {
               const extOk = obj.clue_nature === "SIYAQIYYA_KHARIJIYYA";
               obj.anchor_slices.forEach(s => checkSlice(s, extOk));
+              return;
+            }
+            if ("locus_id" in obj && "context_sufficiency" in obj) {
+              const locExtOk = isV22Exp && obj.context_sufficiency === "CONTEXT_DEPENDENT";
+              Object.values(obj).forEach(v => walkSlices(v, locExtOk));
               return;
             }
             if ("unit_id" in obj && "start" in obj && "end" in obj && "text" in obj) {
@@ -906,17 +914,22 @@
                     if (fr.qarina.blocks_literal_meaning !== false) {
                       issues.push(`${loc.locus_id}: الكناية تشترط عدم منع المعنى الأصلي (blocks_literal_meaning == false)`);
                     }
-                  } else if (loc.context_sufficiency === "CONTEXT_DEPENDENT") {
+                  } else if (loc.context_sufficiency === "CONTEXT_DEPENDENT" && !(isV22Exp && loc.context_dependency_kind)) {
                     issues.push(`${loc.locus_id}: الكناية المعتمدة على السياق (CONTEXT_DEPENDENT) تشترط قرينة سياقية خارجية غير فارغة`);
                   }
                 }
                 if (loc.context_sufficiency === "CONTEXT_DEPENDENT" && fr.qarina) {
-                  if (fr.qarina.clue_nature !== "SIYAQIYYA_KHARIJIYYA") {
+                  const allowedExtQ = isV22Exp
+                    ? ["SIYAQIYYA_KHARIJIYYA", "HALIYYA_MAQAMIYYA", "URFIYYA_SHARIYYA"]
+                    : ["SIYAQIYYA_KHARIJIYYA"];
+                  if (!allowedExtQ.includes(fr.qarina.clue_nature)) {
                     issues.push(`${loc.locus_id}: الموضع المعتمد على السياق يشترط قرينة سياقية خارجية (SIYAQIYYA_KHARIJIYYA)`);
                   }
-                  const hasExtSlice = (fr.qarina.anchor_slices || []).some(s => s.unit_id !== ann.target_unit_id);
-                  if (!hasExtSlice) {
-                    issues.push(`${loc.locus_id}: الموضع المعتمد على السياق يشترط مقطع قرينة واحد على الأقل في وحدة خارجية مجاورة`);
+                  if (fr.qarina.clue_nature === "SIYAQIYYA_KHARIJIYYA") {
+                    const hasExtSlice = (fr.qarina.anchor_slices || []).some(s => s.unit_id !== ann.target_unit_id);
+                    if (!hasExtSlice) {
+                      issues.push(`${loc.locus_id}: الموضع المعتمد على السياق يشترط مقطع قرينة واحد على الأقل في وحدة خارجية مجاورة`);
+                    }
                   }
                 }
               }
@@ -1493,8 +1506,9 @@
           ` : ""}
           ${t.target_kind === "NISBA" ? `
             ${renderArgRow("explicit_sifa (الصفة المصرح بها)", t.explicit_sifa, "default", { required: true })}
-            ${renderArgRow("explicit_locus_container (المحتوى / الحيز)", t.explicit_locus_container, "default", { required: true })}
+            ${renderArgRow("explicit_locus_container (المحتوى / الحيز / الواسطة)", t.explicit_locus_container, "default", { required: true })}
             ${renderArgRow("mawsuf_anchor (الموصوف المنسوب إليه)", t.mawsuf_anchor, "default", { required: true })}
+            ${t.relational_predicate ? renderArgRow("relational_predicate (الربط الإسنادي للواسطة)", t.relational_predicate, "default", { required: false }) : ""}
             <div class="py-2 border-b border-slate-100">
               <div class="text-xs font-medium text-slate-700 mb-1">المعنى الكنائي المراد (${ar(t.polarity || "AFFIRM_ATTRIBUTION", false)})</div>
               <p class="font-arabic text-base text-slate-800" dir="rtl">${escapeHtml(t.proposition_gloss_ar)}</p>

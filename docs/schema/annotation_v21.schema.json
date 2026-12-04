@@ -442,6 +442,17 @@
         "mawsuf_anchor": {
           "$ref": "#/$defs/RhetoricalArgument"
         },
+        "relational_predicate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RhetoricalArgument"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "polarity": {
           "default": "AFFIRM_ATTRIBUTION",
           "enum": [
@@ -623,7 +634,9 @@
           "enum": [
             "LAFZIYYA",
             "TARKIBIYYA_DAKHILIYYA",
-            "SIYAQIYYA_KHARIJIYYA"
+            "SIYAQIYYA_KHARIJIYYA",
+            "HALIYYA_MAQAMIYYA",
+            "URFIYYA_SHARIYYA"
           ],
           "title": "Clue Nature",
           "type": "string"
@@ -781,6 +794,24 @@
           ],
           "title": "Context Sufficiency",
           "type": "string"
+        },
+        "context_dependency_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "CROSS_UNIT_COTEXT",
+                "EXTERNAL_OMITTED_COTEXT",
+                "MAQAMI_SITUATIONAL",
+                "SHARI_URFI_EXTRA_TEXTUAL"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context Dependency Kind"
         },
         "single_sentence_fallback": {
           "anyOf": [
@@ -1003,8 +1034,11 @@
   "description": "Layer 2 standoff rhetorical annotation (`annotations.jsonl`).",
   "properties": {
     "schema_version": {
-      "const": "2.1.0",
       "default": "2.1.0",
+      "enum": [
+        "2.1.0",
+        "2.2.0-exp"
+      ],
       "title": "Schema Version",
       "type": "string"
     },

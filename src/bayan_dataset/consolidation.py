@@ -1025,7 +1025,13 @@ def _iter_frame_arguments(
         if isinstance(frame.get("makni_bihi_surface"), dict):
             yield "makni_bihi_surface", None, frame["makni_bihi_surface"]
         tgt = frame.get("target") or {}
-        for k in ("mawsuf_bearer", "explicit_sifa", "explicit_locus_container", "mawsuf_anchor"):
+        for k in (
+            "mawsuf_bearer",
+            "explicit_sifa",
+            "explicit_locus_container",
+            "mawsuf_anchor",
+            "relational_predicate",
+        ):
             if isinstance(tgt.get(k), dict):
                 yield f"target.{k}", None, tgt[k]
 

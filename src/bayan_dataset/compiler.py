@@ -20,6 +20,7 @@ from bayan_dataset.projection import project_to_base
 from bayan_dataset.schema import (
     BaseSlice,
     CandidateAnalysis,
+    ContextDependencyKind,
     HardNegativeCue,
     HemistichSpans,
     InterLocusRelation,
@@ -36,6 +37,7 @@ from bayan_dataset.schema import (
     OntologicalCategory,
     PassageRecord,
     PassageUnit,
+    QarinaClueNature,
     QarinaSpec,
     RealizationKind,
     RhetoricalArgument,
@@ -55,6 +57,7 @@ from bayan_dataset.store_validator import (
 
 COMPILER_VERSION = "bayan-compiler/1.0.0"
 INPUT_CONTRACT_VERSION = "bayan-review-candidate/v1"
+INPUT_CONTRACT_VERSION_V22_EXP = "bayan-review-candidate/v2.2-exp"
 SIDECAR_VERSION = "bayan-evidence-sidecar/v1"
 QUARANTINE_VERSION = "bayan-quarantine/v1"
 
@@ -125,7 +128,7 @@ class CandidateArgumentInput(_StrictInputModel):
 
 
 class CandidateQarinaInput(_StrictInputModel):
-    clue_nature: Literal["LAFZIYYA", "TARKIBIYYA_DAKHILIYYA", "SIYAQIYYA_KHARIJIYYA"]
+    clue_nature: QarinaClueNature
     blocks_literal_meaning: bool
     anchor_selectors: List[SurfaceSelector] = Field(default_factory=list)
     explanation_ar: Optional[str] = None
@@ -235,6 +238,7 @@ class CandidateKinayaNisbaTargetInput(_StrictInputModel):
     explicit_sifa: CandidateArgumentInput
     explicit_locus_container: CandidateArgumentInput
     mawsuf_anchor: CandidateArgumentInput
+    relational_predicate: Optional[CandidateArgumentInput] = None
     polarity: Literal["AFFIRM_ATTRIBUTION", "NEGATE_ATTRIBUTION"] = "AFFIRM_ATTRIBUTION"
     proposition_gloss_ar: str
 
@@ -285,6 +289,7 @@ class CandidateAnalysisInput(_StrictInputModel):
 class CandidateLocusInput(_StrictInputModel):
     locus_id: str = Field(..., min_length=1)
     context_sufficiency: Literal["SELF_CONTAINED", "CONTEXT_DEPENDENT"]
+    context_dependency_kind: Optional[ContextDependencyKind] = None
     single_sentence_fallback: Optional[
         Literal["SAME_AS_PRIMARY", "LITERAL_DEFAULT_INSUFFICIENT_QARINA"]
     ] = None
@@ -321,7 +326,9 @@ class FieldEvidence(_StrictInputModel):
 
 
 class ReviewedCandidateRecord(_StrictInputModel):
-    input_schema_version: Literal["bayan-review-candidate/v1"] = INPUT_CONTRACT_VERSION
+    input_schema_version: Literal[
+        "bayan-review-candidate/v1", "bayan-review-candidate/v2.2-exp"
+    ] = INPUT_CONTRACT_VERSION
     candidate_id: str = Field(..., min_length=1)
     annotation_id: Optional[str] = None
     review_status: ReviewStatus
@@ -540,6 +547,13 @@ def _compile_frame(
                 ),
                 mawsuf_anchor=_compile_argument(
                     frame.target.mawsuf_anchor, unit_base_map, default_unit_id
+                ),
+                relational_predicate=(
+                    _compile_argument(
+                        frame.target.relational_predicate, unit_base_map, default_unit_id
+                    )
+                    if frame.target.relational_predicate is not None
+                    else None
                 ),
                 polarity=frame.target.polarity,
                 proposition_gloss_ar=frame.target.proposition_gloss_ar,
@@ -863,7 +877,11 @@ def compile_candidate(
             text_register=cand.source.text_register,
             units=compiled_units,
         )
+        is_v22_exp = cand.input_schema_version == INPUT_CONTRACT_VERSION_V22_EXP
+        target_schema_version = "2.2.0-exp" if is_v22_exp else "2.1.0"
+
         passage = PassageRecord(
+            schema_version=target_schema_version,
             passage_id=passage_id,
             doc_work_id=cand.source.doc_work_id,
             author_id=cand.source.author_id,
@@ -882,11 +900,13 @@ def compile_candidate(
         for it in cand.interpretations:
             compiled_loci: List[RhetoricalLocus] = []
             for loc in it.loci:
-                _check_external_non_qarina_selectors(loc, cand.target_unit_id)
+                if not is_v22_exp or loc.context_sufficiency == "SELF_CONTAINED":
+                    _check_external_non_qarina_selectors(loc, cand.target_unit_id)
                 compiled_analyses: List[CandidateAnalysis] = []
                 for a in loc.analyses:
                     if (
-                        loc.context_sufficiency == "CONTEXT_DEPENDENT"
+                        not is_v22_exp
+                        and loc.context_sufficiency == "CONTEXT_DEPENDENT"
                         and isinstance(a.frame, CandidateTashbihInput)
                     ):
                         raise CompilationError(
@@ -953,6 +973,7 @@ def compile_candidate(
                     RhetoricalLocus(
                         locus_id=loc.locus_id,
                         context_sufficiency=loc.context_sufficiency,
+                        context_dependency_kind=loc.context_dependency_kind,
                         single_sentence_fallback=loc.single_sentence_fallback,
                         locus_slices=[
                             resolve_surface_selector(s, unit_base_map, cand.target_unit_id)
@@ -987,6 +1008,7 @@ def compile_candidate(
         ann_id = cand.annotation_id or f"ann_{passage_id}_{cand.target_unit_id}"
         if compiled_interps:
             ann = UnitAnnotationRecord(
+                schema_version=target_schema_version,
                 annotation_id=ann_id,
                 passage_id=passage_id,
                 target_unit_id=cand.target_unit_id,
@@ -995,6 +1017,7 @@ def compile_candidate(
             )
         else:
             ann = UnitAnnotationRecord(
+                schema_version=target_schema_version,
                 annotation_id=ann_id,
                 passage_id=passage_id,
                 target_unit_id=cand.target_unit_id,
