@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BAYAN Source-Grounded Interpretation Sidecar v1",
+  "description": "Versioned sidecar contract (bayan-source-grounded-interpretation/v1) for Task F comprehensive Arabic rhetorical interpretation and enrichment provenance.",
+  "type": "object",
+  "properties": {
+    "sidecar_schema_version": { "const": "bayan-source-grounded-interpretation/v1" },
+    "candidate_id": { "type": "string", "minLength": 1 },
+    "annotation_id": { "type": ["string", "null"] },
+    "passage_id": { "type": "string", "minLength": 1 },
+    "target_unit_id": { "type": "string", "minLength": 1 },
+    "annotation_revision": { "type": "string", "minLength": 1 },
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "passage_interpretation": {
+      "type": "object",
+      "properties": {
+        "general_meaning_ar": { "type": ["string", "null"] },
+        "contextual_meaning_ar": { "type": ["string", "null"] },
+        "difficult_vocabulary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term_ar": { "type": "string", "minLength": 1 },
+              "gloss_ar": { "type": "string", "minLength": 1 },
+              "lexical_source": { "type": ["string", "null"] }
+            },
+            "required": ["term_ar", "gloss_ar"],
+            "additionalProperties": false
+          }
+        },
+        "relevant_grammatical_structure_ar": { "type": ["string", "null"] },
+        "verified_original_context": { "type": ["string", "null"] },
+        "contextual_limitations": { "type": ["string", "null"] },
+        "literal_vs_figurative_reasoning_ar": { "type": ["string", "null"] },
+        "overall_rhetorical_interpretation_ar": { "type": ["string", "null"] }
+      },
+      "required": [
+        "general_meaning_ar",
+        "contextual_meaning_ar",
+        "difficult_vocabulary",
+        "literal_vs_figurative_reasoning_ar",
+        "overall_rhetorical_interpretation_ar"
+      ],
+      "additionalProperties": false
+    },
+    "locus_interpretations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "locus_id": { "type": "string", "minLength": 1 },
+          "analysis_id": { "type": "string", "minLength": 1 },
+          "bayan_family": { "enum": ["TASHBIH", "ISTIARA", "MAJAZ_MURSAL", "KINAYA", "MAJAZ_AQLI"] },
+          "exact_expression_ar": { "type": "string", "minLength": 1 },
+          "rhetorical_explanation_ar": { "type": ["string", "null"] },
+          "family_and_subtype_justification_ar": { "type": ["string", "null"] },
+          "explicit_component_explanations": { "type": "object" },
+          "implicit_component_explanations": { "type": "object" },
+          "semantic_transfer_reasoning_ar": { "type": ["string", "null"] },
+          "inference_chain_ar": { "type": ["string", "null"] },
+          "qarina_explanation_ar": { "type": ["string", "null"] },
+          "rhetorical_effect_ar": { "type": ["string", "null"] },
+          "alternative_interpretations": { "type": "array", "items": { "type": "string" } },
+          "uncertainty_notes_ar": { "type": ["string", "null"] }
+        },
+        "required": ["locus_id", "analysis_id", "bayan_family", "exact_expression_ar", "rhetorical_explanation_ar"],
+        "additionalProperties": false
+      }
+    },
+    "evidence_provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_scope": { "type": "string", "minLength": 1 },
+          "evidence_status": {
+            "enum": [
+              "SCHOLARLY_EXPLICIT",
+              "SOURCE_SUPPORTED_INTERPRETATION",
+              "LEXICAL_SUPPORT",
+              "ANNOTATOR_INFERRED",
+              "DISPUTED",
+              "NOT_FOUND",
+              "UNVERIFIED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "work": { "type": ["string", "null"] },
+          "author": { "type": ["string", "null"] },
+          "edition": { "type": ["string", "null"] },
+          "locator": { "type": ["string", "null"] },
+          "url": { "type": ["string", "null"] },
+          "source_supported_claim_ar": { "type": ["string", "null"] },
+          "annotator_inference_ar": { "type": ["string", "null"] },
+          "competing_interpretation_ar": { "type": ["string", "null"] },
+          "verification_outcome": { "type": "string", "minLength": 1 },
+          "rights_limitations": { "type": "string", "minLength": 1 }
+        },
+        "required": ["evidence_scope", "evidence_status", "verification_outcome", "rights_limitations"],
+        "additionalProperties": false
+      }
+    },
+    "search_activity": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "minLength": 1 },
+          "source_checked": { "type": "string", "minLength": 1 },
+          "outcome": { "enum": ["FOUND", "NOT_FOUND", "PARTIAL", "UNAVAILABLE"] }
+        },
+        "required": ["query", "source_checked", "outcome"],
+        "additionalProperties": false
+      }
+    },
+    "readiness_status": {
+      "type": "object",
+      "properties": {
+        "completeness": { "enum": ["ABSENT", "PARTIAL", "COMPREHENSIVE_DRAFT", "COMPREHENSIVE"] },
+        "evidence": { "enum": ["ANNOTATOR_INFERRED", "PARTIALLY_SOURCE_SUPPORTED", "SOURCE_SUPPORTED", "DISPUTED", "UNVERIFIED"] },
+        "review": { "enum": ["NOT_REVIEWED", "INDEPENDENTLY_REVIEWED", "ADJUDICATION_REQUIRED", "ADJUDICATED", "UNRESOLVED"] },
+        "task_f_training_eligible": { "type": "boolean" }
+      },
+      "required": ["completeness", "evidence", "review", "task_f_training_eligible"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "sidecar_schema_version",
+    "candidate_id",
+    "passage_id",
+    "target_unit_id",
+    "annotation_revision",
+    "dataset_version",
+    "passage_interpretation",
+    "locus_interpretations",
+    "evidence_provenance",
+    "readiness_status"
+  ],
+  "additionalProperties": false
+}

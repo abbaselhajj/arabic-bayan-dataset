@@ -1,0 +1,27 @@
+{
+  "contract_version": "bayan-task-f-export/v1",
+  "dataset_version": "BAYAN_internal_research_v0.7.1",
+  "settings": {
+    "F1_end_to_end_interpretation": {
+      "inputs": ["target_unit_text_display", "target_unit_text_base", "verified_original_cotext"],
+      "forbidden_inputs": ["expected_families", "locus_slices", "component_slices", "answer_bearing_source_locators", "reference_explanations"],
+      "outputs": ["passage_interpretation", "locus_interpretations", "explicit_component_explanations", "implicit_component_explanations", "alternative_interpretations"]
+    },
+    "F2_provided_figure_interpretation": {
+      "inputs": ["target_unit_text_display", "target_unit_text_base", "locus_slices", "verified_original_cotext"],
+      "forbidden_inputs": ["expected_families", "component_slices", "answer_bearing_source_locators", "reference_explanations"],
+      "outputs": ["locus_interpretation", "family_and_subtype_justification_ar", "explicit_component_explanations", "implicit_component_explanations", "semantic_transfer_reasoning_ar", "alternative_interpretations"]
+    },
+    "F3_structured_analysis_to_interpretation": {
+      "oracle_setting": true,
+      "inputs": ["target_unit_text_display", "structured_annotation_frame"],
+      "outputs": ["coherent_arabic_explanation_ar"]
+    }
+  },
+  "eligibility_gate": {
+    "requires_completeness": "COMPREHENSIVE",
+    "requires_review_in": ["INDEPENDENTLY_REVIEWED", "ADJUDICATED"],
+    "exclude_protected_eval": true,
+    "separate_natural_vs_challenge": true
+  }
+}
