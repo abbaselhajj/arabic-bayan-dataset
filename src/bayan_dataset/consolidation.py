@@ -861,16 +861,20 @@ def analyze_duplicates_and_leakage(
 def _assign_leakage_aware_splits(
     leakage_groups: List[Dict[str, Any]],
     frozen_holdout_lg_ids: Optional[Set[str]] = None,
+    frozen_dev_lg_ids: Optional[Set[str]] = None,
 ) -> Dict[str, str]:
     """Deterministically assign each leakage_group_id to train / dev / test_provisional.
 
     Any leakage group in `frozen_holdout_lg_ids` is unconditionally pinned to
-    `test_provisional` so historical holdout members never drift into train or dev.
+    `test_provisional`, and any in `frozen_dev_lg_ids` (not in holdout) is
+    unconditionally pinned to `dev`, preventing silent split drift.
     """
     assignments: Dict[str, str] = {}
     natural_unreserved: List[Dict[str, Any]] = []
     pinned_holdouts = frozen_holdout_lg_ids or set()
+    pinned_devs = (frozen_dev_lg_ids or set()) - pinned_holdouts
     test_acc = 0
+    dev_acc = 0
 
     for lg in leakage_groups:
         lg_id = lg["leakage_group_id"]
@@ -878,6 +882,9 @@ def _assign_leakage_aware_splits(
         if lg_id in pinned_holdouts:
             assignments[lg_id] = "test_provisional"
             test_acc += lg["member_count"]
+        elif lg_id in pinned_devs:
+            assignments[lg_id] = "dev"
+            dev_acc += lg["member_count"]
         elif lg["reserved_from_independent_eval"] or origins == {"SCHOLARLY_TEXTBOOK_REFERENCE"} or (
             "SCHOLARLY_TEXTBOOK_REFERENCE" in origins
         ):
@@ -890,10 +897,9 @@ def _assign_leakage_aware_splits(
         natural_unreserved,
         key=lambda g: hashlib.sha256(g["leakage_group_id"].encode("utf-8")).hexdigest(),
     )
-    total_members = sum(g["member_count"] for g in natural_sorted) + test_acc
+    total_members = sum(g["member_count"] for g in natural_sorted) + test_acc + dev_acc
     dev_target = round(total_members * 0.15)
     test_target = round(total_members * 0.15)
-    dev_acc = 0
 
     for g in natural_sorted:
         lg_id = g["leakage_group_id"]
@@ -1037,6 +1043,7 @@ def build_experimental_exports(
     *,
     isolate_holdout_from_cv: bool = False,
     frozen_holdout_passage_ids: Optional[Set[str]] = None,
+    frozen_dev_passage_ids: Optional[Set[str]] = None,
 ) -> Dict[str, Any]:
     """Generate 5 schema-exact internal research exports + split, CV & distribution reports."""
     exports_dir = out_dir / "exports"
@@ -1054,18 +1061,23 @@ def build_experimental_exports(
 
     cid_to_lg = leakage_info["cid_to_leakage_group"]
     frozen_holdout_lg_ids: Set[str] = set()
-    if frozen_holdout_passage_ids:
+    frozen_dev_lg_ids: Set[str] = set()
+    if frozen_holdout_passage_ids or frozen_dev_passage_ids:
         for ann in compiled["annotations"]:
             ad = ann.model_dump(mode="json", exclude_none=True)
-            if ad["passage_id"] in frozen_holdout_passage_ids:
-                sc = sidecar_by_aid.get(ad["annotation_id"]) or {}
-                cid = sc.get("candidate_id") or ad["annotation_id"]
-                if cid in cid_to_lg:
-                    frozen_holdout_lg_ids.add(cid_to_lg[cid])
+            sc = sidecar_by_aid.get(ad["annotation_id"]) or {}
+            cid = sc.get("candidate_id") or ad["annotation_id"]
+            if cid not in cid_to_lg:
+                continue
+            if frozen_holdout_passage_ids and ad["passage_id"] in frozen_holdout_passage_ids:
+                frozen_holdout_lg_ids.add(cid_to_lg[cid])
+            if frozen_dev_passage_ids and ad["passage_id"] in frozen_dev_passage_ids:
+                frozen_dev_lg_ids.add(cid_to_lg[cid])
 
     split_assignments = _assign_leakage_aware_splits(
         leakage_info["leakage_groups"],
         frozen_holdout_lg_ids=frozen_holdout_lg_ids,
+        frozen_dev_lg_ids=frozen_dev_lg_ids,
     )
     reserved_cids = leakage_info["reserved_cids"]
     exact_dup_sizes = leakage_info.get("exact_dup_group_sizes", {})
@@ -2097,6 +2109,7 @@ def run_incremental_consolidation(
     extra_snapshot_files: Optional[List[Tuple[str, Path]]] = None,
     build_reviewer_snapshot: bool = True,
     frozen_holdout_passage_ids: Optional[Set[str]] = None,
+    frozen_dev_passage_ids: Optional[Set[str]] = None,
     carry_forward_archival_files: bool = True,
 ) -> Dict[str, Any]:
     """Incremental deterministic consolidation over a prior consolidated archive."""
@@ -2107,6 +2120,7 @@ def run_incremental_consolidation(
 
     # Extract prior test_provisional passage_ids & archival files from base_archive_path
     effective_holdout_pids: Set[str] = set(frozen_holdout_passage_ids or set())
+    effective_dev_pids: Set[str] = set(frozen_dev_passage_ids or set())
     carried_archival: List[Tuple[str, Path]] = []
     archival_prefixes = (
         "adjudication_",
@@ -2116,6 +2130,15 @@ def run_incremental_consolidation(
         "language_validity_",
         "evaluation_leakage_audit.jsonl",
         "corrected_evaluation_manifest.json",
+        "bayan_014n_source_verification_ledger.jsonl",
+        "frozen_holdout_registry.jsonl",
+        "corrected_combined_evaluation_reservation.jsonl",
+        "canonical_source_work_mapping.jsonl",
+        "context_",
+        "calibration_",
+        "scholarly_annotation_",
+        "repaired_duplicate_",
+        "private_scholarly_",
     )
     if base_archive_path.is_file() and base_archive_path.suffix == ".zip":
         arch_dir = out_dir / "_carried_archival"
@@ -2227,6 +2250,7 @@ def run_incremental_consolidation(
         out_dir,
         isolate_holdout_from_cv=isolate_holdout_from_cv,
         frozen_holdout_passage_ids=effective_holdout_pids if isolate_holdout_from_cv else None,
+        frozen_dev_passage_ids=effective_dev_pids if effective_dev_pids else None,
     )
 
     end_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
