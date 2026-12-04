@@ -225,3 +225,6 @@ __marimo__/
 # Google Drive one-way sync local cache
 .drive_sync_cache.json
 
+
+# Private BAYAN-016E deliverables (uploaded to Drive, not GitHub)
+_inbox_from_task/BAYAN-016E/
