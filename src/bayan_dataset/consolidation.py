@@ -1662,6 +1662,8 @@ def package_reviewer_snapshot(
     zip_path: Path,
     *,
     extra_files_to_include: Optional[List[Tuple[str, Path]]] = None,
+    dataset_version: str = "BAYAN_internal_research_v0.1",
+    task_label: str = "BAYAN-012C-FINAL",
 ) -> Dict[str, Any]:
     """Package final internal research dataset + refreshed reviewer bundle."""
     if snap_dir.exists():
@@ -1724,8 +1726,9 @@ def package_reviewer_snapshot(
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src_path, dest)
 
+    ver_short = dataset_version.replace("BAYAN_internal_research_", "")
     (snap_dir / "DATASET_CARD.md").write_text(
-        "# BAYAN Internal Research Dataset v0.1 (BAYAN-012C-FINAL)\n\n"
+        f"# BAYAN Internal Research Dataset {ver_short} ({task_label})\n\n"
         "> **RESTRICTED INTERNAL RESEARCH ARTIFACT ONLY** — Not cleared for commercial release "
         "and not an untouched human gold-standard test set.\n\n"
         f"- Primary candidates: {len(consolidated_candidates)}\n"
@@ -1737,9 +1740,9 @@ def package_reviewer_snapshot(
     )
 
     (snap_dir / "README.md").write_text(
-        "# BAYAN Internal Research Dataset v0.1\n\n"
+        f"# BAYAN Internal Research Dataset {ver_short}\n\n"
         "## Offline Windows Inspection Instructions\n\n"
-        "1. Extract `BAYAN_internal_research_v0.1.zip` to a local folder on Windows.\n"
+        f"1. Extract `{dataset_version}.zip` to a local folder on Windows.\n"
         "2. Double-click `bayan_bgrg_reviewer.html` to open it in Edge, Chrome, or Firefox.\n"
         "3. Click **Upload / Load Custom Files** (or drag-and-drop) and select:\n"
         "   - `passages.jsonl`\n"
@@ -1760,7 +1763,7 @@ def package_reviewer_snapshot(
                 "sha256": sha256_file(fp),
             }
     manifest = {
-        "dataset_version": "BAYAN_internal_research_v0.1",
+        "dataset_version": dataset_version,
         "status": "INTERNAL_RESEARCH_ONLY_NOT_COMMERCIALLY_CLEARED",
         "primary_candidates_count": len(consolidated_candidates),
         "independent_evaluation_candidates": len(independent_eval_candidates),
@@ -1964,3 +1967,247 @@ def run_consolidation(
         "grouped_cv_manifest": export_res["grouped_cv_manifest"],
         "fidelity_report": export_res["fidelity_report"],
     }
+
+
+def load_incremental_base(
+    base_path: Path,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Load (consolidated_primary_candidates, independent_evaluation_candidates, revision_ledger) from a frozen archive zip or dir."""
+    if base_path.is_file() and base_path.suffix == ".zip":
+        with zipfile.ZipFile(base_path, "r") as zf:
+            names = zf.namelist()
+            prim_name = next((n for n in names if n.endswith("consolidated_primary_candidates.jsonl")), None)
+            indep_name = next((n for n in names if n.endswith("independent_evaluation_candidates.jsonl")), None)
+            rev_name = next((n for n in names if n.endswith("revision_ledger.jsonl")), None)
+            if not prim_name:
+                raise ConsolidationValidationError(
+                    f"consolidated_primary_candidates.jsonl not found inside {base_path}"
+                )
+            prim = [
+                json.loads(ln)
+                for ln in zf.read(prim_name).decode("utf-8").splitlines()
+                if ln.strip()
+            ]
+            indep = (
+                [
+                    json.loads(ln)
+                    for ln in zf.read(indep_name).decode("utf-8").splitlines()
+                    if ln.strip()
+                ]
+                if indep_name
+                else []
+            )
+            rev = (
+                [
+                    json.loads(ln)
+                    for ln in zf.read(rev_name).decode("utf-8").splitlines()
+                    if ln.strip()
+                ]
+                if rev_name
+                else []
+            )
+            return prim, indep, rev
+
+    if base_path.is_dir():
+        prim_p = base_path / "consolidated_primary_candidates.jsonl"
+        if not prim_p.is_file():
+            subs = [p for p in base_path.iterdir() if p.is_dir() and (p / "consolidated_primary_candidates.jsonl").is_file()]
+            if subs:
+                base_path = subs[0]
+                prim_p = base_path / "consolidated_primary_candidates.jsonl"
+        if not prim_p.is_file():
+            raise ConsolidationValidationError(
+                f"consolidated_primary_candidates.jsonl not found under {base_path}"
+            )
+        indep_p = base_path / "independent_evaluation_candidates.jsonl"
+        rev_p = base_path / "revision_ledger.jsonl"
+        return (
+            load_jsonl(prim_p),
+            load_jsonl(indep_p) if indep_p.is_file() else [],
+            load_jsonl(rev_p) if rev_p.is_file() else [],
+        )
+
+    raise ConsolidationValidationError(f"Unsupported base archive path: {base_path}")
+
+
+def run_incremental_consolidation(
+    *,
+    base_archive_path: Path,
+    new_candidate_batches: List[Tuple[str, Path]],
+    out_dir: Path,
+    lexicon_path: Path,
+    reviewer_html_path: Path,
+    dataset_version: str = "BAYAN_internal_research_v0.2",
+    task_label: str = "BAYAN-014D",
+    repo_root: Optional[Path] = None,
+    reference_files: Optional[Dict[str, Path]] = None,
+    mechanical_repairs: Optional[List[Dict[str, Any]]] = None,
+    build_reviewer_snapshot: bool = True,
+) -> Dict[str, Any]:
+    """Incremental deterministic consolidation over a prior consolidated archive."""
+    import copy
+
+    start_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    base_prim, indep_eval, base_rev = load_incremental_base(base_archive_path)
+    consolidated = copy.deepcopy(base_prim)
+    revision_ledger = copy.deepcopy(base_rev)
+
+    seen_cids: Dict[str, Dict[str, Any]] = {r["candidate_id"]: r for r in consolidated}
+    batch_counts: Dict[str, int] = {}
+    for batch_label, batch_path in new_candidate_batches:
+        recs = load_jsonl(batch_path)
+        batch_counts[batch_label] = len(recs)
+        for rec in recs:
+            cid = rec["candidate_id"]
+            if cid in seen_cids:
+                raise ConsolidationValidationError(
+                    f"Duplicate candidate_id '{cid}' in incremental batch '{batch_label}'"
+                )
+            seen_cids[cid] = rec
+            consolidated.append(rec)
+
+    # Apply explicit mechanical repairs while preserving old record in revision_ledger
+    applied_repairs: List[Dict[str, Any]] = []
+    if mechanical_repairs:
+        idx_by_cid = {r["candidate_id"]: i for i, r in enumerate(consolidated)}
+        for rep in mechanical_repairs:
+            cid = rep["candidate_id"]
+            if cid not in idx_by_cid:
+                raise ConsolidationValidationError(f"Repair target '{cid}' not found")
+            i = idx_by_cid[cid]
+            old_rec = copy.deepcopy(consolidated[i])
+            new_rec = copy.deepcopy(rep["repaired_record"])
+            consolidated[i] = new_rec
+            revision_ledger.append({
+                "candidate_id": cid,
+                "revision_kind": rep.get("revision_kind", "MECHANICAL_REPAIR"),
+                "reason": rep["reason"],
+                "old_record": old_rec,
+                "new_record": new_rec,
+            })
+            applied_repairs.append({"candidate_id": cid, "reason": rep["reason"]})
+
+    lex = load_urfiyya_lexicon(lexicon_path)
+    lexicon_ids = {e.entry_id for e in lex.entries}
+
+    comp_info = classify_and_compile(consolidated, lexicon_ids)
+    leakage_info = analyze_duplicates_and_leakage(
+        consolidated,
+        indep_eval,
+        repo_root=repo_root,
+        reference_files=reference_files,
+    )
+
+    write_jsonl(out_dir / "revision_ledger.jsonl", revision_ledger)
+    write_jsonl(out_dir / "consolidated_primary_candidates.jsonl", consolidated)
+    write_jsonl(out_dir / "independent_evaluation_candidates.jsonl", indep_eval)
+    write_jsonl(out_dir / "duplicate_groups.jsonl", leakage_info["duplicate_groups"])
+    write_jsonl(out_dir / "duplicate_disposition_ledger.jsonl", leakage_info["disposition_ledger"])
+
+    export_res = build_experimental_exports(
+        comp_info["compiled"],
+        leakage_info,
+        comp_info["per_candidate_meta"],
+        comp_info["test_approved_cids"],
+        out_dir,
+    )
+
+    end_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    buckets = comp_info["buckets"]
+    validation_report: Dict[str, Any] = {
+        "task": task_label,
+        "dataset_version": dataset_version,
+        "start_utc": start_utc,
+        "end_utc": end_utc,
+        "inputs": {
+            "base_archive_path": str(base_archive_path),
+            "base_archive_sha256": sha256_file(base_archive_path) if base_archive_path.is_file() else None,
+            "new_batches": {k: str(p) for k, p in new_candidate_batches},
+        },
+        "inventory_counts": {
+            "base_primary_inventory": len(base_prim),
+            "new_batch_counts": batch_counts,
+            "consolidated_primary_inventory": len(consolidated),
+            "mechanical_repairs_applied": len(applied_repairs),
+            "revision_ledger_entries": len(revision_ledger),
+            "independent_evaluation_preserved": len(indep_eval),
+        },
+        "compiler_eligibility": {
+            "pydantic_v2_valid": comp_info["pydantic_valid"],
+            "pydantic_v2_invalid": comp_info["pydantic_invalid"],
+            "strict_original_compilation": comp_info["strict_counts"],
+            "commercial_release_gate_on_test_copies": comp_info["commercial_gate_counts"],
+            "technically_representable_research_candidates": len(buckets["technically_representable_research_candidates"]),
+            "unresolved_linguistic_cases": len(buckets["unresolved_linguistic_cases"]),
+            "unsupported_schema_cases": len(buckets["unsupported_schema_cases"]),
+            "unexpected_technical_failures": len(buckets["unexpected_technical_failures"]),
+            "provenance_and_rights_restricted": len(comp_info["provenance_and_rights_restricted"]),
+            "temporary_test_approved_isolated_count": len(comp_info["test_approved_cids"]),
+            "compiled_passages_count": len(comp_info["compiled"]["passages"]),
+            "compiled_annotations_count": len(comp_info["compiled"]["annotations"]),
+            "quarantined_count": len(comp_info["compiled"]["quarantined"]),
+        },
+        "deduplication_and_leakage": {
+            "duplicate_groups_count": len(leakage_info["duplicate_groups"]),
+            "overlap_kind_counts": dict(Counter(g["overlap_kind"] for g in leakage_info["duplicate_groups"])),
+            "leakage_groups_count": len(leakage_info["leakage_groups"]),
+            "reserved_from_independent_eval_count": len(leakage_info["reserved_cids"]),
+            "checked_reference_sources": leakage_info.get("checked_reference_sources", []),
+        },
+        "export_fidelity": export_res["fidelity_report"],
+        "applied_repairs": applied_repairs,
+    }
+    val_rep_path = out_dir / "consolidation_validation_report.json"
+    val_rep_path.write_text(
+        json.dumps(validation_report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    if build_reviewer_snapshot:
+        extra_files: List[Tuple[str, Path]] = [
+            ("revision_ledger.jsonl", out_dir / "revision_ledger.jsonl"),
+            ("duplicate_groups.jsonl", out_dir / "duplicate_groups.jsonl"),
+            ("duplicate_disposition_ledger.jsonl", out_dir / "duplicate_disposition_ledger.jsonl"),
+            ("proposed_split_manifest.json", out_dir / "proposed_split_manifest.json"),
+            ("grouped_cv_manifest.json", out_dir / "grouped_cv_manifest.json"),
+            ("per_split_distribution_report.json", out_dir / "per_split_distribution_report.json"),
+            ("class_register_distribution_report.json", out_dir / "class_register_distribution_report.json"),
+            ("export_fidelity_validation_report.json", out_dir / "export_fidelity_validation_report.json"),
+            ("consolidation_validation_report.json", val_rep_path),
+            ("exports/task1_figurative_vs_literal.jsonl", out_dir / "exports" / "task1_figurative_vs_literal.jsonl"),
+            ("exports/task2_rhetorical_family_multilabel.jsonl", out_dir / "exports" / "task2_rhetorical_family_multilabel.jsonl"),
+            ("exports/task3_typed_locus_extraction.jsonl", out_dir / "exports" / "task3_typed_locus_extraction.jsonl"),
+            ("exports/task4_explicit_surface_components.jsonl", out_dir / "exports" / "task4_explicit_surface_components.jsonl"),
+            ("exports/task5_implicit_conceptual_components.jsonl", out_dir / "exports" / "task5_implicit_conceptual_components.jsonl"),
+        ]
+        reviewer_val = package_reviewer_snapshot(
+            consolidated,
+            indep_eval,
+            comp_info,
+            reviewer_html_path,
+            lexicon_path,
+            out_dir / dataset_version,
+            out_dir / f"{dataset_version}.zip",
+            extra_files_to_include=extra_files,
+            dataset_version=dataset_version,
+            task_label=task_label,
+        )
+        validation_report["reviewer_snapshot_validation"] = reviewer_val
+        val_rep_path.write_text(
+            json.dumps(validation_report, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    return {
+        "validation_report": validation_report,
+        "comp_info": comp_info,
+        "leakage_info": leakage_info,
+        "split_manifest": export_res["split_manifest"],
+        "distribution_report": export_res["distribution_report"],
+        "per_split_report": export_res["per_split_report"],
+        "grouped_cv_manifest": export_res["grouped_cv_manifest"],
+        "fidelity_report": export_res["fidelity_report"],
+    }
+
