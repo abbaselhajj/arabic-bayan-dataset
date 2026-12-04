@@ -860,15 +860,25 @@ def analyze_duplicates_and_leakage(
 
 def _assign_leakage_aware_splits(
     leakage_groups: List[Dict[str, Any]],
+    frozen_holdout_lg_ids: Optional[Set[str]] = None,
 ) -> Dict[str, str]:
-    """Deterministically assign each leakage_group_id to train / dev / test_provisional."""
+    """Deterministically assign each leakage_group_id to train / dev / test_provisional.
+
+    Any leakage group in `frozen_holdout_lg_ids` is unconditionally pinned to
+    `test_provisional` so historical holdout members never drift into train or dev.
+    """
     assignments: Dict[str, str] = {}
     natural_unreserved: List[Dict[str, Any]] = []
+    pinned_holdouts = frozen_holdout_lg_ids or set()
+    test_acc = 0
 
     for lg in leakage_groups:
         lg_id = lg["leakage_group_id"]
         origins = set(lg["source_origin_classes"])
-        if lg["reserved_from_independent_eval"] or origins == {"SCHOLARLY_TEXTBOOK_REFERENCE"} or (
+        if lg_id in pinned_holdouts:
+            assignments[lg_id] = "test_provisional"
+            test_acc += lg["member_count"]
+        elif lg["reserved_from_independent_eval"] or origins == {"SCHOLARLY_TEXTBOOK_REFERENCE"} or (
             "SCHOLARLY_TEXTBOOK_REFERENCE" in origins
         ):
             assignments[lg_id] = "train"
@@ -880,11 +890,10 @@ def _assign_leakage_aware_splits(
         natural_unreserved,
         key=lambda g: hashlib.sha256(g["leakage_group_id"].encode("utf-8")).hexdigest(),
     )
-    total_members = sum(g["member_count"] for g in natural_sorted)
+    total_members = sum(g["member_count"] for g in natural_sorted) + test_acc
     dev_target = round(total_members * 0.15)
     test_target = round(total_members * 0.15)
     dev_acc = 0
-    test_acc = 0
 
     for g in natural_sorted:
         lg_id = g["leakage_group_id"]
@@ -1027,6 +1036,7 @@ def build_experimental_exports(
     out_dir: Path,
     *,
     isolate_holdout_from_cv: bool = False,
+    frozen_holdout_passage_ids: Optional[Set[str]] = None,
 ) -> Dict[str, Any]:
     """Generate 5 schema-exact internal research exports + split, CV & distribution reports."""
     exports_dir = out_dir / "exports"
@@ -1042,8 +1052,21 @@ def build_experimental_exports(
         if (s.get("compiled_annotation_id") or s.get("annotation_id"))
     }
 
-    split_assignments = _assign_leakage_aware_splits(leakage_info["leakage_groups"])
     cid_to_lg = leakage_info["cid_to_leakage_group"]
+    frozen_holdout_lg_ids: Set[str] = set()
+    if frozen_holdout_passage_ids:
+        for ann in compiled["annotations"]:
+            ad = ann.model_dump(mode="json", exclude_none=True)
+            if ad["passage_id"] in frozen_holdout_passage_ids:
+                sc = sidecar_by_aid.get(ad["annotation_id"]) or {}
+                cid = sc.get("candidate_id") or ad["annotation_id"]
+                if cid in cid_to_lg:
+                    frozen_holdout_lg_ids.add(cid_to_lg[cid])
+
+    split_assignments = _assign_leakage_aware_splits(
+        leakage_info["leakage_groups"],
+        frozen_holdout_lg_ids=frozen_holdout_lg_ids,
+    )
     reserved_cids = leakage_info["reserved_cids"]
     exact_dup_sizes = leakage_info.get("exact_dup_group_sizes", {})
     cand_meta = leakage_info["meta"]
@@ -2073,12 +2096,48 @@ def run_incremental_consolidation(
     isolate_holdout_from_cv: bool = True,
     extra_snapshot_files: Optional[List[Tuple[str, Path]]] = None,
     build_reviewer_snapshot: bool = True,
+    frozen_holdout_passage_ids: Optional[Set[str]] = None,
+    carry_forward_archival_files: bool = True,
 ) -> Dict[str, Any]:
     """Incremental deterministic consolidation over a prior consolidated archive."""
     import copy
 
     start_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    # Extract prior test_provisional passage_ids & archival files from base_archive_path
+    effective_holdout_pids: Set[str] = set(frozen_holdout_passage_ids or set())
+    carried_archival: List[Tuple[str, Path]] = []
+    archival_prefixes = (
+        "adjudication_",
+        "component_precision_corrections_",
+        "independent_quality_",
+        "duplicate_comparisons.jsonl",
+        "language_validity_",
+        "evaluation_leakage_audit.jsonl",
+        "corrected_evaluation_manifest.json",
+    )
+    if base_archive_path.is_file() and base_archive_path.suffix == ".zip":
+        arch_dir = out_dir / "_carried_archival"
+        arch_dir.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(base_archive_path, "r") as zf:
+            t1_name = next((n for n in zf.namelist() if n.endswith("task1_figurative_vs_literal.jsonl")), None)
+            if t1_name and isolate_holdout_from_cv:
+                for ln in zf.read(t1_name).decode("utf-8").splitlines():
+                    if ln.strip():
+                        row = json.loads(ln)
+                        if row.get("proposed_split") == "test_provisional" and row.get("passage_id"):
+                            effective_holdout_pids.add(row["passage_id"])
+            if carry_forward_archival_files:
+                for info in zf.infolist():
+                    if "/" not in info.filename or info.is_dir():
+                        continue
+                    rel = info.filename.split("/", 1)[1]
+                    if any(rel.startswith(p) for p in archival_prefixes):
+                        dst = arch_dir / rel
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        dst.write_bytes(zf.read(info.filename))
+                        carried_archival.append((rel, dst))
 
     base_prim, indep_eval, base_rev = load_incremental_base(base_archive_path)
     consolidated = copy.deepcopy(base_prim)
@@ -2167,6 +2226,7 @@ def run_incremental_consolidation(
         comp_info["test_approved_cids"],
         out_dir,
         isolate_holdout_from_cv=isolate_holdout_from_cv,
+        frozen_holdout_passage_ids=effective_holdout_pids if isolate_holdout_from_cv else None,
     )
 
     end_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -2237,6 +2297,10 @@ def run_incremental_consolidation(
             ("exports/task4_explicit_surface_components.jsonl", out_dir / "exports" / "task4_explicit_surface_components.jsonl"),
             ("exports/task5_implicit_conceptual_components.jsonl", out_dir / "exports" / "task5_implicit_conceptual_components.jsonl"),
         ]
+        explicit_rels = {rel for rel, _ in (extra_snapshot_files or [])} | {rel for rel, _ in extra_files}
+        for rel, pth in carried_archival:
+            if rel not in explicit_rels:
+                extra_files.append((rel, pth))
         if extra_snapshot_files:
             extra_files.extend(extra_snapshot_files)
         reviewer_val = package_reviewer_snapshot(
