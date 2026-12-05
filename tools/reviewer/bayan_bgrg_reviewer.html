@@ -2111,6 +2111,19 @@
       reader.onload = () => {
         try {
           const rows = parseJsonlText(reader.result);
+          if (rows.length > 0 && (rows[0].bundle_version === "bayan-reviewer-bundle/v1" || (rows[0].passage && rows[0].annotation))) {
+            const pMap = new Map();
+            const anns = [];
+            const scs = [];
+            for (const r of rows) {
+              if (r.passage && r.passage.passage_id) pMap.set(r.passage.passage_id, r.passage);
+              if (r.annotation) anns.push(r.annotation);
+              const sc = r.arabic_interpretation_sidecar || r.sidecar;
+              if (sc) scs.push(sc);
+            }
+            loadDataset(Array.from(pMap.values()), anns, "custom", `حزمة شاملة: ${file.name}`, scs, []);
+            return;
+          }
           if (kind === "passages") {
             loadDataset(rows, state.preset === "custom" ? state.annotations : [], "custom", `ملف محلي: ${file.name}`);
           } else if (kind === "annotations") {
@@ -2233,7 +2246,8 @@
                     pMap.set(b.passage.passage_id, b.passage);
                   }
                   if (b.annotation) anns.push(b.annotation);
-                  if (b.sidecar) scs.push(b.sidecar);
+                  const sc = b.arabic_interpretation_sidecar || b.sidecar;
+                  if (sc) scs.push(sc);
                 }
                 loadDataset(Array.from(pMap.values()), anns, "custom", `حزمة موحدة: ${f.name}`, scs, state.quarantined);
               }
