@@ -1,4 +1,4 @@
-"""Regression tests for BAYAN-025D evidence-based quality closure integration."""
+"""Regression tests for BAYAN-025D evidence-based quality closure + completed 017V integration."""
 import json
 from pathlib import Path
 import pytest
@@ -18,9 +18,9 @@ def _load_jsonl(path: Path):
 def test_025d_counts_and_store_validity():
     rep = json.loads((OUT_DIR / "final_validation_summary.json").read_text(encoding="utf-8"))
     assert rep["store_validation_issues"] == 0
-    assert rep["counts"]["bayan_complete_records"] == 1979
-    assert rep["counts"]["canonical_passages"] == 1716
-    assert rep["counts"]["canonical_annotations"] == 1765
+    assert rep["counts"]["bayan_complete_records"] == 1981
+    assert rep["counts"]["canonical_passages"] == 1718
+    assert rep["counts"]["canonical_annotations"] == 1767
     assert rep["counts"]["restricted_external_research_store"] == 214
     assert rep["counts"]["remaining_held_external_records"] == 32
 
@@ -59,3 +59,27 @@ def test_025d_unlinked_external_investigation():
     rep = json.loads((OUT_DIR / "external_unlinked_investigation.json").read_text(encoding="utf-8"))
     assert len(rep) == 3
     assert sum(1 for x in rep if x["is_novel"]) == 1
+
+
+@pytest.mark.skipif(not (OUT_DIR / "completed_017v_dispositions.jsonl").exists(), reason="017V integration not present")
+def test_025d_017v_integration_and_restrictions():
+    rep = json.loads((OUT_DIR / "final_validation_summary.json").read_text(encoding="utf-8"))
+    i17 = rep["017v_integration"]
+    assert i17["targets_reconciled"] == 11
+    assert i17["integrated_revised"] == ["BAYAN-014C-P07-04", "cand_b10b_w2_042"]
+    assert i17["third_review_cases_merged"] == 7
+    assert i17["pending_017v_queue_remaining"] == 0
+    assert i17["strict_blinding_claimed"] is False
+
+    # Verify pending queue is empty and independence ledger preserved
+    assert len(_load_jsonl(SNAP_DIR / "pending_017v_sol_queue.jsonl")) == 0
+    assert len(_load_jsonl(OUT_DIR / "017v_independence_and_exposure_ledger.jsonl")) == 11
+
+    # Verify cand_b10b_w4_012 preserves التعريض hold in quarantined.jsonl
+    quar = {q.get("candidate_id"): q for q in _load_jsonl(SNAP_DIR / "quarantined.jsonl")}
+    assert "cand_b10b_w4_012" in quar
+    assert quar["cand_b10b_w4_012"].get("017v_disposition") == "PARTIAL_RESOLUTION_REPRESENTATION_HOLD"
+
+    # Verify Batch 04 provenance check
+    b4 = json.loads((OUT_DIR / "batch04_provenance_recovery_report.json").read_text(encoding="utf-8"))
+    assert b4["original_polarity_author_verified"] is False
