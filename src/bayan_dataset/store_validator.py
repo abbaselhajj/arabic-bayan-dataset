@@ -178,7 +178,7 @@ def validate_annotation_against_passage(
             f"target_unit_id '{ann.target_unit_id}' not found in passage '{passage.passage_id}'"
         )
 
-    is_v22_exp = ann.schema_version == "2.2.0-exp"
+    is_v22 = ann.schema_version in ("2.2.0", "2.2.0-exp")
 
     def verify_slices(obj, allow_external_units: bool = False):
         if isinstance(obj, QarinaSpec):
@@ -186,7 +186,7 @@ def validate_annotation_against_passage(
             for s in obj.anchor_slices:
                 verify_single_slice(s, allow_external_units=ext_ok)
         elif isinstance(obj, RhetoricalLocus):
-            loc_ext_ok = is_v22_exp and obj.context_sufficiency == "CONTEXT_DEPENDENT"
+            loc_ext_ok = is_v22 and obj.context_sufficiency == "CONTEXT_DEPENDENT"
             for fname in obj.__class__.model_fields:
                 verify_slices(getattr(obj, fname), allow_external_units=loc_ext_ok)
         elif isinstance(obj, BaseSlice):

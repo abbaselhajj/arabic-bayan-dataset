@@ -265,7 +265,7 @@ def test_reject_tashbih_topology_order_and_baligh_syntax_mismatches():
 
     # 4. MALFUF on interleaved MAFRUQ word order
     b_mafruq = "النشر مسك والوجوه دنانير"
-    with pytest.raises(ValidationError, match="MALFUF requires all Mushabbah spans"):
+    with pytest.raises(ValidationError, match="MALFUF requires grouped Mushabbah"):
         TashbihFrame(
             scope="MUFRAD",
             pairing_topology="MALFUF",

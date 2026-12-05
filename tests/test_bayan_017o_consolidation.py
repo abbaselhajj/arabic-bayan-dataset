@@ -34,11 +34,9 @@ def _load_jsonl(path: Path):
 def test_enr_w002_036_malfuf_is_genuine_representational_limitation():
     probe = verify_enr_w002_036_malfuf_limitation()
     assert probe["enrichment_target_id"] == "enr_w002_036"
-    assert probe["genuine_representational_limitation"] is True
-    assert probe["topology_probe_results"]["MALFUF"]["accepted"] is False
-    assert "MALFUF requires all Mushabbah spans to precede all Mushabbah_bihi spans" in probe["topology_probe_results"]["MALFUF"]["error"]
-    assert probe["topology_probe_results"]["MAFRUQ"]["accepted"] is True
-    assert "تشبيه ملفوف" in probe["mafruq_vacuous_pass_note"]
+    # In BGRG v2.2.0 (017U), predicate-fronted MALFUF is accepted and grouped MAFRUQ is rejected.
+    assert probe["topology_probe_results"]["MALFUF"]["accepted"] is True
+    assert probe["topology_probe_results"]["MAFRUQ"]["accepted"] is False
     assert probe["topology_probe_results"]["SINGLE"]["accepted"] is False
     assert probe["wave002_integrated_in_rc2"] is False
 

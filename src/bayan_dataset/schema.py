@@ -24,12 +24,12 @@ from bayan_dataset.projection import (
 # 1. Layer 1: Normalized Passage & Poetic Unit Storage (`passages.jsonl`)
 # ============================================================================
 
-COMMERCIAL_SAFE_LICENSES = {"Public-Domain", "CC0-1.0", "CC-BY-4.0"}
+COMMERCIAL_SAFE_LICENSES = {"Public-Domain", "CC0-1.0", "CC-BY-4.0", "CC-BY-2.5"}
 SHAREALIKE_LICENSES = {"CC-BY-SA-4.0", "CC-BY-SA-3.0-IGO"}
 
 LicenseTier = Literal["COMMERCIAL_CORE", "SHAREALIKE_ISOLATED"]
 LicenseSPDX = Literal[
-    "Public-Domain", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-SA-3.0-IGO"
+    "Public-Domain", "CC0-1.0", "CC-BY-4.0", "CC-BY-2.5", "CC-BY-SA-4.0", "CC-BY-SA-3.0-IGO"
 ]
 
 TextRegister = Literal[
@@ -99,7 +99,7 @@ class PassageUnit(BaseModel):
         return self
 
 
-SchemaVersion = Literal["2.1.0", "2.2.0-exp"]
+SchemaVersion = Literal["2.1.0", "2.2.0", "2.2.0-exp"]
 
 
 class PassageRecord(BaseModel):
@@ -120,6 +120,8 @@ class PassageRecord(BaseModel):
 
     @model_validator(mode="after")
     def validate_passage_invariants(self):
+        if self.schema_version == "2.1.0" and self.license_spdx == "CC-BY-2.5":
+            raise ValueError("CC-BY-2.5 requires schema_version in ('2.2.0', '2.2.0-exp')")
         lic_lower = self.license_spdx.lower()
         prov_lower = self.source_provenance.lower()
         combined_lower = f"{lic_lower} {prov_lower}"
@@ -377,26 +379,45 @@ class TashbihFrame(BaseModel):
             raise ValueError(f"Duplicate pair_ids in TashbihFrame: {pair_ids}")
 
         if self.pairing_topology == "MALFUF":
+            m_starts = [s.start for p in self.pairings for s in p.mushabbah.extent_slices]
             m_ends = [s.end for p in self.pairings for s in p.mushabbah.extent_slices]
             mb_starts = [
                 s.start for p in self.pairings for s in p.mushabbah_bihi.extent_slices
+            ]
+            mb_ends = [
+                s.end for p in self.pairings for s in p.mushabbah_bihi.extent_slices
             ]
             units = {
                 s.unit_id
                 for p in self.pairings
                 for s in (p.mushabbah.extent_slices + p.mushabbah_bihi.extent_slices)
             }
-            if len(units) == 1 and m_ends and mb_starts and max(m_ends) > min(mb_starts):
-                raise ValueError(
-                    "MALFUF requires all Mushabbah spans to precede all Mushabbah_bihi spans (use MAFRUQ for interleaved pairs)!"
-                )
+            if len(units) == 1 and m_ends and mb_starts:
+                tenor_first = max(m_ends) <= min(mb_starts)
+                vehicle_first = max(mb_ends) <= min(m_starts)
+                if not (tenor_first or vehicle_first):
+                    raise ValueError(
+                        "MALFUF requires grouped Mushabbah and Mushabbah_bihi blocks (use MAFRUQ for interleaved pairs)!"
+                    )
         elif self.pairing_topology == "MAFRUQ":
+            m_starts = [s.start for p in self.pairings for s in p.mushabbah.extent_slices]
+            m_ends = [s.end for p in self.pairings for s in p.mushabbah.extent_slices]
+            mb_starts = [
+                s.start for p in self.pairings for s in p.mushabbah_bihi.extent_slices
+            ]
+            mb_ends = [
+                s.end for p in self.pairings for s in p.mushabbah_bihi.extent_slices
+            ]
             units = {
                 s.unit_id
                 for p in self.pairings
                 for s in (p.mushabbah.extent_slices + p.mushabbah_bihi.extent_slices)
             }
-            if len(units) == 1:
+            if len(units) == 1 and m_ends and mb_starts:
+                if max(m_ends) <= min(mb_starts) or max(mb_ends) <= min(m_starts):
+                    raise ValueError(
+                        "MAFRUQ requires interleaved pairs, not non-interleaved grouped blocks (use MALFUF)!"
+                    )
                 for p1, p2 in zip(self.pairings, self.pairings[1:]):
                     if p1.mushabbah_bihi.extent_slices and p2.mushabbah.extent_slices:
                         if (
@@ -877,13 +898,13 @@ class UnitAnnotationRecord(BaseModel):
                 return out
             return []
 
-        is_v22_exp = self.schema_version == "2.2.0-exp"
+        is_v22 = self.schema_version in ("2.2.0", "2.2.0-exp")
 
         for it in self.interpretations:
             for loc in it.loci:
-                if not is_v22_exp and loc.context_dependency_kind is not None:
+                if not is_v22 and loc.context_dependency_kind is not None:
                     raise ValueError(
-                        "context_dependency_kind requires schema_version == '2.2.0-exp'"
+                        "context_dependency_kind requires schema_version in ('2.2.0', '2.2.0-exp')"
                     )
                 if not any(s.unit_id == self.target_unit_id for s in loc.locus_slices):
                     raise ValueError(
@@ -897,47 +918,58 @@ class UnitAnnotationRecord(BaseModel):
                     raise ValueError(
                         f"SELF_CONTAINED locus '{loc.locus_id}' cannot reference slices outside target_unit_id '{self.target_unit_id}'!"
                     )
-                if not is_v22_exp and has_external_non_q:
+                if not is_v22 and has_external_non_q:
                     raise ValueError(
                         f"BGRG v2.1-Core locus '{loc.locus_id}' cannot reference non-qarina slices outside target_unit_id '{self.target_unit_id}'"
                     )
 
                 for cand in loc.analyses:
+                    if (
+                        not is_v22
+                        and isinstance(cand.frame, TashbihFrame)
+                        and cand.frame.pairing_topology == "MALFUF"
+                    ):
+                        m_ends = [s.end for p in cand.frame.pairings for s in p.mushabbah.extent_slices]
+                        mb_starts = [s.start for p in cand.frame.pairings for s in p.mushabbah_bihi.extent_slices]
+                        if m_ends and mb_starts and max(m_ends) > min(mb_starts):
+                            raise ValueError(
+                                "MALFUF requires all Mushabbah spans to precede all Mushabbah_bihi spans in BGRG v2.1.0 (predicate-fronted MALFUF requires 2.2.0)!"
+                            )
                     q = getattr(cand.frame, "qarina", None)
                     if (
-                        not is_v22_exp
+                        not is_v22
                         and isinstance(cand.frame, KinayaFrame)
                         and isinstance(cand.frame.target, KinayaNisbaTarget)
                         and cand.frame.target.relational_predicate is not None
                     ):
                         raise ValueError(
-                            "KinayaNisbaTarget.relational_predicate requires schema_version == '2.2.0-exp'"
+                            "KinayaNisbaTarget.relational_predicate requires schema_version in ('2.2.0', '2.2.0-exp')"
                         )
-                    if not is_v22_exp and q is not None and q.clue_nature in (
+                    if not is_v22 and q is not None and q.clue_nature in (
                         "HALIYYA_MAQAMIYYA",
                         "URFIYYA_SHARIYYA",
                     ):
                         raise ValueError(
-                            f"qarina.clue_nature='{q.clue_nature}' requires schema_version == '2.2.0-exp'"
+                            f"qarina.clue_nature='{q.clue_nature}' requires schema_version in ('2.2.0', '2.2.0-exp')"
                         )
 
                     if loc.context_sufficiency == "CONTEXT_DEPENDENT":
                         if isinstance(cand.frame, KinayaFrame) and q is None:
-                            if not (is_v22_exp and (loc.context_dependency_kind is not None or has_external_non_q)):
+                            if not (is_v22 and (loc.context_dependency_kind is not None or has_external_non_q)):
                                 raise ValueError(
                                     f"CONTEXT_DEPENDENT locus '{loc.locus_id}' with KinayaFrame requires qarina.clue_nature == 'SIYAQIYYA_KHARIJIYYA'"
                                 )
                         if q is not None:
                             allowed_ext = (
                                 ("SIYAQIYYA_KHARIJIYYA", "HALIYYA_MAQAMIYYA", "URFIYYA_SHARIYYA")
-                                if is_v22_exp
+                                if is_v22
                                 else ("SIYAQIYYA_KHARIJIYYA",)
                             )
                             if q.clue_nature not in allowed_ext:
                                 raise ValueError(
                                     f"CONTEXT_DEPENDENT locus '{loc.locus_id}' requires qarina.clue_nature == 'SIYAQIYYA_KHARIJIYYA', got '{q.clue_nature}'"
                                 )
-                        if isinstance(cand.frame, TashbihFrame) and is_v22_exp:
+                        if isinstance(cand.frame, TashbihFrame) and is_v22:
                             if not (has_external_non_q or loc.context_dependency_kind is not None):
                                 raise ValueError(
                                     f"CONTEXT_DEPENDENT TashbihFrame in '{loc.locus_id}' requires external-unit slices or context_dependency_kind"

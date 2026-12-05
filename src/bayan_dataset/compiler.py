@@ -57,6 +57,7 @@ from bayan_dataset.store_validator import (
 
 COMPILER_VERSION = "bayan-compiler/1.0.0"
 INPUT_CONTRACT_VERSION = "bayan-review-candidate/v1"
+INPUT_CONTRACT_VERSION_V22 = "bayan-review-candidate/v2.2"
 INPUT_CONTRACT_VERSION_V22_EXP = "bayan-review-candidate/v2.2-exp"
 SIDECAR_VERSION = "bayan-evidence-sidecar/v1"
 QUARANTINE_VERSION = "bayan-quarantine/v1"
@@ -327,7 +328,9 @@ class FieldEvidence(_StrictInputModel):
 
 class ReviewedCandidateRecord(_StrictInputModel):
     input_schema_version: Literal[
-        "bayan-review-candidate/v1", "bayan-review-candidate/v2.2-exp"
+        "bayan-review-candidate/v1",
+        "bayan-review-candidate/v2.2",
+        "bayan-review-candidate/v2.2-exp",
     ] = INPUT_CONTRACT_VERSION
     candidate_id: str = Field(..., min_length=1)
     annotation_id: Optional[str] = None
@@ -731,14 +734,22 @@ def _validate_evidence_and_negative_safeguards(
                 elif fe.status in ("SOURCE_EXPLICIT", "ANNOTATOR_INFERRED"):
                     has_negative_evidence = True
 
-        if commercial_release and cand.source.license_tier == "COMMERCIAL_CORE" and fe.field_path in (
+        if commercial_release and fe.field_path in (
             "source.license_tier",
             "source.license_spdx",
             "source.source_provenance",
-        ) and fe.status in ("UNSPECIFIED", "DISPUTED"):
+        ) and fe.status != "SOURCE_EXPLICIT":
             reasons.append(
-                f"Cannot admit COMMERCIAL_CORE commercial-release record with '{fe.status}' rights/license evidence on '{fe.field_path}'"
+                f"Cannot admit commercial-release record without SOURCE_EXPLICIT rights/license evidence on '{fe.field_path}' (got '{fe.status}')"
             )
+
+    if commercial_release:
+        ev_by_path = {fe.field_path: fe.status for fe in cand.field_evidence}
+        for req_path in ("source.license_tier", "source.license_spdx", "source.source_provenance"):
+            if ev_by_path.get(req_path) != "SOURCE_EXPLICIT":
+                msg = f"Commercial-release mode requires SOURCE_EXPLICIT evidence on '{req_path}'"
+                if msg not in reasons and not any(req_path in r for r in reasons):
+                    reasons.append(msg)
 
     if commercial_release and cand.source.license_tier == "COMMERCIAL_CORE":
         prov_lower = cand.source.source_provenance.lower()
@@ -877,8 +888,13 @@ def compile_candidate(
             text_register=cand.source.text_register,
             units=compiled_units,
         )
-        is_v22_exp = cand.input_schema_version == INPUT_CONTRACT_VERSION_V22_EXP
-        target_schema_version = "2.2.0-exp" if is_v22_exp else "2.1.0"
+        if cand.input_schema_version == INPUT_CONTRACT_VERSION_V22:
+            target_schema_version = "2.2.0"
+        elif cand.input_schema_version == INPUT_CONTRACT_VERSION_V22_EXP:
+            target_schema_version = "2.2.0-exp"
+        else:
+            target_schema_version = "2.1.0"
+        is_v22 = target_schema_version in ("2.2.0", "2.2.0-exp")
 
         passage = PassageRecord(
             schema_version=target_schema_version,
@@ -900,12 +916,12 @@ def compile_candidate(
         for it in cand.interpretations:
             compiled_loci: List[RhetoricalLocus] = []
             for loc in it.loci:
-                if not is_v22_exp or loc.context_sufficiency == "SELF_CONTAINED":
+                if not is_v22 or loc.context_sufficiency == "SELF_CONTAINED":
                     _check_external_non_qarina_selectors(loc, cand.target_unit_id)
                 compiled_analyses: List[CandidateAnalysis] = []
                 for a in loc.analyses:
                     if (
-                        not is_v22_exp
+                        not is_v22
                         and loc.context_sufficiency == "CONTEXT_DEPENDENT"
                         and isinstance(a.frame, CandidateTashbihInput)
                     ):

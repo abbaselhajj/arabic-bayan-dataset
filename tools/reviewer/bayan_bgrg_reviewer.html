@@ -2188,7 +2188,20 @@
             try {
               const rows = parseJsonlText(r.result);
               const first = rows[0] || {};
-              if (first.sidecar_version) loadDataset(state.passages, state.annotations, "custom", state.origin, rows, state.quarantined);
+              if (first.passage && first.annotation) {
+                const pMap = new Map();
+                const anns = [];
+                const scs = [];
+                for (const b of rows) {
+                  if (b.passage && b.passage.passage_id && !pMap.has(b.passage.passage_id)) {
+                    pMap.set(b.passage.passage_id, b.passage);
+                  }
+                  if (b.annotation) anns.push(b.annotation);
+                  if (b.sidecar) scs.push(b.sidecar);
+                }
+                loadDataset(Array.from(pMap.values()), anns, "custom", `حزمة موحدة: ${f.name}`, scs, state.quarantined);
+              }
+              else if (first.sidecar_version) loadDataset(state.passages, state.annotations, "custom", state.origin, rows, state.quarantined);
               else if (first.quarantine_version) loadDataset(state.passages, state.annotations, "custom", state.origin, state.sidecars, rows);
               else if (first.units) loadDataset(rows, state.annotations, "custom", `ملف محلي: ${f.name}`);
               else loadDataset(state.passages, rows, "custom", `ملف محلي: ${f.name}`);

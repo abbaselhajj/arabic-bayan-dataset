@@ -98,6 +98,7 @@
       "default": "2.1.0",
       "enum": [
         "2.1.0",
+        "2.2.0",
         "2.2.0-exp"
       ],
       "title": "Schema Version",
@@ -149,6 +150,7 @@
         "Public-Domain",
         "CC0-1.0",
         "CC-BY-4.0",
+        "CC-BY-2.5",
         "CC-BY-SA-4.0",
         "CC-BY-SA-3.0-IGO"
       ],
